@@ -37,3 +37,7 @@ npm ci && npx playwright install chromium
 npm run test:foreman
 node foreman/check-run.mjs https://github.com/kd444/foreman-demo-app/actions/runs/<id> <criterionHash>
 ```
+
+## Public repository
+
+This repo is **public** so judges can open Foreman Verify runs (e.g. the C3 reject on `buggy-confirmation`) without a GitHub login.
