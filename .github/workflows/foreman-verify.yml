@@ -3,6 +3,8 @@ name: Foreman Verify
 on:
   push:
   pull_request:
+  # Lets Agent Foreman's "Re-run Cn" button in Jira start a run.
+  workflow_dispatch:
 
 permissions:
   contents: read
