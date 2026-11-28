@@ -49,7 +49,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Run criterion test
-        run: npx playwright test -- "$FOREMAN_TEST_FILE"
+        run: npx playwright test "$FOREMAN_TEST_FILE"
       # Counter-takes: Foreman only trusts a passing test that can also fail. Each step below
       # SUCCEEDS when the test FAILS on purpose, and FAILS (printing FOREMAN-HOLLOW) when the test
       # still passes. Step names are read by the Agent Foreman Forge app; keep them in sync.
