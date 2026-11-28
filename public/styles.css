@@ -5,3 +5,6 @@ input { width: 100%; box-sizing: border-box; padding: 8px; margin-bottom: 12px; 
 button { padding: 8px 16px; background: #0052cc; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
 .error { color: #bf2600; }
 .confirmation { background: #e3fcef; padding: 12px 16px; border-radius: 4px; }
+.line { display: flex; justify-content: space-between; }
+.total { font-size: 1.25rem; font-weight: 700; border-top: 1px solid #dfe1e6; padding-top: 12px; margin-top: 16px; }
+#pay { width: 100%; margin-top: 8px; }
