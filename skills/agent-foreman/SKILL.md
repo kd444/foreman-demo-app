@@ -13,9 +13,9 @@ validator refuses every move to Done (board, REST, app, Rovo, MCP) until
 every criterion has fresh, checked proof.
 
 Before Foreman accepts a passing test as proof, it checks that the test
-**can fail**: it must fail on the base build, and it must fail when the
-behaviour the criterion promises is sabotaged. A test that still passes is
-stamped **HOLLOW**, and Done stays blocked.
+**can fail**: it reruns the test with the criterion's quoted text removed from
+the page, and on the build from before the test was added. If the test still
+passes, it is **HOLLOW** and Done stays blocked.
 
 You can read contracts and submit proof. You cannot approve tests, Challenge
 proof, or mark anything proven. Humans do those in the Jira panel.
@@ -25,9 +25,11 @@ proof, or mark anything proven. Humans do those in the Jira panel.
 1. A Jira admin installs Agent Foreman and enables **Expose tools to
    MCP-compatible apps** for it (Atlassian Administration → Apps). This is
    off by default.
-2. Connect your MCP client to the Atlassian MCP server for that site. The
-   Forge tools appear with a server prefix, for example
-   `foreman__check-done-ready`.
+2. Connect your MCP client to the app's Forge MCP endpoint,
+   `https://mcp.atlassian.com/forge/84dc554b-9ad6-4e19-a05c-89cf0a2be268`
+   (for Claude Code: `claude mcp add --transport http foreman <that URL>`,
+   then `/mcp` → Authenticate). Tools run as the signed-in Atlassian user and
+   may appear with a server prefix, for example `foreman__check-done-ready`.
 
 ## Tools
 
@@ -68,11 +70,13 @@ proof, or mark anything proven. Humans do those in the Jira panel.
 
 ## Example
 
-> **User:** Is FMN-6 done?
-> *(calls `check-done-ready` with issueKey FMN-6)*
-> **Agent:** Not ready. C3 "Check your inbox appears within 2 seconds" was
-> rejected: the heading never appeared on the tested commit. C4 has no proof.
-> **User:** Fix it and close it.
-> *(fixes the page, pushes, waits for Foreman Verify, calls `submit-evidence`
-> for C3 with the run URL, then `check-done-ready`)*
-> **Agent:** C3 is now proven. FMN-6 is still blocked: C4 has no proof.
+> **User:** Is SHOP-12 done?
+> *(calls `check-done-ready` with issueKey SHOP-12)*
+> **Agent:** Not ready. C1 “the order total reads '$80.00'” is HOLLOW: its test
+> still passed with “$80.00” removed from the page. A human must approve a
+> stronger test before this can be proven.
+> **User:** I approved a new test. Fix the code.
+> *(fixes the total, pushes, waits for Foreman Verify, calls `submit-evidence`
+> for C1 with the run URL, then `check-done-ready`)*
+> **Agent:** C1 is now proven: the test passed and failed when sabotaged.
+> SHOP-12 is ready for Done; moving it is up to the team.
