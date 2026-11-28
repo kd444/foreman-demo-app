@@ -26,6 +26,22 @@ export function parseHeader(source) {
   return header;
 }
 
+/**
+ * The on-screen text a criterion promises: every quoted phrase in its text, e.g.
+ * "the user sees 'Check your inbox' within 2 seconds" -> ["Check your inbox"].
+ * The sabotage counter-take removes exactly these phrases from the page; a test that still
+ * passes without them never checked what the criterion promised (HOLLOW).
+ */
+export function sabotagePhrases(text) {
+  const out = [];
+  const re = /'([^']{3,80})'|"([^"]{3,80})"|\u201c([^\u201d]{3,80})\u201d|\u2018([^\u2019]{3,80})\u2019/g;
+  for (const m of String(text || "").matchAll(re)) {
+    const phrase = (m[1] || m[2] || m[3] || m[4]).trim();
+    if (phrase && !out.includes(phrase)) out.push(phrase);
+  }
+  return out;
+}
+
 export function listCriterionTests(dir = "tests/foreman") {
   return readdirSync(dir)
     .filter((f) => f.endsWith(".spec.ts"))
@@ -40,6 +56,8 @@ export function listCriterionTests(dir = "tests/foreman") {
         hash12: (header["criterion-hash"] || "").slice(0, 12),
         file,
         fileSha256: sha256(source),
+        // JSON string so it survives the Actions matrix as one env value.
+        sabotage: JSON.stringify(sabotagePhrases(header["criterion-text"])),
       };
     })
     .filter((t) => /^C\d+$/.test(t.id || "") && /^[0-9a-f]{64}$/.test(t.hash || ""));

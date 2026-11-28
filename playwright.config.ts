@@ -10,7 +10,8 @@ export default defineConfig({
     ["html", { outputFolder: "playwright-report", open: "never" }],
   ],
   use: {
-    baseURL: "http://localhost:3000",
+    // The sabotage counter-take points the same test at a rewriting proxy (foreman/sabotage-proxy.mjs).
+    baseURL: process.env.FOREMAN_BASE_URL || "http://localhost:3000",
     screenshot: "on",
     video: "on",
     trace: "on",

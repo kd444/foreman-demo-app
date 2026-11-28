@@ -34,8 +34,12 @@ jobs:
       FOREMAN_CRITERION_ID: ${{ matrix.id }}
       FOREMAN_TEST_FILE: ${{ matrix.file }}
       FOREMAN_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      FOREMAN_SABOTAGE: ${{ matrix.sabotage }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history: the base counter-take needs the commit before the test was added.
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -44,6 +48,30 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Run criterion test
         run: npx playwright test -- "$FOREMAN_TEST_FILE"
+      # Counter-takes: Foreman only trusts a passing test that can also fail. Each step below
+      # SUCCEEDS when the test FAILS on purpose, and FAILS (printing FOREMAN-HOLLOW) when the test
+      # still passes. Step names are read by the Agent Foreman Forge app; keep them in sync.
+      - name: "Counter-take: sabotaged page"
+        if: success() && matrix.sabotage != '[]'
+        run: node foreman/counter-take.mjs sabotage
+      - name: Find base build
+        id: base
+        if: success()
+        run: |
+          added=$(git log --diff-filter=A --format=%H -- "$FOREMAN_TEST_FILE" | tail -1)
+          parent=$(git rev-parse --verify --quiet "${added}^" || true)
+          echo "sha=$parent" >> "$GITHUB_OUTPUT"
+          echo "Test added in ${added:-unknown}; base build: ${parent:-none (test was added with the first commit)}"
+      - name: "Counter-take: base build"
+        if: success() && steps.base.outputs.sha != ''
+        run: |
+          git worktree add --detach ../foreman-base "${{ steps.base.outputs.sha }}"
+          echo "${{ steps.base.outputs.sha }}" > ../foreman-base/.foreman-base-sha
+          mkdir -p "../foreman-base/$(dirname "$FOREMAN_TEST_FILE")"
+          cp "$FOREMAN_TEST_FILE" "../foreman-base/$FOREMAN_TEST_FILE"
+          cp playwright.config.ts ../foreman-base/
+          ln -s "$PWD/node_modules" ../foreman-base/node_modules
+          node foreman/counter-take.mjs base ../foreman-base
       - name: Job summary
         if: always()
         run: node foreman/summary.mjs >> "$GITHUB_STEP_SUMMARY"
