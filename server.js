@@ -29,6 +29,21 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  if (req.method === "POST" && req.url === "/api/discount") {
+    let raw = "";
+    req.on("data", (c) => (raw += c));
+    req.on("end", () => {
+      let code = "";
+      try {
+        code = String(JSON.parse(raw).code || "").trim().toUpperCase();
+      } catch {}
+      if (code !== "SAVE20") return sendJson(res, 400, { ok: false, error: "That code isn't valid." });
+      // 20% off, returned in cents.
+      return sendJson(res, 200, { ok: true, code, percentOff: 20, totalCents: 8000 });
+    });
+    return;
+  }
+
   if (req.method !== "GET") return sendJson(res, 405, { ok: false });
   const urlPath = req.url.split("?")[0];
   const rel = urlPath === "/" ? "index.html" : urlPath.replace(/^\/+/, "");
