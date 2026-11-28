@@ -34,10 +34,13 @@ export function parseHeader(source) {
  */
 export function sabotagePhrases(text) {
   const out = [];
-  const re = /'([^']{3,80})'|"([^"]{3,80})"|\u201c([^\u201d]{3,80})\u201d|\u2018([^\u2019]{3,80})\u2019/g;
+  // A single quote only opens a phrase after a non-word character and only closes before one,
+  // so apostrophes ("user's", "doesn't") are never read as quotes.
+  const re = /(?<![\p{L}\p{N}_])'([^']{3,80})'(?![\p{L}\p{N}_])|"([^"]{3,80})"|\u201c([^\u201d]{3,80})\u201d|(?<![\p{L}\p{N}_])\u2018([^\u2019]{3,80})\u2019(?![\p{L}\p{N}_])/gu;
   for (const m of String(text || "").matchAll(re)) {
     const phrase = (m[1] || m[2] || m[3] || m[4]).trim();
-    if (phrase && !out.includes(phrase)) out.push(phrase);
+    // Skip phrases with no letters or digits: there is nothing on the page to remove.
+    if (phrase && /[\p{L}\p{N}]/u.test(phrase) && !out.includes(phrase)) out.push(phrase);
   }
   return out;
 }

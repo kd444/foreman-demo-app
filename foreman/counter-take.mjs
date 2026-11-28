@@ -4,11 +4,14 @@
 //   node foreman/counter-take.mjs sabotage   # same build, criterion text removed from the page
 //   node foreman/counter-take.mjs base <dir> # the code before the test existed (a checked-out worktree)
 //
-// The step SUCCEEDS when the test FAILS (the proof can fail, so it means something).
-// The step FAILS when the test still PASSES, and prints a FOREMAN-HOLLOW line that the Forge app
-// reads from the job log. Anything else (no tests ran, server never started) prints
-// FOREMAN-COUNTER-TAKE-ERROR and also fails the step, so Foreman reports "couldn't verify",
-// never "proven".
+// SABOTAGE decides. For each quoted phrase on its own, the test is rerun with that phrase removed.
+//  - The test fails on an assertion (expect) for at least one phrase -> CAUGHT, step succeeds.
+//  - The test still passes for every phrase -> FOREMAN-HOLLOW, step fails.
+//  - Anything else (the test failed on a click/navigation, the sabotage script never ran, the
+//    phrase was still visible after scrubbing, no test ran) -> FOREMAN-COUNTER-TAKE-ERROR, step
+//    fails, and Foreman reports "couldn't verify", never "proven" or "hollow".
+// BASE is supporting evidence only and never fails the step: it prints CAUGHT (the test fails on
+// the old code) or FOREMAN-BASE-INCONCLUSIVE (the old code may already have had the feature).
 import { spawn } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -17,14 +20,17 @@ import { startSabotageProxy } from "./sabotage-proxy.mjs";
 const [mode, baseDir] = process.argv.slice(2);
 const file = process.env.FOREMAN_TEST_FILE;
 const id = process.env.FOREMAN_CRITERION_ID || "criterion";
+const PROXY_PORT = Number(process.env.FOREMAN_PROXY_PORT || 3001);
 if (!file || !["sabotage", "base"].includes(mode)) {
   console.error("Usage: FOREMAN_TEST_FILE=... node foreman/counter-take.mjs sabotage|base [dir]");
   process.exit(2);
 }
 
+const say = (tag, msg) => console.log(`${tag}: ${id} ${mode}: ${msg}`);
 const fail = (tag, msg) => {
-  console.log(`${tag}: ${id} ${mode}: ${msg}`);
-  process.exit(1);
+  say(tag, msg);
+  // The base counter-take only reports; it never fails the job.
+  process.exit(mode === "base" ? 0 : 1);
 };
 
 // Runs Playwright once and returns its JSON stats (expected = passed, unexpected = failed).
@@ -58,43 +64,57 @@ const firstError = (report) => {
   const msg = (report?.suites || []).flatMap(walk)[0] || "";
   return msg.replace(/\u001b\[[0-9;]*m/g, "").split("\n")[0].slice(0, 200);
 };
+// Only an assertion failing proves the test checks something. A click or navigation that timed
+// out (e.g. the criterion quoted a button label the test needs) proves nothing.
+const isAssertion = (msg) => /expect\(/.test(msg);
+const ran = (r) => r.stats && r.stats.expected + r.stats.unexpected > 0;
 
-let result;
 if (mode === "sabotage") {
   const phrases = JSON.parse(process.env.FOREMAN_SABOTAGE || "[]");
   if (!phrases.length) fail("FOREMAN-COUNTER-TAKE-ERROR", "criterion quotes no on-screen text to sabotage");
-  const proxy = startSabotageProxy({ port: 3001, upstream: "http://localhost:3000", phrases });
-  result = await runPlaywright({
-    cwd: process.cwd(),
-    env: { FOREMAN_BASE_URL: "http://localhost:3001" },
-    outDir: "test-results/counter-take-sabotage",
-  });
-  proxy.close();
-  console.log(`Sabotaged: removed ${phrases.map((p) => `"${p}"`).join(", ")} from every page.`);
-} else {
-  if (!baseDir || !existsSync(path.join(baseDir, "server.js"))) fail("FOREMAN-COUNTER-TAKE-ERROR", "no base build checked out");
-  // The workflow copied this commit's approved test file and Playwright config into the base
-  // worktree, so the same test runs against the older app code.
-  result = await runPlaywright({
-    cwd: baseDir,
-    env: {},
-    outDir: path.join(process.cwd(), "test-results/counter-take-base"),
-  });
-  const baseSha = readFileSync(path.join(baseDir, ".foreman-base-sha"), "utf8").trim();
-  console.log(`Base build: ${baseSha}`);
+  const outcomes = [];
+  for (const [i, phrase] of phrases.entries()) {
+    let proxy;
+    try {
+      proxy = await startSabotageProxy({ port: PROXY_PORT, upstream: "http://localhost:3000", phrases: [phrase] });
+    } catch (e) {
+      fail("FOREMAN-COUNTER-TAKE-ERROR", `could not start the sabotage proxy on port ${PROXY_PORT}: ${e.code || e.message}`);
+    }
+    const r = await runPlaywright({
+      cwd: process.cwd(),
+      env: { FOREMAN_BASE_URL: `http://localhost:${PROXY_PORT}` },
+      outDir: `test-results/counter-take-sabotage-${i + 1}`,
+    });
+    proxy.server.close();
+    const { ready, miss } = proxy.stats;
+    const err = firstError(r.report);
+    console.log(`Sabotaged "${phrase}": test ${!ran(r) ? "did not run" : r.stats.unexpected ? "failed" : "passed"}; sabotage script ran on ${ready} page(s), phrase still visible on ${miss}.`);
+    if (!ran(r)) outcomes.push({ phrase, kind: "error", why: `the test never ran (exit ${r.status})` });
+    else if (r.stats.unexpected > 0 && isAssertion(err)) outcomes.push({ phrase, kind: "caught", why: err });
+    else if (r.stats.unexpected > 0) outcomes.push({ phrase, kind: "error", why: `the test failed before any assertion (${err})` });
+    else if (ready === 0) outcomes.push({ phrase, kind: "error", why: "the sabotage script never ran on the page" });
+    else if (miss > 0) outcomes.push({ phrase, kind: "error", why: "the phrase was still visible after sabotage (for example split across tags)" });
+    else outcomes.push({ phrase, kind: "passed" });
+  }
+  const caught = outcomes.find((o) => o.kind === "caught");
+  if (caught) {
+    say("FOREMAN-COUNTER-TAKE-CAUGHT", `the test failed as it should with "${caught.phrase}" removed: ${caught.why}`);
+    process.exit(0);
+  }
+  const error = outcomes.find((o) => o.kind === "error");
+  if (error) fail("FOREMAN-COUNTER-TAKE-ERROR", `"${error.phrase}": ${error.why}`);
+  fail("FOREMAN-HOLLOW", "the test still passed with the criterion's promised text removed from the page");
 }
 
-const { stats } = result;
-if (!stats || stats.expected + stats.unexpected === 0) {
-  fail("FOREMAN-COUNTER-TAKE-ERROR", `the test never ran (exit ${result.status}). ${result.stderr.split("\n").slice(-3).join(" ")}`);
-}
-if (stats.unexpected > 0) {
-  console.log(`FOREMAN-COUNTER-TAKE-CAUGHT: ${id} ${mode}: the test failed as it should: ${firstError(result.report)}`);
+// mode === "base"
+if (!baseDir || !existsSync(path.join(baseDir, "server.js"))) fail("FOREMAN-BASE-INCONCLUSIVE", "no base build to run against");
+// The workflow copied this commit's approved test file and Playwright config into the base
+// worktree, so the same test runs against the older app code.
+const r = await runPlaywright({ cwd: baseDir, env: {}, outDir: path.join(process.cwd(), "test-results/counter-take-base") });
+const baseSha = existsSync(path.join(baseDir, ".foreman-base-sha")) ? readFileSync(path.join(baseDir, ".foreman-base-sha"), "utf8").trim() : "unknown";
+console.log(`Base build: ${baseSha}`);
+if (ran(r) && r.stats.unexpected > 0) {
+  say("FOREMAN-COUNTER-TAKE-CAUGHT", `the test failed on the code from before it was written: ${firstError(r.report)}`);
   process.exit(0);
 }
-fail(
-  "FOREMAN-HOLLOW",
-  mode === "sabotage"
-    ? "the test still passed with the criterion's promised text removed from the page"
-    : "the test already passed on the code from before it was written",
-);
+fail("FOREMAN-BASE-INCONCLUSIVE", ran(r) ? "the test also passes on the code from before it was written (the feature may predate the test)" : `the test did not run on the base build (exit ${r.status})`);

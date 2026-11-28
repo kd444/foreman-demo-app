@@ -21,6 +21,10 @@ export default defineConfig({
     command: "node server.js",
     url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
+    // The app under test must not be able to tell a counter-take run from a normal one.
+    env: Object.fromEntries(
+      Object.entries(process.env).filter(([k, v]) => !k.startsWith("FOREMAN_") && v !== undefined),
+    ) as Record<string, string>,
     timeout: 30_000,
   },
 });

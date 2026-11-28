@@ -6,13 +6,16 @@
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
+    <header class="brand"><span class="mark"></span>Acme <span class="sub">Store</span></header>
     <main class="card">
       <h1>Checkout</h1>
       <p class="line"><span>Acme Annual plan</span><span>$100.00</span></p>
       <form id="discount-form" novalidate>
         <label for="code">Discount code</label>
-        <input id="code" name="code" autocomplete="off" />
-        <button type="submit" id="apply">Apply</button>
+        <div class="code-row">
+          <input id="code" name="code" autocomplete="off" />
+          <button type="submit" id="apply">Apply</button>
+        </div>
       </form>
       <p id="discount-msg" role="status" hidden></p>
       <p class="line total"><span>Order total</span><span id="order-total">$100.00</span></p>

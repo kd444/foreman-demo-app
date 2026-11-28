@@ -50,9 +50,15 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Run criterion test
         run: npx playwright test "$FOREMAN_TEST_FILE"
-      # Counter-takes: Foreman only trusts a passing test that can also fail. Each step below
-      # SUCCEEDS when the test FAILS on purpose, and FAILS (printing FOREMAN-HOLLOW) when the test
-      # still passes. Step names are read by the Agent Foreman Forge app; keep them in sync.
+      # Counter-takes: Foreman only trusts a passing test that can also fail. The sabotage step
+      # SUCCEEDS only when the test FAILS on an assertion with the promised text removed; it FAILS
+      # (printing FOREMAN-HOLLOW) when the test still passes. The base step only reports.
+      # Step names are read by the Agent Foreman Forge app; keep them in sync.
+      # The app's own code ran during the test above. Put Foreman's files back exactly as they are
+      # on the default branch before trying to make the test fail.
+      - name: Restore Foreman files
+        if: success()
+        run: git checkout "origin/${{ github.event.repository.default_branch }}" -- foreman tests/foreman playwright.config.ts package.json package-lock.json
       - name: "Counter-take: sabotaged page"
         if: success() && matrix.sabotage != '[]'
         run: node foreman/counter-take.mjs sabotage
@@ -74,6 +80,13 @@ jobs:
           cp playwright.config.ts ../foreman-base/
           ln -s "$PWD/node_modules" ../foreman-base/node_modules
           node foreman/counter-take.mjs base ../foreman-base
+      # Fails if anything changed Foreman's files or added npm config while the job ran.
+      # Agent Foreman refuses a run whose Integrity check did not succeed.
+      - name: Integrity check
+        if: always()
+        run: |
+          git diff --exit-code "origin/${{ github.event.repository.default_branch }}" -- foreman tests/foreman playwright.config.ts package.json package-lock.json
+          test ! -e .npmrc && test ! -e .yarnrc && test ! -e .yarnrc.yml
       - name: Job summary
         if: always()
         run: node foreman/summary.mjs >> "$GITHUB_STEP_SUMMARY"

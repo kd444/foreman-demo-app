@@ -1,59 +1,126 @@
 // Sabotage proxy for the Foreman counter-take.
 //
-// Sits in front of the app under test and forwards every request unchanged, except that HTML
-// pages get a small script injected that keeps deleting the criterion's promised text from the
-// page (for example "Check your inbox"), including text that appears later through JavaScript.
-// Everything else (API calls, status codes, timing) is untouched, so a test that only checks
-// "the API returned 200" still passes here. A test that really checks what the user sees fails.
+// Sits in front of the app under test and forwards every request, except that HTML pages get a
+// small script that keeps removing the criterion's promised text (for example "$80.00") from the
+// page, including text that appears later through JavaScript. API calls, status codes and timing
+// are untouched, so a test that only checks "the API returned 200" still passes here; a test that
+// really checks what the user sees fails.
+//
+// The proxy also reports back what happened in the browser, so the counter-take can tell a real
+// HOLLOW test apart from a sabotage that did not work:
+//   GET /__foreman/ready  - the sabotage script ran on a page
+//   GET /__foreman/miss   - the phrase was still visible after scrubbing (e.g. split across tags)
+// The app never sees these requests, the proxy's port, or a Referer/Origin pointing at it.
 import http from "node:http";
+import zlib from "node:zlib";
 
-// Runs in the browser. Removes each phrase from every text node, now and whenever the DOM changes.
+// Runs in the browser. Removes each phrase from text and from text-like attributes, now and
+// whenever the DOM changes, then checks the rendered text and reports a miss if it is still there.
 const browserScript = (phrases) => `<script>(() => {
-  const phrases = ${JSON.stringify(phrases)}.map((p) => p.toLowerCase());
+  const phrases = ${JSON.stringify(phrases)};
+  const norm = (s) => String(s || "").replace(/\\s+/g, " ").toLowerCase();
+  const strip = (v) => {
+    let out = v;
+    for (const p of phrases) {
+      const lp = p.toLowerCase();
+      let i = out.toLowerCase().indexOf(lp);
+      while (i >= 0) { out = out.slice(0, i) + out.slice(i + p.length); i = out.toLowerCase().indexOf(lp); }
+    }
+    return out;
+  };
+  const ATTRS = ["placeholder", "aria-label", "alt", "title", "value"];
   const scrub = (root) => {
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-      let v = n.nodeValue;
-      for (const p of phrases) {
-        let i = v.toLowerCase().indexOf(p);
-        while (i >= 0) { v = v.slice(0, i) + v.slice(i + p.length); i = v.toLowerCase().indexOf(p); }
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    for (let n = walker.currentNode; n; n = walker.nextNode()) {
+      if (n.nodeType === 3) {
+        const tag = n.parentNode && n.parentNode.nodeName;
+        if (tag === "SCRIPT" || tag === "STYLE") continue;
+        const v = strip(n.nodeValue);
+        if (v !== n.nodeValue) n.nodeValue = v;
+      } else if (n.nodeType === 1) {
+        for (const a of ATTRS) if (n.hasAttribute && n.hasAttribute(a)) { const v = strip(n.getAttribute(a)); if (v !== n.getAttribute(a)) n.setAttribute(a, v); }
+        if (n.shadowRoot) scrub(n.shadowRoot);
       }
-      if (v !== n.nodeValue) n.nodeValue = v;
     }
   };
-  new MutationObserver(() => scrub(document.documentElement))
-    .observe(document.documentElement, { childList: true, subtree: true, characterData: true });
-  document.addEventListener("DOMContentLoaded", () => scrub(document.documentElement));
+  let reported = false;
+  const check = () => {
+    if (reported || !document.body) return;
+    const text = norm(document.body.innerText);
+    if (phrases.some((p) => text.includes(norm(p)))) { reported = true; fetch("/__foreman/miss").catch(() => {}); }
+  };
+  const run = () => { scrub(document.documentElement); setTimeout(check, 50); };
+  new MutationObserver(run).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+  document.addEventListener("DOMContentLoaded", () => { run(); fetch("/__foreman/ready").catch(() => {}); });
 })();</script>`;
 
+const decode = (buf, enc) => {
+  if (enc === "gzip") return zlib.gunzipSync(buf);
+  if (enc === "deflate") return zlib.inflateSync(buf);
+  if (enc === "br") return zlib.brotliDecompressSync(buf);
+  return buf;
+};
+
+// Puts the script as early as possible without breaking the doctype (no quirks mode) and without
+// matching <header>.
+const inject = (html, script) => {
+  const head = html.match(/<head(\s[^>]*)?>/i);
+  if (head) return html.replace(head[0], head[0] + script);
+  const doctype = html.match(/^\s*<!doctype[^>]*>/i);
+  if (doctype) return doctype[0] + script + html.slice(doctype[0].length);
+  return script + html;
+};
+
 /**
- * Starts the proxy. Returns the http.Server; call server.close() when done.
+ * Starts the proxy. Resolves with { server, stats } once listening, or rejects (e.g. EADDRINUSE).
+ * stats.ready / stats.miss count reports from the browser.
  * @param {{ port: number, upstream: string, phrases: string[] }} opts
  */
 export function startSabotageProxy({ port, upstream, phrases }) {
   const target = new URL(upstream);
-  const inject = browserScript(phrases);
+  const self = `http://localhost:${port}`;
+  const script = browserScript(phrases);
+  const stats = { ready: 0, miss: 0 };
   const server = http.createServer((req, res) => {
+    if (req.url === "/__foreman/ready" || req.url === "/__foreman/miss") {
+      stats[req.url.endsWith("ready") ? "ready" : "miss"] += 1;
+      res.writeHead(204);
+      return res.end();
+    }
+    // Hide the proxy from the app: same Host, Origin and Referer it would see without it.
     const headers = { ...req.headers, host: target.host, "accept-encoding": "identity" };
+    for (const h of ["origin", "referer"]) if (headers[h]) headers[h] = String(headers[h]).split(self).join(target.origin);
     const up = http.request(
       { hostname: target.hostname, port: target.port, path: req.url, method: req.method, headers },
       (upRes) => {
-        const type = String(upRes.headers["content-type"] || "");
+        const out = { ...upRes.headers };
+        // Keep the browser on the proxy when the app redirects to its own absolute URL.
+        if (out.location) out.location = String(out.location).split(target.origin).join(self);
+        const type = String(out["content-type"] || "");
         if (!type.includes("text/html")) {
-          res.writeHead(upRes.statusCode, upRes.headers);
+          res.writeHead(upRes.statusCode, out);
           upRes.pipe(res);
           return;
         }
-        let body = "";
-        upRes.setEncoding("utf8");
-        upRes.on("data", (c) => (body += c));
+        const chunks = [];
+        upRes.on("data", (c) => chunks.push(c));
         upRes.on("end", () => {
-          // Inject as early as possible so the observer sees every later change.
-          const out = /<head[^>]*>/i.test(body) ? body.replace(/<head[^>]*>/i, (m) => m + inject) : inject + body;
-          const h = { ...upRes.headers };
-          delete h["content-length"];
-          res.writeHead(upRes.statusCode, h);
-          res.end(out);
+          let raw = Buffer.concat(chunks);
+          try {
+            raw = decode(raw, String(out["content-encoding"] || "").toLowerCase());
+          } catch {
+            // Not actually compressed: use as is.
+          }
+          const charset = (type.match(/charset=([^;]+)/i) || [])[1] || "utf-8";
+          const enc = /^(latin1|iso-8859-1|windows-1252)$/i.test(charset.trim()) ? "latin1" : "utf8";
+          const body = inject(raw.toString(enc), script);
+          delete out["content-length"];
+          delete out["content-encoding"];
+          // The injected inline script must be allowed to run.
+          delete out["content-security-policy"];
+          delete out["content-security-policy-report-only"];
+          res.writeHead(upRes.statusCode, out);
+          res.end(Buffer.from(body, enc));
         });
       },
     );
@@ -63,6 +130,8 @@ export function startSabotageProxy({ port, upstream, phrases }) {
     });
     req.pipe(up);
   });
-  server.listen(port);
-  return server;
+  return new Promise((resolve, reject) => {
+    server.once("error", reject);
+    server.listen(port, () => resolve({ server, stats }));
+  });
 }
