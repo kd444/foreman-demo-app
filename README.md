@@ -42,7 +42,8 @@ under the title → **Done Contract** (Jira remembers it afterwards).
    and still passed with “$80.00” removed from the page. Try to move the item to **Done**: refused,
    `C1 (hollow proof)`.
 2. **Approve a real test.** In the panel: **Approve test** → **Approve this test** (defaults to
-   `main`). You approve the reviewed test that checks the order total; its new blob is pinned.
+   `main`). You approve the reviewed test that checks the order total; its new blob is pinned,
+   and the old verdict turns **STALE** (it was checked against a test nobody approves any more).
 3. **REJECTED.** **Add proof** → paste
    `https://github.com/kd444/foreman-demo-app/actions/runs/46196990438` (the agent's code):
    “'$80.00' didn't appear within 2 seconds”.
