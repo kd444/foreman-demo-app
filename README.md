@@ -78,12 +78,13 @@ Open the installation link from the Devpost submission (a Forge "sharing" link),
 ### 2. Load the demo (one click)
 Go to Jira settings (gear) → **Apps** → **Agent Foreman** (left sidebar) → **Sample data**. Pick your project and click **Load demo**.
 
-This attaches the Done gate to the project and creates two work items. Each is bound to a real test and a real CI run in this repository:
+This attaches the Done gate to the project and creates three work items. Each is bound to a real test and a real CI run in this repository:
 
 | Work item | What Foreman says |
 | --- | --- |
 | [Foreman demo] Apply discount code SAVE20 at checkout | **HOLLOW** |
 | [Foreman demo] Password reset shows a confirmation | **REJECTED** |
+| [Foreman demo] SAVE20 total, with the discount API in its own repo | **PROVEN**, already Done |
 
 ### 3. Walk the SAVE20 story
 1. **HOLLOW.** Try to move the item to **Done**. Jira refuses it with `C1 (hollow proof)`.
@@ -102,6 +103,17 @@ Every verdict is computed live from GitHub's API. Nothing is pre-stored, and no 
 - The answer is the same as before, because the code didn't change, but now you watched it being decided.
 
 > Use **Re-run C1** in Jira, not GitHub's own "Re-run jobs" button on the old runs.
+
+### 4. Done isn't forever
+Open the third item. It's Done, and C1 is proven against the discount API in [kd444/foreman-demo-api](https://github.com/kd444/foreman-demo-api) at commit `abcf5d1`. The checkout on branch `split-api` calls that API, and Foreman Verify starts it at its current commit before the test runs.
+
+1. Press **Check for changes**. The API repo has changed since that proof, so C1 turns **STALE**.
+   - The panel shows the commit and the files it touched.
+   - Foreman comments on the Done item.
+   - The same check also runs every hour.
+2. Press **Re-run C1**. A fresh run tests the checkout against today's API and proves it again, showing "Proven against kd444/foreman-demo-api@6fc1c42" and a new Proof Snap.
+
+Along the way, the API's "v2" commit renamed `totalCents`. The checkout test caught it: "$80.00" never appeared ([run 46302639858](https://github.com/kd444/foreman-demo-app/actions/runs/46302639858)). The fix keeps the old field.
 
 ### Optional: other routes to Done
 - **Board / REST / Rovo:** every route through the workflow hits the same validator. Ask the **Agent Foreman** Rovo agent to move the item to Done, and it reports Jira's HTTP 400 word for word.
