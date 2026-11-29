@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const PORT = Number(process.env.PORT || 3000);
+const DISCOUNT_API_URL = process.env.DISCOUNT_API_URL || "http://localhost:4000";
 const PUBLIC_DIR = path.join(__dirname, "public");
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css" };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -25,6 +26,22 @@ const server = http.createServer((req, res) => {
       if (!EMAIL_RE.test(email)) return sendJson(res, 400, { ok: false, error: "Enter a valid email address." });
       // Simulate the mail service taking a moment.
       setTimeout(() => sendJson(res, 200, { ok: true }), 400);
+    });
+    return;
+  }
+
+  // The discount API lives in its own repo (kd444/foreman-demo-api); the checkout forwards to it.
+  if (req.method === "POST" && req.url === "/api/discount") {
+    let raw = "";
+    req.on("data", (c) => (raw += c));
+    req.on("end", async () => {
+      try {
+        const up = await fetch(`${DISCOUNT_API_URL}/api/discount`, { method: "POST", headers: { "content-type": "application/json" }, body: raw });
+        res.writeHead(up.status, { "content-type": "application/json" });
+        res.end(await up.text());
+      } catch (e) {
+        sendJson(res, 502, { ok: false, error: "The discount service is unavailable." });
+      }
     });
     return;
   }

@@ -1,0 +1,3 @@
+[
+  { "repo": "kd444/foreman-demo-api", "ref": "main", "start": "node server.js", "port": 4000, "health": "/health" }
+]
