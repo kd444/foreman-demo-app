@@ -11,6 +11,7 @@ The demo app and CI workflow for **Agent Foreman**, a Jira (Forge) app built for
 - A workflow validator refuses **Done** until every criterion has fresh, checked proof.
 - Before Foreman trusts a passing test, it **attacks the proof**. It reruns the test with the criterion's promised text erased from the page.
 - A test that still passes never looked at the screen. Foreman marks it **HOLLOW**, and Done stays blocked.
+- The frames it judged are shown in the ticket (**Proof Snap**), next to a link to the full CI evidence.
 
 **Contents:**
 - [The hollow test, explained](#the-hollow-test-explained)
@@ -128,6 +129,14 @@ Each criterion in the panel shows:
 | ![HOLLOW in the Done Contract panel](docs/images/jira-hollow.png) | ![REJECTED with the failing Playwright line and a link to the CI job](docs/images/jira-rejected.png) | ![PROVEN, with the approved test pinned by blob](docs/images/jira-proven.png) |
 
 On a REJECTED criterion, the panel quotes the failing Playwright assertion. **Open CI job (screenshot + video in artifacts)** goes straight to the job.
+
+**Proof Snap** shows the frames Foreman judged right in the ticket, taken from the run's own CI artifact. Foreman saves them, so they stay after GitHub deletes the artifact.
+- The **left** frame is the page the approved test saw.
+- The **right** frame is the same page with the criterion's quoted text erased by Foreman, with the result under each.
+
+| HOLLOW: the erase changed nothing and the test still passed | PROVEN: the test failed once "$80.00" was erased |
+| --- | --- |
+| ![Proof Snap on a HOLLOW criterion](docs/images/proof-snap-hollow.png) | ![Proof Snap on a PROVEN criterion](docs/images/proof-snap-proven.png) |
 
 ### 2. In the GitHub Actions run
 The Evidence link opens a **Foreman Verify** run. Each criterion has its own job, named `verify Cn criterion:<hash12>`. The hash ties the job to one exact version of the criterion text.
