@@ -96,7 +96,12 @@ This attaches the Done gate to the project and creates two work items. Each is b
 
 Every verdict is computed live from GitHub's API. Nothing is pre-stored, and no LLM decides a verdict.
 
-> Please don't press **Re-run C1** in the panel during judging. It starts a new CI run in this repo.
+**6. Watch a live run (optional, about 3 minutes).** On any SAVE20 item, press **Re-run C1**.
+- Foreman starts a brand-new Foreman Verify run in GitHub Actions on the same commit the proof is about.
+- The panel follows the run and checks it when it finishes. The verdict, the evidence link and the Proof Snap frames then come from *that* run.
+- The answer is the same as before, because the code didn't change, but now you watched it being decided.
+
+> Use **Re-run C1** in Jira, not GitHub's own "Re-run jobs" button on the old runs.
 
 ### Optional: other routes to Done
 - **Board / REST / Rovo:** every route through the workflow hits the same validator. Ask the **Agent Foreman** Rovo agent to move the item to Done, and it reports Jira's HTTP 400 word for word.
