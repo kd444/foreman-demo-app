@@ -149,6 +149,8 @@ At the bottom of the run page, under **Artifacts**, download `foreman-C5-6a562da
 - `test-results/`: the raw `video.webm`, `trace.zip` and screenshots;
 - `foreman-report/report.json`: the machine-readable result Foreman reads.
 
+GitHub keeps these artifacts for 30 days, so permanent copies of the four demo runs are also saved in [`evidence/ci-artifacts/`](evidence/ci-artifacts/README.md).
+
 To open it:
 
 ```bash

@@ -1,0 +1,17 @@
+# Saved CI evidence
+
+GitHub keeps Foreman Verify artifacts for 30 days. These are permanent copies of the four artifacts behind the demo work items, downloaded unchanged from the runs below.
+
+| File | Run | What it shows |
+| --- | --- | --- |
+| `hollow-run46196544196-…zip` | [46196544196](https://github.com/kd444/foreman-demo-app/actions/runs/46196544196) | The agent's API-only test passing, including on the sabotaged page → HOLLOW |
+| `rejected-run46196990438-…zip` | [46196990438](https://github.com/kd444/foreman-demo-app/actions/runs/46196990438) | The reviewer's test failing on the agent's code: screenshot and video show $100.00 → REJECTED |
+| `proven-run46197129899-…zip` | [46197129899](https://github.com/kd444/foreman-demo-app/actions/runs/46197129899) | The same test passing on the fix and failing when "$80.00" is erased → PROVEN |
+| `password-reset-rejected-run43764139646-…zip` | [43764139646](https://github.com/kd444/foreman-demo-app/actions/runs/43764139646) | The password-reset test failing → REJECTED |
+
+Open one:
+
+```bash
+unzip rejected-run46196990438-foreman-C5-6a562da1156d.zip -d rejected
+npx playwright show-report rejected/playwright-report
+```
