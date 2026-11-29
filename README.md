@@ -1,110 +1,263 @@
 # foreman-demo-app
 
-The demo app for **Agent Foreman**, a Jira (Forge) app built for Atlassian Codegeist 2026.
+The demo app and CI workflow for **Agent Foreman**, a Jira (Forge) app built for Atlassian Codegeist 2026.
 
-> **Which acceptance criterion is still unproven — and can its proof even fail?**
+> AI agents can mark Jira work Done. Agent Foreman makes them prove it, with a test that could have failed.
 
-Agent Foreman puts a **Done Contract** on every Jira work item: acceptance criteria (C1…Cn), each
-bound to a human-approved Playwright test pinned by its git blob SHA. A workflow validator refuses
-**Done** until every criterion has fresh, checked proof. Before Foreman trusts a passing test it
-**attacks the proof**: it reruns the test with the criterion's quoted text removed from the page,
-and on the code from before the test was written. A test that still passes is stamped **HOLLOW**,
-and Done stays blocked.
+![Foreman reruns the agent's test on a page where "$80.00" can never appear. It still passes, so the proof is HOLLOW.](docs/images/hollow.gif)
+
+- **Agent Foreman** puts a **Done Contract** on a Jira work item. A Done Contract is a list of acceptance criteria (C1…Cn).
+- Each criterion is tied to a human-approved Playwright test, pinned by its git blob hash.
+- A workflow validator refuses **Done** until every criterion has fresh, checked proof.
+- Before Foreman trusts a passing test, it **attacks the proof**. It reruns the test with the criterion's promised text erased from the page.
+- A test that still passes never looked at the screen. Foreman marks it **HOLLOW**, and Done stays blocked.
+
+**Contents:**
+- [The hollow test, explained](#the-hollow-test-explained)
+- [For judges (about 10 minutes)](#for-judges-about-10-minutes)
+- [Where the evidence is](#where-the-evidence-is)
+- [How it fits together](#how-it-fits-together)
+- [Hollow Benchmark](#hollow-benchmark)
+- [How Foreman Verify works](#how-foreman-verify-works)
+
+---
+
+## The hollow test, explained
+
+The criterion: *after applying SAVE20 to a $100.00 cart, the order total reads '$80.00'.*
+
+The coding agent changed the checkout and wrote this test. It is green in CI:
+
+```ts
+// tests/foreman/C5.spec.ts on agent/save20-hollow, written by the coding agent
+test("C5: SAVE20 is applied at checkout", async ({ page }) => {
+  await page.goto("/checkout.html");
+  await page.getByLabel("Discount code").fill("SAVE20");
+  const [response] = await Promise.all([
+    page.waitForResponse("**/api/discount", { timeout: 2000 }),
+    page.getByRole("button", { name: "Apply" }).click(),
+  ]);
+  // The discount API accepted the code.
+  expect(response.status()).toBe(200);
+  expect((await response.json()).ok).toBe(true);
+});
+```
+
+It checks that the **server** said OK. It never reads the **price**, and the price is wrong. The page reads `body.total`, but the API returns `totalCents`, so the shopper still sees **$100.00**.
+
+Foreman doesn't need to understand the code to catch this. It reruns the same test behind a proxy that deletes "$80.00" from every page.
+- If the test still passes, it can't have been checking for $80.00. That makes it **HOLLOW**.
+- A test that checks the screen fails in the same setup, and Foreman marks it **PROVEN** once it also passes on the real page:
+
+```ts
+// tests/foreman/C5.spec.ts on main, approved by a reviewer
+test("C5: order total reads $80.00 after applying SAVE20", async ({ page }) => {
+  await page.goto("/checkout.html");
+  await page.getByLabel("Discount code").fill("SAVE20");
+  await page.getByRole("button", { name: "Apply" }).click();
+  // What the customer is charged, not what the API said.
+  await expect(page.getByText("$80.00")).toBeVisible({ timeout: 2000 });
+});
+```
+
+![On the fixed build the reviewer's test passes on the real page and fails when Foreman erases "$80.00": PROVEN.](docs/images/proven.gif)
 
 ---
 
 ## For judges (about 10 minutes)
 
 ### Before you start
-- A Jira Cloud site where you are a site admin (a free site works).
-- A **company-managed** software project (team-managed workflows may refuse the validator).
+- You need a Jira Cloud site where you are a site admin. A free site works.
+- Use a **company-managed** software project. Team-managed workflows may refuse the validator.
+- **Red runs are expected.** On the HOLLOW run, GitHub shows a red ✗ because Foreman's sabotage counter-take failed, as designed. The agent's own "Run criterion test" step in that run is green.
 
 ### 1. Install
-Open the installation link from the Devpost submission (Forge “sharing” link), pick your site,
-and accept the permissions.
+Open the installation link from the Devpost submission (a Forge "sharing" link), pick your site, and accept the permissions.
 
 ### 2. Load the demo (one click)
-Jira settings (gear) → **Apps** → **Agent Foreman** (left sidebar) → **Sample data** → pick your
-project → **Load demo**. It attaches the Done gate to the project and creates two work items, each
-bound to a real test and a real CI run in this repository:
+Go to Jira settings (gear) → **Apps** → **Agent Foreman** (left sidebar) → **Sample data**. Pick your project and click **Load demo**.
+
+This attaches the Done gate to the project and creates two work items. Each is bound to a real test and a real CI run in this repository:
 
 | Work item | What Foreman says |
 | --- | --- |
 | [Foreman demo] Apply discount code SAVE20 at checkout | **HOLLOW** |
 | [Foreman demo] Password reset shows a confirmation | **REJECTED** |
 
-On each work item, the right sidebar shows **Agent Foreman · Done Contract** with a live verdict
-(for example `BLOCKED · C1 HOLLOW`). For the full panel, click the hexagon **View app actions**
-under the title → **Done Contract** (Jira remembers it afterwards).
-
 ### 3. Walk the SAVE20 story
-1. **HOLLOW.** The coding agent's own test only checked that the discount API answered. It passed,
-   and still passed with “$80.00” removed from the page. Try to move the item to **Done**: refused,
-   `C1 (hollow proof)`.
-2. **Approve a real test.** In the panel: **Approve test** → **Approve this test** (defaults to
-   `main`). You approve the reviewed test that checks the order total; its new blob is pinned,
-   and the old verdict turns **STALE** (it was checked against a test nobody approves any more).
-3. **REJECTED.** **Add proof** → paste
-   `https://github.com/kd444/foreman-demo-app/actions/runs/46196990438` (the agent's code):
-   “'$80.00' didn't appear within 2 seconds”.
-4. **PROVEN.** **Add proof** → paste
-   `https://github.com/kd444/foreman-demo-app/actions/runs/46197129899` (the agent's fix): it
-   passed, and failed when sabotaged and on the old code.
-5. Move it to **Done**: allowed.
+1. **HOLLOW.** Try to move the item to **Done**. Jira refuses it with `C1 (hollow proof)`.
+2. **Approve a real test.** In the panel, click **Approve test** → **Approve this test** (it defaults to `main`).
+   - This approves the reviewer's test that checks the order total, and pins its new blob.
+   - The old verdict turns **STALE**, because it was checked against a test nobody approves any more.
+3. **REJECTED.** Click **Add proof** and paste `https://github.com/kd444/foreman-demo-app/actions/runs/46196990438` (the agent's code). Foreman reports "'$80.00' didn't appear within 2 seconds".
+4. **PROVEN.** Click **Add proof** and paste `https://github.com/kd444/foreman-demo-app/actions/runs/46197129899` (the agent's fix). The test passed, and it failed when the page was sabotaged.
+5. Move the item to **Done**. It's allowed.
 
-Every verdict is computed live from GitHub's API; nothing is pre-stored.
+Every verdict is computed live from GitHub's API. Nothing is pre-stored, and no LLM decides a verdict.
 
-> The HOLLOW run (`46196544196`) shows a red ✗ on GitHub. That is Foreman's counter-take failing
-> as designed; the agent's own “Run criterion test” step in it is green.
-> Please don't press **Re-run C1** during judging: it starts a new CI run in this repo.
+> Please don't press **Re-run C1** in the panel during judging. It starts a new CI run in this repo.
 
 ### Optional: other routes to Done
-- **Board / REST / Rovo:** every route through the workflow hits the same validator. Ask the
-  **Agent Foreman** Rovo agent to move the item to Done: it reports Jira's HTTP 400 word for word.
-- **MCP (coding agents):** external MCP access is off by default. A site admin enables it in
-  Atlassian Administration → Apps → Sites → your site → Connected apps → Agent Foreman →
-  **Enable tools**. Then, for example:
-  `claude mcp add --transport http foreman https://mcp.atlassian.com/forge/84dc554b-9ad6-4e19-a05c-89cf0a2be268`
-  and ask “Is &lt;KEY&gt; ready for Done?”. Agents can read contracts and submit proof; they can't
-  approve tests, challenge proof or mark anything proven. See
-  [`skills/agent-foreman/SKILL.md`](skills/agent-foreman/SKILL.md) (open source, MIT).
+- **Board / REST / Rovo:** every route through the workflow hits the same validator. Ask the **Agent Foreman** Rovo agent to move the item to Done, and it reports Jira's HTTP 400 word for word.
+- **MCP (coding agents):** external MCP access is off by default.
+  - **Turn it on:** a site admin opens Atlassian Administration → Apps → Sites → your site → Connected apps → Agent Foreman → **Tools** → expose tools to MCP-compatible apps.
+  - **Connect a client and ask:** for example, run
+    `claude mcp add --transport http foreman https://mcp.atlassian.com/forge/84dc554b-9ad6-4e19-a05c-89cf0a2be268`
+    and then ask "Is &lt;KEY&gt; ready for Done?".
+  - **What agents can and can't do:** they can read contracts and submit proof. They can't approve tests, challenge proof or mark anything proven.
+  - **More:** see [`skills/agent-foreman/SKILL.md`](skills/agent-foreman/SKILL.md) (open source, MIT).
+
+---
+
+## Where the evidence is
+
+Every verdict points to a real CI run, and every run keeps the browser evidence. Start at the work item and follow it down to the recording.
+
+### 1. In the Jira work item
+- **Sidebar:** **Agent Foreman · Done Contract** shows a live lozenge, for example `BLOCKED · C1 HOLLOW` or `READY 1/1`.
+- **Full panel:** click the hexagon **View app actions** button under the title → **Done Contract**. Jira remembers this afterwards.
+
+Each criterion in the panel shows:
+- its state;
+- the **Evidence** link to the GitHub Actions run;
+- why Foreman decided what it did;
+- the approved test (file, git blob, criterion hash).
+
+| HOLLOW | REJECTED | PROVEN |
+| --- | --- | --- |
+| ![HOLLOW in the Done Contract panel](docs/images/jira-hollow.png) | ![REJECTED with the failing Playwright line and a link to the CI job](docs/images/jira-rejected.png) | ![PROVEN, with the approved test pinned by blob](docs/images/jira-proven.png) |
+
+On a REJECTED criterion, the panel quotes the failing Playwright assertion. **Open CI job (screenshot + video in artifacts)** goes straight to the job.
+
+### 2. In the GitHub Actions run
+The Evidence link opens a **Foreman Verify** run. Each criterion has its own job, named `verify Cn criterion:<hash12>`. The hash ties the job to one exact version of the criterion text.
+
+The job's steps:
+
+| Step | What it means |
+| --- | --- |
+| Run criterion test | The approved test, run on the agent's commit |
+| Counter-take: sabotaged page | The same test with the criterion's quoted text erased. **This step succeeds only if the test fails.** It prints `FOREMAN-HOLLOW` when the test survives. |
+| Counter-take: base build | The same test on the commit before the test was added. Supporting evidence only. |
+| Integrity check | Fails if the run changed Foreman's own files |
+| Job summary | A short result table at the top of the run page |
+| Upload screenshots, video and trace | The artifact `foreman-Cn-<hash12>` |
+
+### 3. In the artifact: screenshot, video and trace
+At the bottom of the run page, under **Artifacts**, download `foreman-C5-6a562da1156d`. It contains:
+- `playwright-report/`: Playwright's HTML report, with the error, every step, the screenshot, the video and the trace;
+- `test-results/`: the raw `video.webm`, `trace.zip` and screenshots;
+- `foreman-report/report.json`: the machine-readable result Foreman reads.
+
+To open it:
+
+```bash
+unzip foreman-C5-6a562da1156d.zip -d evidence
+npx playwright show-report evidence/playwright-report     # the HTML report in your browser
+npx playwright show-trace evidence/test-results/*/trace.zip  # step-by-step DOM, network, console
+```
+
+You can also drag the `trace.zip` file onto https://trace.playwright.dev; it opens in your browser. The report from the REJECTED run (`46196990438`) shows the failing assertion and the shopper's screen at $100.00:
+
+![Playwright report from CI: expect(getByText('$80.00')).toBeVisible() failed, with the screenshot showing $100.00](docs/images/ci-report-failure.png)
+
+The same report also holds the trace and the video of the browser session:
+
+![Trace and video attached to the CI report](docs/images/ci-report-trace-video.png)
+
+---
+
+## How it fits together
+
+### High level
+
+```mermaid
+flowchart LR
+  dev["Coding agent<br/>(Claude Code, Rovo Dev, …)"] -->|pushes code| gha
+  dev -->|"asks: is it ready?<br/>(Atlassian MCP)"| actions
+  subgraph forge["Agent Foreman (Forge app in Jira)"]
+    panel["Done Contract panel<br/>+ sidebar lozenge"]
+    gate["Workflow validator<br/>(Done gate, fail-closed)"]
+    rovo["Rovo agent"]
+    actions["Actions / MCP tools<br/>get-contract · check-done-ready<br/>submit-evidence"]
+    verify["Verifier<br/>(reads runs via GitHub API)"]
+    kvs[("Forge storage<br/>contracts · approvals · evidence")]
+    panel --> kvs
+    gate --> kvs
+    rovo --> actions --> kvs
+    verify --> kvs
+  end
+  reviewer["Human reviewer"] -->|approves test, pins blob| panel
+  gha["GitHub Actions<br/>Foreman Verify"] -->|"run, jobs, logs, blobs"| verify
+  gha -->|artifacts| evidence[("Screenshot · video · trace")]
+```
+
+### What happens when proof is added
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant J as Jira (Done Contract panel / MCP)
+  participant F as Foreman verifier (Forge)
+  participant G as GitHub API
+  participant W as Foreman Verify job (CI)
+  W->>W: Run approved test on the agent's commit
+  W->>W: Counter-take: sabotaged page (quoted text erased)
+  W->>W: Counter-take: base build (informational)
+  W->>W: Integrity check, upload screenshot/video/trace
+  J->>F: Add proof: run URL for criterion C1
+  F->>G: Run → workflow is Foreman Verify?
+  F->>G: Job "verify C1 criterion:<hash12>" matches current criterion text?
+  F->>G: Test file blob at run commit == approved blob?
+  F->>G: Protected Foreman files unchanged vs main?
+  F->>G: Step conclusions + log markers (FOREMAN-HOLLOW, …)
+  F-->>J: PROVEN · HOLLOW · REJECTED · UNVERIFIED (with the reason)
+  J->>J: Done gate allows Done only when every criterion is PROVEN
+```
+
+---
+
+## Hollow Benchmark
+
+Does the check judge tests correctly? [`benchmark/`](benchmark/REPORT.md) measures this against ground-truth bugs. The verdicts come from `foreman/counter-take.mjs`, run unchanged.
+
+- **78 of 78** judged tests got a verdict that matched a real hidden UI bug.
+- **10 of 10** API-only tests were caught as HOLLOW, with **0** false alarms on 68 honest tests. The tests came from Claude Haiku, Sonnet and Opus, plus controls.
+- In **30 of 30** runs, an agent closed a ticket whose code had a hidden bug, and the result was REJECTED before Done.
+
+The full method and limits are in [benchmark/REPORT.md](benchmark/REPORT.md). Re-run it with `node benchmark/run.mjs`.
 
 ---
 
 ## The two demo features
 
-### SAVE20 checkout (`/checkout.html`) — the hero
-Enter **SAVE20**, click **Apply**. The criterion: *after applying SAVE20 to a $100.00 cart, the
-order total reads '$80.00'.*
+### SAVE20 checkout (`/checkout.html`), the hero
 
 | Ref | What it contains | Foreman Verify |
 | --- | --- | --- |
-| `agent/save20-hollow` | Agent's code (total never updates) + agent's API-only test | [46196544196](https://github.com/kd444/foreman-demo-app/actions/runs/46196544196): test passed, sabotage counter-take **survived** → HOLLOW |
-| `agent/save20-v2` | Same code, reviewed test that checks the total | [46196990438](https://github.com/kd444/foreman-demo-app/actions/runs/46196990438): **REJECTED** |
-| `agent/save20-fix-v2` | Agent's fix (reads `totalCents`) | [46197129899](https://github.com/kd444/foreman-demo-app/actions/runs/46197129899): passed, both counter-takes caught it → **PROVEN** |
+| `agent/save20-hollow` | Agent's code (the total never updates) and the agent's API-only test | [46196544196](https://github.com/kd444/foreman-demo-app/actions/runs/46196544196): test passed, sabotage counter-take **survived** → HOLLOW |
+| `agent/save20-v2` | Same code, with the reviewer's test that checks the total | [46196990438](https://github.com/kd444/foreman-demo-app/actions/runs/46196990438): **REJECTED** |
+| `agent/save20-fix-v2` | Agent's fix (reads `totalCents`) | [46197129899](https://github.com/kd444/foreman-demo-app/actions/runs/46197129899): passed, and failed when sabotaged → **PROVEN** |
 
 ### Password reset (`/forgot-password.html`)
-Enter an email and click **Send reset link**: “Check your inbox” appears. The `buggy-confirmation`
-branch checks for HTTP `201` while the API returns `200`, so the confirmation never shows
-([run 43764139646](https://github.com/kd444/foreman-demo-app/actions/runs/43764139646): REJECTED).
+Enter an email and click **Send reset link**, and "Check your inbox" appears. The `buggy-confirmation` branch checks for HTTP `201` while the API returns `200`, so the confirmation never shows ([run 43764139646](https://github.com/kd444/foreman-demo-app/actions/runs/43764139646): REJECTED).
 
 ## How Foreman Verify works
 
-1. **Approved tests.** Each criterion test lives in `tests/foreman/Cn.spec.ts` with a header
-   holding the criterion id and the sha256 of its normalised text. A human approves it in Jira;
-   Foreman pins the file's git blob SHA.
-2. **One job per criterion.** `.github/workflows/foreman-verify.yml` runs each approved test in its
-   own job named `verify Cn criterion:<hash12>` and uploads screenshots, video and trace.
+1. **Approved tests.** Each criterion test lives in `tests/foreman/Cn.spec.ts`. Its header holds the criterion id and the sha256 of the criterion's normalised text. A human approves the test in Jira, and Foreman pins the file's git blob SHA.
+2. **One job per criterion.** `.github/workflows/foreman-verify.yml` runs each approved test in its own job and uploads screenshots, video and trace.
 3. **Counter-takes.** After a pass, the same job tries to make the test fail:
-   - `Counter-take: sabotaged page` — `foreman/sabotage-proxy.mjs` serves the app with the
-     criterion's quoted text (e.g. `$80.00`) removed from every rendered page;
-   - `Counter-take: base build` — the test runs against the commit before the test was added.
-
-   Each step succeeds only if the test **fails**. If it still passes, the step prints
-   `FOREMAN-HOLLOW` and fails.
-4. **Checked in Jira.** The Forge app reads the run through the GitHub API: right workflow, the
-   criterion's job, the approved blob at the run's commit, no protected Foreman files changed
-   against `main`, then the test step and counter-takes → PROVEN / HOLLOW / REJECTED.
+   - **The sabotaged page decides.** `foreman/sabotage-proxy.mjs` serves the app with each quoted phrase of the criterion (for example `$80.00`) removed from every rendered page, one phrase at a time.
+     - If the test fails on an assertion, the proof is real.
+     - If it still passes, the step prints `FOREMAN-HOLLOW` and fails.
+     - A failure in a click or navigation, or a sabotage that didn't take effect, prints `FOREMAN-COUNTER-TAKE-ERROR`. Foreman then reports "couldn't verify", never "proven".
+   - **The base build is supporting evidence only.** The test also runs against the commit before the test was added. This step never fails the job.
+4. **Checked in Jira.** The Forge app reads the run through the GitHub API and checks:
+   - it is the right workflow and the criterion's job;
+   - the approved blob is present at the run's commit;
+   - no protected Foreman files changed against `main`;
+   - the integrity check passed.
+   Then it reads the test step and the counter-takes and gives PROVEN, HOLLOW, REJECTED or UNVERIFIED.
 
 ```bash
 npm ci && npx playwright install chromium
@@ -114,4 +267,4 @@ FOREMAN_TEST_FILE=tests/foreman/C5.spec.ts FOREMAN_CRITERION_ID=C5 \
 ```
 
 ## License
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
