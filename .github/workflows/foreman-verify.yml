@@ -48,6 +48,14 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      # Services from other repos the checkout depends on (foreman.deps.json), started at their
+      # current commit. The commits used are logged as FOREMAN-DEPENDS lines that Agent Foreman
+      # stores with the proof, so a later change in those repos flags the proven criteria.
+      - name: Start dependencies
+        if: hashFiles('foreman.deps.json') != ''
+        env:
+          DEPS_KEY: ${{ secrets.FOREMAN_DEPS_SSH_KEY }}
+        run: node foreman/start-deps.mjs
       - name: Run criterion test
         run: npx playwright test "$FOREMAN_TEST_FILE"
       # Counter-takes: Foreman only trusts a passing test that can also fail. The sabotage step
