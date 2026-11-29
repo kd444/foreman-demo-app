@@ -70,6 +70,13 @@ jobs:
       - name: "Counter-take: sabotaged page"
         if: success() && matrix.sabotage != '[]'
         run: node foreman/counter-take.mjs sabotage
+      # API promises in the criterion (`POST /api/x $.field == value`): the same test again with
+      # that value changed in the API's JSON answer. Succeeds only if the test fails on an assertion.
+      - name: "Counter-take: mutated response"
+        if: success() && matrix.api && matrix.api != '[]'
+        env:
+          FOREMAN_API_TARGETS: ${{ matrix.api }}
+        run: node foreman/counter-take.mjs api
       - name: Find base build
         id: base
         if: success()

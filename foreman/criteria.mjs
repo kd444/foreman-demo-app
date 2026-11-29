@@ -37,10 +37,32 @@ export function sabotagePhrases(text) {
   // A single quote only opens a phrase after a non-word character and only closes before one,
   // so apostrophes ("user's", "doesn't") are never read as quotes.
   const re = /(?<![\p{L}\p{N}_])'([^']{3,80})'(?![\p{L}\p{N}_])|"([^"]{3,80})"|\u201c([^\u201d]{3,80})\u201d|(?<![\p{L}\p{N}_])\u2018([^\u2019]{3,80})\u2019(?![\p{L}\p{N}_])/gu;
-  for (const m of String(text || "").matchAll(re)) {
+  // Backtick spans are API promises (apiTargets), not on-screen text.
+  for (const m of String(text || "").replace(/`[^`]*`/g, " ").matchAll(re)) {
     const phrase = (m[1] || m[2] || m[3] || m[4]).trim();
     // Skip phrases with no letters or digits: there is nothing on the page to remove.
     if (phrase && /[\p{L}\p{N}]/u.test(phrase) && !out.includes(phrase)) out.push(phrase);
+  }
+  return out;
+}
+
+/**
+ * API promises a criterion makes, written in backticks, for example
+ *   `POST /api/refund $.refundedCents == 2000`
+ * The mutated-response counter-take changes exactly that value in the API's JSON answer; a test
+ * that still passes never checked it (HOLLOW).
+ */
+export function apiTargets(text) {
+  const out = [];
+  const re = /`(GET|POST|PUT|PATCH|DELETE) (\/[^\s`]*) \$((?:\.[A-Za-z_]\w*|\[\d+\])+) == ([^`]+)`/g;
+  for (const m of String(text || "").matchAll(re)) {
+    let value;
+    try {
+      value = JSON.parse(m[4].trim());
+    } catch {
+      continue;
+    }
+    if (["number", "string", "boolean"].includes(typeof value)) out.push({ method: m[1], path: m[2], jsonPath: `$${m[3]}`, value });
   }
   return out;
 }
@@ -61,6 +83,7 @@ export function listCriterionTests(dir = "tests/foreman") {
         fileSha256: sha256(source),
         // JSON string so it survives the Actions matrix as one env value.
         sabotage: JSON.stringify(sabotagePhrases(header["criterion-text"])),
+        api: JSON.stringify(apiTargets(header["criterion-text"])),
       };
     })
     .filter((t) => /^C\d+$/.test(t.id || "") && /^[0-9a-f]{64}$/.test(t.hash || ""));

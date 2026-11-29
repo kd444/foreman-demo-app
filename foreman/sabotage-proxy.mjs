@@ -71,16 +71,48 @@ const inject = (html, script) => {
   return script + html;
 };
 
+// ---- API promises: change the promised value in the JSON answer ------------------------------
+// "$.a.b[0].c" -> ["a", "b", 0, "c"]
+const pathTokens = (jsonPath) => [...String(jsonPath).slice(1).matchAll(/\.([A-Za-z_]\w*)|\[(\d+)\]/g)].map((m) => (m[1] !== undefined ? m[1] : Number(m[2])));
+// A clearly different value of the same type: numbers 2v+1 (so "close enough" checks still fail),
+// strings get a prefix, booleans flip.
+export const mutateValue = (v) => (typeof v === "number" ? v * 2 + 1 : typeof v === "boolean" ? !v : `FOREMAN-${v}`);
+
+/** Rewrites every target whose value in `body` equals the promised value. Returns the changes. */
+export const mutateJson = (body, targets) => {
+  const changes = [];
+  for (const t of targets) {
+    const tokens = pathTokens(t.jsonPath);
+    if (!tokens.length) continue;
+    let node = body;
+    for (const k of tokens.slice(0, -1)) node = node == null ? undefined : node[k];
+    const last = tokens[tokens.length - 1];
+    if (node == null || !(last in Object(node))) {
+      changes.push({ target: t, applied: false, reason: "field missing" });
+      continue;
+    }
+    if (node[last] !== t.value) {
+      changes.push({ target: t, applied: false, reason: `value was ${JSON.stringify(node[last])}` });
+      continue;
+    }
+    const to = mutateValue(node[last]);
+    changes.push({ target: t, applied: true, from: node[last], to });
+    node[last] = to;
+  }
+  return changes;
+};
+
 /**
  * Starts the proxy. Resolves with { server, stats } once listening, or rejects (e.g. EADDRINUSE).
- * stats.ready / stats.miss count reports from the browser.
- * @param {{ port: number, upstream: string, phrases: string[] }} opts
+ * stats.ready / stats.miss count reports from the browser. With apiTargets, JSON answers to the
+ * matching method + path have the promised value changed; stats.api records what happened.
+ * @param {{ port: number, upstream: string, phrases: string[], apiTargets?: object[] }} opts
  */
-export function startSabotageProxy({ port, upstream, phrases }) {
+export function startSabotageProxy({ port, upstream, phrases, apiTargets = [] }) {
   const target = new URL(upstream);
   const self = `http://localhost:${port}`;
   const script = browserScript(phrases);
-  const stats = { ready: 0, miss: 0 };
+  const stats = { ready: 0, miss: 0, api: { matched: 0, mutated: 0, changes: [] } };
   const server = http.createServer((req, res) => {
     if (req.url === "/__foreman/ready" || req.url === "/__foreman/miss") {
       stats[req.url.endsWith("ready") ? "ready" : "miss"] += 1;
@@ -97,6 +129,38 @@ export function startSabotageProxy({ port, upstream, phrases }) {
         // Keep the browser on the proxy when the app redirects to its own absolute URL.
         if (out.location) out.location = String(out.location).split(target.origin).join(self);
         const type = String(out["content-type"] || "");
+        const reqPath = String(req.url || "").split("?")[0];
+        const apiHits = apiTargets.filter((t) => t.method === req.method && t.path === reqPath);
+        if (apiHits.length && type.includes("json")) {
+          const parts = [];
+          upRes.on("data", (c) => parts.push(c));
+          upRes.on("end", () => {
+            let raw = Buffer.concat(parts);
+            try {
+              raw = decode(raw, String(out["content-encoding"] || "").toLowerCase());
+            } catch {
+              // Not actually compressed.
+            }
+            let text = raw.toString("utf8");
+            stats.api.matched += 1;
+            try {
+              const body = JSON.parse(text);
+              const changes = mutateJson(body, apiHits);
+              stats.api.changes.push(...changes);
+              if (changes.some((c) => c.applied)) {
+                stats.api.mutated += 1;
+                text = JSON.stringify(body);
+              }
+            } catch {
+              stats.api.changes.push({ applied: false, reason: "response was not JSON" });
+            }
+            delete out["content-length"];
+            delete out["content-encoding"];
+            res.writeHead(upRes.statusCode, out);
+            res.end(text);
+          });
+          return;
+        }
         if (!type.includes("text/html")) {
           res.writeHead(upRes.statusCode, out);
           upRes.pipe(res);

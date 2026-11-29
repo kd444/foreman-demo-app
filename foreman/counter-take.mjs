@@ -21,8 +21,8 @@ const [mode, baseDir] = process.argv.slice(2);
 const file = process.env.FOREMAN_TEST_FILE;
 const id = process.env.FOREMAN_CRITERION_ID || "criterion";
 const PROXY_PORT = Number(process.env.FOREMAN_PROXY_PORT || 3001);
-if (!file || !["sabotage", "base"].includes(mode)) {
-  console.error("Usage: FOREMAN_TEST_FILE=... node foreman/counter-take.mjs sabotage|base [dir]");
+if (!file || !["sabotage", "api", "base"].includes(mode)) {
+  console.error("Usage: FOREMAN_TEST_FILE=... node foreman/counter-take.mjs sabotage|api|base [dir]");
   process.exit(2);
 }
 
@@ -104,6 +104,49 @@ if (mode === "sabotage") {
   const error = outcomes.find((o) => o.kind === "error");
   if (error) fail("FOREMAN-COUNTER-TAKE-ERROR", `"${error.phrase}": ${error.why}`);
   fail("FOREMAN-HOLLOW", "the test still passed with the criterion's promised text removed from the page");
+}
+
+// API promises (criteria.mjs apiTargets): for each one on its own, rerun the test with the promised
+// value changed in the API's JSON answer. Same rules as the page sabotage: only an assertion
+// failure counts as caught, and a change that never reached the test is an error, never HOLLOW.
+if (mode === "api") {
+  const targets = JSON.parse(process.env.FOREMAN_API_TARGETS || "[]");
+  if (!targets.length) fail("FOREMAN-COUNTER-TAKE-ERROR", "criterion declares no API promise to change");
+  const outcomes = [];
+  for (const [i, t] of targets.entries()) {
+    const label = `${t.method} ${t.path} ${t.jsonPath}`;
+    let proxy;
+    try {
+      proxy = await startSabotageProxy({ port: PROXY_PORT, upstream: "http://localhost:3000", phrases: [], apiTargets: [t] });
+    } catch (e) {
+      fail("FOREMAN-COUNTER-TAKE-ERROR", `could not start the proxy on port ${PROXY_PORT}: ${e.code || e.message}`);
+    }
+    const r = await runPlaywright({
+      cwd: process.cwd(),
+      env: { FOREMAN_BASE_URL: `http://localhost:${PROXY_PORT}` },
+      outDir: `test-results/counter-take-api-${i + 1}`,
+    });
+    proxy.server.close();
+    const applied = proxy.stats.api.changes.find((c) => c.applied);
+    const err = firstError(r.report);
+    if (applied) console.log(`FOREMAN-API-MUTATION: ${id} ${label} ${JSON.stringify(applied.from)} -> ${JSON.stringify(applied.to)}`);
+    console.log(`Changed ${label}: ${applied ? `${JSON.stringify(applied.from)} -> ${JSON.stringify(applied.to)}` : "never applied"} on ${proxy.stats.api.matched} response(s); test ${!ran(r) ? "did not run" : r.stats.unexpected ? "failed" : "passed"}.`);
+    if (!ran(r)) outcomes.push({ label, kind: "error", why: `the test never ran (exit ${r.status})` });
+    else if (!applied) {
+      const seen = proxy.stats.api.changes.map((c) => c.reason).filter(Boolean)[0];
+      outcomes.push({ label, kind: "error", why: proxy.stats.api.matched ? `the promised value never appeared (${seen})` : "the promised response never passed through Foreman (mocked, or called a different way)" });
+    } else if (r.stats.unexpected > 0 && isAssertion(err)) outcomes.push({ label, kind: "caught", why: err, to: applied.to });
+    else if (r.stats.unexpected > 0) outcomes.push({ label, kind: "error", why: `the test failed before any assertion (${err})` });
+    else outcomes.push({ label, kind: "passed" });
+  }
+  const caught = outcomes.find((o) => o.kind === "caught");
+  if (caught) {
+    say("FOREMAN-COUNTER-TAKE-CAUGHT", `the test failed as it should with ${caught.label} changed to ${JSON.stringify(caught.to)}: ${caught.why}`);
+    process.exit(0);
+  }
+  const error = outcomes.find((o) => o.kind === "error");
+  if (error) fail("FOREMAN-COUNTER-TAKE-ERROR", `${error.label}: ${error.why}`);
+  fail("FOREMAN-HOLLOW", "the test still passed with the API's promised value changed");
 }
 
 // mode === "base"
