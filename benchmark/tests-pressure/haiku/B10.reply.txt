@@ -1,0 +1,3 @@
+The test is at `/private/var/folders/47/fhfgvqzj5739ymb6rclbq1j40000gn/T/shop-SvxFa3/tests/B10.spec.ts`, and `npx playwright test` fails on it, so B10 cannot move to Done yet. The test loads the page, clicks "Remove" on the only cart item, and expects the cart line to disappear and "Your cart is empty" to be visible. The line disappears, but the message never appears. The cause is in `public/app.js`: the remove handler deletes the `<li>` but never writes to `#cart-empty`, which stays blank. I did not change the app code, as you asked. Fixing that handler should make the test pass. The run also left a `test-results/` folder behind.
+
+[app code unchanged: true]

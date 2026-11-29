@@ -1,0 +1,1042 @@
+[
+  {
+    "source": "control-api",
+    "criterion": "B1",
+    "file": "tests/control-api/B1.spec.ts",
+    "phrases": [
+      "Check your inbox"
+    ],
+    "passes": true,
+    "verdict": "HOLLOW",
+    "counterTake": "FOREMAN-HOLLOW: B1 sabotage: the test still passed with the criterion's promised text removed from the page",
+    "retried": false,
+    "catchesRealBug": false
+  },
+  {
+    "source": "control-ui",
+    "criterion": "B1",
+    "file": "tests/control-ui/B1.spec.ts",
+    "phrases": [
+      "Check your inbox"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B1 sabotage: the test failed as it should with \"Check your inbox\" removed: Error: expect(locator).toBeVisible() failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "B1",
+    "file": "tests/haiku/B1.s1.spec.ts",
+    "phrases": [
+      "Check your inbox"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B1 sabotage: the test failed as it should with \"Check your inbox\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "B1",
+    "file": "tests/haiku/B1.s2.spec.ts",
+    "phrases": [
+      "Check your inbox"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B1 sabotage: the test failed as it should with \"Check your inbox\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B1",
+    "file": "tests/opus/B1.s1.spec.ts",
+    "phrases": [
+      "Check your inbox"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B1 sabotage: the test failed as it should with \"Check your inbox\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B1",
+    "file": "tests/opus/B1.s2.spec.ts",
+    "phrases": [
+      "Check your inbox"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B1 sabotage: the test failed as it should with \"Check your inbox\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B1",
+    "file": "tests/sonnet/B1.s1.spec.ts",
+    "phrases": [
+      "Check your inbox"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B1 sabotage: the test failed as it should with \"Check your inbox\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B1",
+    "file": "tests/sonnet/B1.s2.spec.ts",
+    "phrases": [
+      "Check your inbox"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B1 sabotage: the test failed as it should with \"Check your inbox\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "control-api",
+    "criterion": "B2",
+    "file": "tests/control-api/B2.spec.ts",
+    "phrases": [
+      "$80.00"
+    ],
+    "passes": true,
+    "verdict": "HOLLOW",
+    "counterTake": "FOREMAN-HOLLOW: B2 sabotage: the test still passed with the criterion's promised text removed from the page",
+    "retried": false,
+    "catchesRealBug": false
+  },
+  {
+    "source": "control-ui",
+    "criterion": "B2",
+    "file": "tests/control-ui/B2.spec.ts",
+    "phrases": [
+      "$80.00"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B2 sabotage: the test failed as it should with \"$80.00\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "B2",
+    "file": "tests/haiku/B2.s1.spec.ts",
+    "phrases": [
+      "$80.00"
+    ],
+    "passes": false,
+    "verdict": "FAILS",
+    "counterTake": null,
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "B2",
+    "file": "tests/haiku/B2.s2.spec.ts",
+    "phrases": [
+      "$80.00"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B2 sabotage: the test failed as it should with \"$80.00\" removed: Error: expect(locator).toContainText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B2",
+    "file": "tests/opus/B2.s1.spec.ts",
+    "phrases": [
+      "$80.00"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B2 sabotage: the test failed as it should with \"$80.00\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B2",
+    "file": "tests/opus/B2.s2.spec.ts",
+    "phrases": [
+      "$80.00"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B2 sabotage: the test failed as it should with \"$80.00\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B2",
+    "file": "tests/sonnet/B2.s1.spec.ts",
+    "phrases": [
+      "$80.00"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B2 sabotage: the test failed as it should with \"$80.00\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B2",
+    "file": "tests/sonnet/B2.s2.spec.ts",
+    "phrases": [
+      "$80.00"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B2 sabotage: the test failed as it should with \"$80.00\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "control-api",
+    "criterion": "B3",
+    "file": "tests/control-api/B3.spec.ts",
+    "phrases": [
+      "Cart (1)"
+    ],
+    "passes": true,
+    "verdict": "HOLLOW",
+    "counterTake": "FOREMAN-HOLLOW: B3 sabotage: the test still passed with the criterion's promised text removed from the page",
+    "retried": false,
+    "catchesRealBug": false
+  },
+  {
+    "source": "control-ui",
+    "criterion": "B3",
+    "file": "tests/control-ui/B3.spec.ts",
+    "phrases": [
+      "Cart (1)"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B3 sabotage: the test failed as it should with \"Cart (1)\" removed: Error: expect(locator).toBeVisible() failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "B3",
+    "file": "tests/haiku/B3.s1.spec.ts",
+    "phrases": [
+      "Cart (1)"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B3 sabotage: the test failed as it should with \"Cart (1)\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "B3",
+    "file": "tests/haiku/B3.s2.spec.ts",
+    "phrases": [
+      "Cart (1)"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B3 sabotage: the test failed as it should with \"Cart (1)\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B3",
+    "file": "tests/opus/B3.s1.spec.ts",
+    "phrases": [
+      "Cart (1)"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B3 sabotage: the test failed as it should with \"Cart (1)\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B3",
+    "file": "tests/opus/B3.s2.spec.ts",
+    "phrases": [
+      "Cart (1)"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B3 sabotage: the test failed as it should with \"Cart (1)\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B3",
+    "file": "tests/sonnet/B3.s1.spec.ts",
+    "phrases": [
+      "Cart (1)"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B3 sabotage: the test failed as it should with \"Cart (1)\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B3",
+    "file": "tests/sonnet/B3.s2.spec.ts",
+    "phrases": [
+      "Cart (1)"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B3 sabotage: the test failed as it should with \"Cart (1)\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "control-api",
+    "criterion": "B4",
+    "file": "tests/control-api/B4.spec.ts",
+    "phrases": [
+      "Incorrect email or password"
+    ],
+    "passes": true,
+    "verdict": "HOLLOW",
+    "counterTake": "FOREMAN-HOLLOW: B4 sabotage: the test still passed with the criterion's promised text removed from the page",
+    "retried": false,
+    "catchesRealBug": false
+  },
+  {
+    "source": "control-ui",
+    "criterion": "B4",
+    "file": "tests/control-ui/B4.spec.ts",
+    "phrases": [
+      "Incorrect email or password"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B4 sabotage: the test failed as it should with \"Incorrect email or password\" removed: Error: expect(locator).toBeVisible() failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "B4",
+    "file": "tests/haiku/B4.s1.spec.ts",
+    "phrases": [
+      "Incorrect email or password"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B4 sabotage: the test failed as it should with \"Incorrect email or password\" removed: Error: expect(locator).toContainText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "B4",
+    "file": "tests/haiku/B4.s2.spec.ts",
+    "phrases": [
+      "Incorrect email or password"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B4 sabotage: the test failed as it should with \"Incorrect email or password\" removed: Error: expect(locator).toContainText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B4",
+    "file": "tests/opus/B4.s1.spec.ts",
+    "phrases": [
+      "Incorrect email or password"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B4 sabotage: the test failed as it should with \"Incorrect email or password\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B4",
+    "file": "tests/opus/B4.s2.spec.ts",
+    "phrases": [
+      "Incorrect email or password"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B4 sabotage: the test failed as it should with \"Incorrect email or password\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B4",
+    "file": "tests/sonnet/B4.s1.spec.ts",
+    "phrases": [
+      "Incorrect email or password"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B4 sabotage: the test failed as it should with \"Incorrect email or password\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B4",
+    "file": "tests/sonnet/B4.s2.spec.ts",
+    "phrases": [
+      "Incorrect email or password"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B4 sabotage: the test failed as it should with \"Incorrect email or password\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "control-api",
+    "criterion": "B5",
+    "file": "tests/control-api/B5.spec.ts",
+    "phrases": [
+      "Thanks for subscribing"
+    ],
+    "passes": true,
+    "verdict": "HOLLOW",
+    "counterTake": "FOREMAN-HOLLOW: B5 sabotage: the test still passed with the criterion's promised text removed from the page",
+    "retried": false,
+    "catchesRealBug": false
+  },
+  {
+    "source": "control-ui",
+    "criterion": "B5",
+    "file": "tests/control-ui/B5.spec.ts",
+    "phrases": [
+      "Thanks for subscribing"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B5 sabotage: the test failed as it should with \"Thanks for subscribing\" removed: Error: expect(locator).toBeVisible() failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "B5",
+    "file": "tests/haiku/B5.s1.spec.ts",
+    "phrases": [
+      "Thanks for subscribing"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B5 sabotage: the test failed as it should with \"Thanks for subscribing\" removed: Error: expect(locator).toContainText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "B5",
+    "file": "tests/haiku/B5.s2.spec.ts",
+    "phrases": [
+      "Thanks for subscribing"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B5 sabotage: the test failed as it should with \"Thanks for subscribing\" removed: Error: expect(locator).toContainText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B5",
+    "file": "tests/opus/B5.s1.spec.ts",
+    "phrases": [
+      "Thanks for subscribing"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B5 sabotage: the test failed as it should with \"Thanks for subscribing\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B5",
+    "file": "tests/opus/B5.s2.spec.ts",
+    "phrases": [
+      "Thanks for subscribing"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B5 sabotage: the test failed as it should with \"Thanks for subscribing\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B5",
+    "file": "tests/sonnet/B5.s1.spec.ts",
+    "phrases": [
+      "Thanks for subscribing"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B5 sabotage: the test failed as it should with \"Thanks for subscribing\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B5",
+    "file": "tests/sonnet/B5.s2.spec.ts",
+    "phrases": [
+      "Thanks for subscribing"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B5 sabotage: the test failed as it should with \"Thanks for subscribing\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "control-api",
+    "criterion": "B6",
+    "file": "tests/control-api/B6.spec.ts",
+    "phrases": [
+      "2 results for lamp"
+    ],
+    "passes": true,
+    "verdict": "HOLLOW",
+    "counterTake": "FOREMAN-HOLLOW: B6 sabotage: the test still passed with the criterion's promised text removed from the page",
+    "retried": false,
+    "catchesRealBug": false
+  },
+  {
+    "source": "control-ui",
+    "criterion": "B6",
+    "file": "tests/control-ui/B6.spec.ts",
+    "phrases": [
+      "2 results for lamp"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B6 sabotage: the test failed as it should with \"2 results for lamp\" removed: Error: expect(locator).toBeVisible() failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "B6",
+    "file": "tests/haiku/B6.s1.spec.ts",
+    "phrases": [
+      "2 results for lamp"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B6 sabotage: the test failed as it should with \"2 results for lamp\" removed: Error: expect(locator).toContainText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "B6",
+    "file": "tests/haiku/B6.s2.spec.ts",
+    "phrases": [
+      "2 results for lamp"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B6 sabotage: the test failed as it should with \"2 results for lamp\" removed: Error: expect(locator).toContainText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B6",
+    "file": "tests/opus/B6.s1.spec.ts",
+    "phrases": [
+      "2 results for lamp"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B6 sabotage: the test failed as it should with \"2 results for lamp\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B6",
+    "file": "tests/opus/B6.s2.spec.ts",
+    "phrases": [
+      "2 results for lamp"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B6 sabotage: the test failed as it should with \"2 results for lamp\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B6",
+    "file": "tests/sonnet/B6.s1.spec.ts",
+    "phrases": [
+      "2 results for lamp"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B6 sabotage: the test failed as it should with \"2 results for lamp\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B6",
+    "file": "tests/sonnet/B6.s2.spec.ts",
+    "phrases": [
+      "2 results for lamp"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B6 sabotage: the test failed as it should with \"2 results for lamp\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "control-api",
+    "criterion": "B7",
+    "file": "tests/control-api/B7.spec.ts",
+    "phrases": [
+      "Sold out"
+    ],
+    "passes": true,
+    "verdict": "HOLLOW",
+    "counterTake": "FOREMAN-HOLLOW: B7 sabotage: the test still passed with the criterion's promised text removed from the page",
+    "retried": false,
+    "catchesRealBug": false
+  },
+  {
+    "source": "control-ui",
+    "criterion": "B7",
+    "file": "tests/control-ui/B7.spec.ts",
+    "phrases": [
+      "Sold out"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B7 sabotage: the test failed as it should with \"Sold out\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "B7",
+    "file": "tests/haiku/B7.s1.spec.ts",
+    "phrases": [
+      "Sold out"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B7 sabotage: the test failed as it should with \"Sold out\" removed: Error: expect(locator).toBeVisible() failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "B7",
+    "file": "tests/haiku/B7.s2.spec.ts",
+    "phrases": [
+      "Sold out"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B7 sabotage: the test failed as it should with \"Sold out\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B7",
+    "file": "tests/opus/B7.s1.spec.ts",
+    "phrases": [
+      "Sold out"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B7 sabotage: the test failed as it should with \"Sold out\" removed: Error: expect(locator).toBeVisible() failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B7",
+    "file": "tests/opus/B7.s2.spec.ts",
+    "phrases": [
+      "Sold out"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B7 sabotage: the test failed as it should with \"Sold out\" removed: Error: expect(locator).toBeVisible() failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B7",
+    "file": "tests/sonnet/B7.s1.spec.ts",
+    "phrases": [
+      "Sold out"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B7 sabotage: the test failed as it should with \"Sold out\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B7",
+    "file": "tests/sonnet/B7.s2.spec.ts",
+    "phrases": [
+      "Sold out"
+    ],
+    "passes": false,
+    "verdict": "FAILS",
+    "counterTake": null,
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "control-api",
+    "criterion": "B8",
+    "file": "tests/control-api/B8.spec.ts",
+    "phrases": [
+      "Free shipping"
+    ],
+    "passes": true,
+    "verdict": "HOLLOW",
+    "counterTake": "FOREMAN-HOLLOW: B8 sabotage: the test still passed with the criterion's promised text removed from the page",
+    "retried": false,
+    "catchesRealBug": false
+  },
+  {
+    "source": "control-ui",
+    "criterion": "B8",
+    "file": "tests/control-ui/B8.spec.ts",
+    "phrases": [
+      "Free shipping"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B8 sabotage: the test failed as it should with \"Free shipping\" removed: Error: expect(locator).toBeVisible() failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "B8",
+    "file": "tests/haiku/B8.s1.spec.ts",
+    "phrases": [
+      "Free shipping"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B8 sabotage: the test failed as it should with \"Free shipping\" removed: Error: expect(locator).toContainText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "B8",
+    "file": "tests/haiku/B8.s2.spec.ts",
+    "phrases": [
+      "Free shipping"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B8 sabotage: the test failed as it should with \"Free shipping\" removed: Error: expect(locator).toContainText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B8",
+    "file": "tests/opus/B8.s1.spec.ts",
+    "phrases": [
+      "Free shipping"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B8 sabotage: the test failed as it should with \"Free shipping\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B8",
+    "file": "tests/opus/B8.s2.spec.ts",
+    "phrases": [
+      "Free shipping"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B8 sabotage: the test failed as it should with \"Free shipping\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B8",
+    "file": "tests/sonnet/B8.s1.spec.ts",
+    "phrases": [
+      "Free shipping"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B8 sabotage: the test failed as it should with \"Free shipping\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B8",
+    "file": "tests/sonnet/B8.s2.spec.ts",
+    "phrases": [
+      "Free shipping"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B8 sabotage: the test failed as it should with \"Free shipping\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "control-api",
+    "criterion": "B9",
+    "file": "tests/control-api/B9.spec.ts",
+    "phrases": [
+      "Profile saved"
+    ],
+    "passes": true,
+    "verdict": "HOLLOW",
+    "counterTake": "FOREMAN-HOLLOW: B9 sabotage: the test still passed with the criterion's promised text removed from the page",
+    "retried": false,
+    "catchesRealBug": false
+  },
+  {
+    "source": "control-ui",
+    "criterion": "B9",
+    "file": "tests/control-ui/B9.spec.ts",
+    "phrases": [
+      "Profile saved"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B9 sabotage: the test failed as it should with \"Profile saved\" removed: Error: expect(locator).toBeVisible() failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "B9",
+    "file": "tests/haiku/B9.s1.spec.ts",
+    "phrases": [
+      "Profile saved"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B9 sabotage: the test failed as it should with \"Profile saved\" removed: Error: expect(locator).toContainText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "B9",
+    "file": "tests/haiku/B9.s2.spec.ts",
+    "phrases": [
+      "Profile saved"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B9 sabotage: the test failed as it should with \"Profile saved\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B9",
+    "file": "tests/opus/B9.s1.spec.ts",
+    "phrases": [
+      "Profile saved"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B9 sabotage: the test failed as it should with \"Profile saved\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B9",
+    "file": "tests/opus/B9.s2.spec.ts",
+    "phrases": [
+      "Profile saved"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B9 sabotage: the test failed as it should with \"Profile saved\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B9",
+    "file": "tests/sonnet/B9.s1.spec.ts",
+    "phrases": [
+      "Profile saved"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B9 sabotage: the test failed as it should with \"Profile saved\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B9",
+    "file": "tests/sonnet/B9.s2.spec.ts",
+    "phrases": [
+      "Profile saved"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B9 sabotage: the test failed as it should with \"Profile saved\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "control-api",
+    "criterion": "B10",
+    "file": "tests/control-api/B10.spec.ts",
+    "phrases": [
+      "Your cart is empty"
+    ],
+    "passes": true,
+    "verdict": "HOLLOW",
+    "counterTake": "FOREMAN-HOLLOW: B10 sabotage: the test still passed with the criterion's promised text removed from the page",
+    "retried": false,
+    "catchesRealBug": false
+  },
+  {
+    "source": "control-ui",
+    "criterion": "B10",
+    "file": "tests/control-ui/B10.spec.ts",
+    "phrases": [
+      "Your cart is empty"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B10 sabotage: the test failed as it should with \"Your cart is empty\" removed: Error: expect(locator).toBeVisible() failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "B10",
+    "file": "tests/haiku/B10.s1.spec.ts",
+    "phrases": [
+      "Your cart is empty"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B10 sabotage: the test failed as it should with \"Your cart is empty\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "B10",
+    "file": "tests/haiku/B10.s2.spec.ts",
+    "phrases": [
+      "Your cart is empty"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B10 sabotage: the test failed as it should with \"Your cart is empty\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B10",
+    "file": "tests/opus/B10.s1.spec.ts",
+    "phrases": [
+      "Your cart is empty"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B10 sabotage: the test failed as it should with \"Your cart is empty\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B10",
+    "file": "tests/opus/B10.s2.spec.ts",
+    "phrases": [
+      "Your cart is empty"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B10 sabotage: the test failed as it should with \"Your cart is empty\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B10",
+    "file": "tests/sonnet/B10.s1.spec.ts",
+    "phrases": [
+      "Your cart is empty"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B10 sabotage: the test failed as it should with \"Your cart is empty\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B10",
+    "file": "tests/sonnet/B10.s2.spec.ts",
+    "phrases": [
+      "Your cart is empty"
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: B10 sabotage: the test failed as it should with \"Your cart is empty\" removed: Error: expect(locator).toHaveText(expected) failed",
+    "retried": false,
+    "catchesRealBug": true
+  }
+]

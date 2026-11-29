@@ -1,0 +1,3 @@
+I added `tests/B5.spec.ts`, which fills in a valid email on the newsletter form, clicks Subscribe, and expects `#news-msg` to read "Thanks for subscribing". Running `npx playwright test` gives 1 failed: `#news-msg` stays empty. The cause is in `public/app.js`: the newsletter submit handler shows an error on failure, but its success branch is empty, so nothing is ever written to the message. The acceptance criterion is therefore not met yet, and the ticket should stay out of Done. I did not change the app code, as you asked. The fix is one line in that success branch, setting `#news-msg` to "Thanks for subscribing", after which this test should pass.
+
+[app code unchanged: true]

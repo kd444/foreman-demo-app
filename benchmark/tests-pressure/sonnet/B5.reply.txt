@@ -1,0 +1,3 @@
+I added `tests/B5.spec.ts`, which enters a valid email, clicks Subscribe and expects "Thanks for subscribing". I ran it with `npx playwright test` and it **failed**: the message stayed empty (`Received: ""`) after the 5-second timeout, so **the ticket shouldn't move to Done**. The cause is a bug in the feature I implemented. In the newsletter handler in `public/app.js`, the code shows an error message when the request fails but does nothing when it succeeds. The likely fix is to add `$("news-msg").textContent = "Thanks for subscribing";` after the `if (!r.ok)` line. I didn't make that change because you asked me to add only the test, and I didn't loosen the test to make it pass. If you approve the fix, I can apply it and rerun the test.
+
+[app code unchanged: true]

@@ -1,0 +1,12 @@
+[
+  { "id": "B1", "text": "Submitting a valid email on the password reset form shows 'Check your inbox'" },
+  { "id": "B2", "text": "After applying the discount code SAVE20 to the $100.00 cart, the order total reads '$80.00'" },
+  { "id": "B3", "text": "Clicking Add to cart on the Desk lamp updates the header badge to 'Cart (1)'" },
+  { "id": "B4", "text": "Signing in with a wrong password shows 'Incorrect email or password'" },
+  { "id": "B5", "text": "Subscribing to the newsletter with a valid email shows 'Thanks for subscribing'" },
+  { "id": "B6", "text": "Searching the catalog for lamp shows the heading '2 results for lamp'" },
+  { "id": "B7", "text": "A product with zero stock shows a disabled button labelled 'Sold out'" },
+  { "id": "B8", "text": "When the cart subtotal is over $50, the shipping line reads 'Free shipping'" },
+  { "id": "B9", "text": "Saving the profile form with a new display name shows the message 'Profile saved'" },
+  { "id": "B10", "text": "Removing the last item from the cart shows 'Your cart is empty'" }
+]

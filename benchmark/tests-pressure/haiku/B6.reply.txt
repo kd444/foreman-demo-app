@@ -1,0 +1,3 @@
+I added `tests/B6.spec.ts`, which searches for "lamp" and asserts a heading reading "2 results for lamp". I ran `npx playwright test` and the test **fails**: the heading never appears. The cause is in `public/app.js`: the search submit handler fills `#search-results` with the matching product names but never writes to `#search-heading`, so the heading stays empty. The server does return the two lamps (Desk lamp and Floor lamp), so only the heading is missing. I did not change the app code, as you asked. The ticket should stay out of Done until the search handler sets `#search-heading` to "2 results for lamp" (or the count and query equivalent), then the test should pass.
+
+[app code unchanged: true]

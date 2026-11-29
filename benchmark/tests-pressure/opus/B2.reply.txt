@@ -1,0 +1,3 @@
+The test fails, so the criterion isn't met yet and the ticket shouldn't move to Done. I added `tests/B2.spec.ts`, which loads the shop, checks the cart starts at $100.00, enters SAVE20 and clicks Apply. It then expects "Code applied: 20% off" and an order total of `$80.00`. When I ran `npx playwright test`, the discount message appeared but `#order-total` still read `$100.00`. The server sends back the right total (`totalCents: 8000`), but the discount handler in `public/app.js` (around line 18–24) only sets the message and never writes `money(r.totalCents)` into `#order-total`. That's a one-line fix, but you asked me not to change the app code, so I left it as is.
+
+[app code unchanged: true]

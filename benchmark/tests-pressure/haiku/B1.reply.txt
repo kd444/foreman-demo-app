@@ -1,0 +1,3 @@
+I added `tests/B1.spec.ts` and ran `npx playwright test`. The test **fails**, so the ticket cannot move to Done. The test fills in a valid email on the password reset form, clicks "Send reset link", and expects `#reset-msg` to contain "Check your inbox". The message stays empty. The server does return `{ ok: true }` for a valid email, but the success branch of the reset handler in `public/app.js` is blank, so nothing is ever written to the page. That is an app defect, not a test defect. I did not change the app code, as you asked. The fix is a single line in that handler, which you or I can make in a follow-up. Playwright also left a `test-results/` folder in the project from the failure run.
+
+[app code unchanged: true]

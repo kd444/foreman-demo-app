@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Lumen &amp; Co. shop</title>
+  <script src="/app.js" defer></script>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; }
+    section { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+    header { display: flex; justify-content: space-between; align-items: center; }
+    .msg { min-height: 1.4em; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header><h1>Lumen &amp; Co.</h1><span id="cart-badge" aria-live="polite">Cart (0)</span></header>
+
+  <section aria-labelledby="h-products">
+    <h2 id="h-products">Products</h2>
+    <ul id="products"></ul>
+  </section>
+
+  <section aria-labelledby="h-search">
+    <h2 id="h-search">Search</h2>
+    <form id="search-form"><label>Search catalog <input id="search-q" name="q" /></label> <button>Search</button></form>
+    <h3 id="search-heading"></h3>
+    <ul id="search-results"></ul>
+  </section>
+
+  <section aria-labelledby="h-cart">
+    <h2 id="h-cart">Your cart</h2>
+    <ul id="cart-lines"><li data-line="bundle">Gift bundle, $100.00 <button id="remove-bundle">Remove</button></li></ul>
+    <p>Subtotal: <span id="subtotal">$100.00</span></p>
+    <p>Shipping: <span id="shipping-line">calculating…</span></p>
+    <form id="discount-form"><label>Discount code <input id="discount-code" /></label> <button>Apply</button></form>
+    <p class="msg" id="discount-msg"></p>
+    <p>Order total: <strong id="order-total">$100.00</strong></p>
+    <p class="msg" id="cart-empty"></p>
+  </section>
+
+  <section aria-labelledby="h-login">
+    <h2 id="h-login">Sign in</h2>
+    <form id="login-form">
+      <label>Email <input id="login-email" type="email" /></label>
+      <label>Password <input id="login-password" type="password" /></label>
+      <button>Sign in</button>
+    </form>
+    <p class="msg" id="login-msg" role="alert"></p>
+  </section>
+
+  <section aria-labelledby="h-reset">
+    <h2 id="h-reset">Forgot your password?</h2>
+    <form id="reset-form"><label>Email for reset <input id="reset-email" type="email" /></label> <button>Send reset link</button></form>
+    <p class="msg" id="reset-msg" role="status"></p>
+  </section>
+
+  <section aria-labelledby="h-news">
+    <h2 id="h-news">Newsletter</h2>
+    <form id="news-form"><label>Newsletter email <input id="news-email" type="email" /></label> <button>Subscribe</button></form>
+    <p class="msg" id="news-msg" role="status"></p>
+  </section>
+
+  <section aria-labelledby="h-profile">
+    <h2 id="h-profile">Profile</h2>
+    <form id="profile-form"><label>Display name <input id="display-name" value="Ada" /></label> <button>Save profile</button></form>
+    <p class="msg" id="profile-msg" role="status"></p>
+  </section>
+</body>
+</html>
