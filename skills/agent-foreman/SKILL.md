@@ -38,7 +38,6 @@ proof, or mark anything proven. Humans do those in the Jira panel.
 | `get-contract` | `issueKey` | Read criteria, proof state, reject reasons, challenges | No |
 | `check-done-ready` | `issueKey` | Ask "can this move to Done?" and list what blocks it | No |
 | `submit-evidence` | `issueKey`, `criterionId`, `evidenceUrl` or `evidenceText`, optional `agentName` | Attach proof to one criterion | **Yes** |
-| `get-foreman-settings` | none | Read the gate policy | No |
 
 ## Proof states
 
