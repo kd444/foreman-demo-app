@@ -2,7 +2,8 @@
 // Proof Reel: one looping clip of what Foreman judged, for the Done Contract panel in Jira.
 // Left: the approved test on the real page. Right: the same test with the criterion's promised
 // text erased by the sabotage counter-take. Both are Playwright's own recordings from this job,
-// slowed down, then held on the sharp final screenshot with the result under each side.
+// slowed down, then held on the sharp final screenshot with the result under each side. It opens
+// on that verdict frame too, so a still of the reel already says what Foreman decided.
 //
 // CI (after the counter-takes):   node foreman/proof-reel.mjs
 //   reads FOREMAN_TEST_FILE, FOREMAN_SABOTAGE, FOREMAN_REAL_OUTCOME (success|failure) and
@@ -27,6 +28,7 @@ const FONT = process.env.FOREMAN_REEL_FONT
 const SIDE_W = 420;   // each side's width in the reel
 const SPEED = 0.6;    // play the recording at 60% speed
 const HOLD = 2.6;     // seconds on the final screenshot with the result
+const POSTER = 1;     // seconds of the verdict frame the reel opens on
 const FPS = 8;
 
 const ff = (args) => execFileSync("ffmpeg", ["-v", "error", "-y", ...args], { stdio: ["ignore", "ignore", "pipe"] });
@@ -140,7 +142,13 @@ try {
   const stack = parts.length === 2
     ? `[0:v]pad=${SIDE_W + 12}:${h}:0:0:color=0x0B1220[a];[1:v]pad=${SIDE_W}:${h}:0:0:color=0x0B1220[b];[a][b]hstack=inputs=2[s]`
     : `[0:v]pad=${SIDE_W}:${h}:0:0:color=0x0B1220[s]`;
-  ff([...inputs, "-filter_complex", stack, "-map", "[s]", "-c:v", "libwebp_anim", "-lossless", "0", "-q:v", "55", "-compression_level", "6", "-loop", "0", "-an", out]);
+  // The first frame is the poster (what a still, a thumbnail or a slow load shows), so the reel opens
+  // on POSTER seconds of its own last frame, with both results, then plays and ends there again.
+  const stacked = path.join(tmp, "stacked.mp4");
+  ff([...inputs, "-filter_complex", stack, "-map", "[s]", "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p", stacked]);
+  const total = playSec + HOLD;
+  const reel = `[0:v]trim=start=${total - POSTER}:duration=${POSTER},setpts=PTS-STARTPTS[p];[0:v]setpts=PTS-STARTPTS[f];[p][f]concat=n=2:v=1[r]`;
+  ff(["-i", stacked, "-filter_complex", reel, "-map", "[r]", "-c:v", "libwebp_anim", "-lossless", "0", "-q:v", "55", "-compression_level", "6", "-loop", "0", "-an", out]);
   console.log(`Proof Reel: ${out} (${Math.round(statSync(out).size / 1024)} KB, ${parts.length === 2 ? "real page and sabotaged page" : "real page only"})`);
 } catch (e) {
   const detail = String(e.stderr || "").trim().split("\n").pop();
