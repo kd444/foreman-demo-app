@@ -135,7 +135,7 @@ Every verdict is computed live from GitHub's API. Nothing is pre-stored, and no 
 
 **6. Watch a live run (optional, about 3 minutes).** On any SAVE20 item, press **Re-run C1**.
 - Foreman starts a brand-new Foreman Verify run in GitHub Actions on the same commit the proof is about.
-- The panel follows the run and checks it when it finishes. The verdict, the evidence link and the Proof Snap frames then come from *that* run.
+- The panel follows the run and checks it when it finishes. The verdict, the evidence link and the Proof Reel then come from *that* run.
 - The answer is the same as before, because the code didn't change, but now you watched it being decided.
 
 > Use **Re-run C1** in Jira, not GitHub's own "Re-run jobs" button on the old runs.
@@ -158,7 +158,7 @@ Open the third item. It's Done, and C1 is proven against the discount API in [kd
    - The panel shows the commit and the files it touched.
    - Foreman comments on the Done item.
    - The same check also runs every hour.
-2. Press **Re-run C1**. A fresh run tests the checkout against today's API and proves it again, showing "Proven against kd444/foreman-demo-api@6fc1c42" and a new Proof Snap.
+2. Press **Re-run C1**. A fresh run tests the checkout against today's API and proves it again, showing "Proven against kd444/foreman-demo-api@6fc1c42" and a new Proof Reel.
 
 Along the way, the API's "v2" commit renamed `totalCents`. The checkout test caught it: "$80.00" never appeared ([run 46302639858](https://github.com/kd444/foreman-demo-app/actions/runs/46302639858)). The fix keeps the old field.
 
@@ -224,13 +224,13 @@ Each criterion in the panel shows:
 
 On a REJECTED criterion, the panel quotes the failing Playwright assertion. **Open CI job (screenshot + video in artifacts)** goes straight to the job.
 
-**Proof Reel** plays the run's two recordings side by side right in the ticket, and **Proof Snap** shows the still frames. Both come from the run's own CI artifact (`foreman/proof-reel.mjs` builds the reel in Foreman Verify). Foreman saves them, so they stay after GitHub deletes the artifact.
+**Proof Reel** plays the run's two recordings side by side right in the ticket, and **Show still frames** switches to the stills. Both come from the run's own CI artifact (`foreman/proof-reel.mjs` builds the reel in Foreman Verify). Foreman saves them, so they stay after GitHub deletes the artifact.
 - The **left** frame is the page the approved test saw.
 - The **right** frame is the same page with the criterion's quoted text erased by Foreman, with the result under each.
 
 | HOLLOW: the erase changed nothing and the test still passed | PROVEN: the test failed once "$80.00" was erased |
 | --- | --- |
-| ![Proof Snap on a HOLLOW criterion](docs/images/proof-snap-hollow.png) | ![Proof Snap on a PROVEN criterion](docs/images/proof-snap-proven.png) |
+| ![Proof frames on a HOLLOW criterion](docs/images/proof-snap-hollow.png) | ![Proof frames on a PROVEN criterion](docs/images/proof-snap-proven.png) |
 
 ### 2. In the GitHub Actions run
 The Evidence link opens a **Foreman Verify** run. Each criterion has its own job, named `verify Cn criterion:<hash12>`. The hash ties the job to one exact version of the criterion text.

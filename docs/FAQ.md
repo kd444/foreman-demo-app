@@ -98,7 +98,7 @@
 - In a real Claude Code session, an agent found a Done ticket STALE (its API repo had changed), re-ran the proof, and brought it back to PROVEN without changing any code.
 
 **Is the demo a single hardcoded path?**
-- No. **Re-run** starts a brand-new Foreman Verify run in GitHub Actions on the proof's own commit, and the panel follows it to a fresh verdict and Proof Snap.
+- No. **Re-run** starts a brand-new Foreman Verify run in GitHub Actions on the proof's own commit, and the panel follows it to a fresh verdict and Proof Reel.
 - The recorded run URLs in the guide are a shortcut, not the only path.
 
 **How is it scored that it works?**
