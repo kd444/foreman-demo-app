@@ -92,8 +92,10 @@ test("C5: order total reads $80.00 after applying SAVE20", async ({ page }) => {
 ### 1. Install
 Open the installation link from the Devpost submission (a Forge "sharing" link), pick your site, and accept the permissions.
 
-### 2. Load the demo (one click)
-Go to Jira settings (gear) → **Apps** → **Agent Foreman** (left sidebar) → **Sample data**. Pick your project and click **Load demo**.
+### 2. Load the demo (one click), then follow the Judge passport
+Go to Jira settings (gear) → **Apps** → **Agent Foreman** (left sidebar). It opens on the **Judge passport** tab. Pick your project and click **Load demo**.
+
+The passport is a guided path with five stops, one per claim. Each stop says what to click, what you should see, and how to check it without trusting Foreman (a GitHub log line, an artifact, a diff or a command). It's stamped when you've done it. The sections below cover the same stories in more depth.
 
 This attaches the Done gate to the project and creates five work items. Each is bound to a real test and a real CI run in this repository.
 
