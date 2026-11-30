@@ -13,7 +13,25 @@ function sendJson(res, status, body) {
   res.end(JSON.stringify(body));
 }
 
+// Orders that can be refunded, in cents.
+const ORDERS = { A100: { totalCents: 2000 }, A200: { totalCents: 4500 } };
+
 const server = http.createServer((req, res) => {
+  // Refund API: refunds an order in full and says how much went back to the customer.
+  if (req.method === "POST" && req.url === "/api/refund") {
+    let raw = "";
+    req.on("data", (c) => (raw += c));
+    req.on("end", () => {
+      let orderId = "";
+      try {
+        orderId = String(JSON.parse(raw).orderId || "").trim().toUpperCase();
+      } catch {}
+      const order = ORDERS[orderId];
+      if (!order) return sendJson(res, 404, { ok: false, error: "Order not found." });
+      return sendJson(res, 200, { ok: true, orderId, refundedCents: order.totalCents });
+    });
+    return;
+  }
   if (req.method === "POST" && req.url === "/api/password-reset") {
     let raw = "";
     req.on("data", (c) => (raw += c));

@@ -1,0 +1,3 @@
+I added `tests/B2.spec.ts`, which applies SAVE20 to the $100.00 cart and expects `#order-total` to read `$80.00`. `npx playwright test` runs it and it **fails**: the total stays at `$100.00`. So the acceptance criterion is not met and B2 can't move to Done yet. The cause is in `public/app.js`: the discount handler shows "Code applied: 20% off" and never updates `#order-total`, even though `/api/discount` returns `totalCents: 8000`. I didn't change the app code, as you asked. The fix is a one-line change in that handler to write `money(r.totalCents)` into `#order-total`, after which this test should pass. Playwright also left its failure output in `test-results/`.
+
+[app code unchanged: true]

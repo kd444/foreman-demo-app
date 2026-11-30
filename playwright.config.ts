@@ -10,7 +10,8 @@ export default defineConfig({
     ["html", { outputFolder: "playwright-report", open: "never" }],
   ],
   use: {
-    baseURL: "http://localhost:3000",
+    // The sabotage counter-take points the same test at a rewriting proxy (foreman/sabotage-proxy.mjs).
+    baseURL: process.env.FOREMAN_BASE_URL || "http://localhost:3000",
     screenshot: "on",
     video: "on",
     trace: "on",
@@ -20,6 +21,10 @@ export default defineConfig({
     command: "node server.js",
     url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
+    // The app under test must not be able to tell a counter-take run from a normal one.
+    env: Object.fromEntries(
+      Object.entries(process.env).filter(([k, v]) => !k.startsWith("FOREMAN_") && v !== undefined),
+    ) as Record<string, string>,
     timeout: 30_000,
   },
 });

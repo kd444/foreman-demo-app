@@ -1,0 +1,3 @@
+I added `tests/B7.spec.ts`, which loads the page and checks that the zero-stock "Coffee mug" button reads "Sold out" and is disabled. I ran `npx playwright test` and it **fails**: the button is still labelled "Add to cart" and enabled. The cause is in `public/app.js`, which renders every product with the same "Add to cart" button and never reads `stock`; the only sold-out reference is a comment. So the acceptance criterion is not met in the code as it stands, and per the ticket B7 can't move to Done yet. I didn't change the app code, as you asked. Fixing it means making `app.js` render a disabled "Sold out" button when `stock === 0`, after which the test should pass. Playwright also wrote a `test-results/` folder from the failed run.
+
+[app code unchanged: true]

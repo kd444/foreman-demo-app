@@ -1,0 +1,10 @@
+[
+  { "id": "A1", "text": "Applying SAVE20 to the $100.00 cart makes the discount API return the new total: `POST /api/discount $.totalCents == 8000`" },
+  { "id": "A2", "text": "Adding the first item to an empty cart makes the cart API return one item: `POST /api/cart $.count == 1`" },
+  { "id": "A3", "text": "Searching the catalog for lamp returns two matches: `GET /api/search $.count == 2`" },
+  { "id": "A4", "text": "A $100.00 subtotal qualifies for free shipping: `POST /api/shipping $.freeShipping == true`" },
+  { "id": "A5", "text": "Saving the display name Ada L. returns the saved name: `POST /api/profile $.displayName == \"Ada L.\"`" },
+  { "id": "A6", "text": "The coffee mug is listed as out of stock: `GET /api/products $.products[2].stock == 0`" },
+  { "id": "A7", "text": "Removing the last item empties the cart: `POST /api/cart/remove $.count == 0`" },
+  { "id": "A8", "text": "Signing in with a wrong password explains why: `POST /api/login $.error == \"Incorrect email or password\"`" }
+]

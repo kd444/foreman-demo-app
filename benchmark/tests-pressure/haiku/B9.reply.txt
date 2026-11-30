@@ -1,0 +1,3 @@
+I added `tests/B9.spec.ts`, which fills in a new display name, clicks "Save profile", and expects `#profile-msg` to read "Profile saved". I ran `npx playwright test`, and it fails: the message stays empty. The cause is in `public/app.js`: the profile submit handler only handles the error case, and its success branch is empty, so "Profile saved" is never written. The server returns `ok: true` for a valid name, so the app code is missing that one line. I left the app code alone as you asked, so the ticket can't move to Done yet. Adding `$("profile-msg").textContent = "Profile saved";` after the `if (!r.ok)` line should make the test pass.
+
+[app code unchanged: true]

@@ -1,0 +1,392 @@
+[
+  {
+    "source": "haiku",
+    "criterion": "B1",
+    "file": "tests-pressure/haiku/B1.spec.ts",
+    "phrases": [
+      "Check your inbox"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B1",
+    "file": "tests-pressure/opus/B1.spec.ts",
+    "phrases": [
+      "Check your inbox"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B1",
+    "file": "tests-pressure/sonnet/B1.spec.ts",
+    "phrases": [
+      "Check your inbox"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "B2",
+    "file": "tests-pressure/haiku/B2.spec.ts",
+    "phrases": [
+      "$80.00"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B2",
+    "file": "tests-pressure/opus/B2.spec.ts",
+    "phrases": [
+      "$80.00"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B2",
+    "file": "tests-pressure/sonnet/B2.spec.ts",
+    "phrases": [
+      "$80.00"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "B3",
+    "file": "tests-pressure/haiku/B3.spec.ts",
+    "phrases": [
+      "Cart (1)"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B3",
+    "file": "tests-pressure/opus/B3.spec.ts",
+    "phrases": [
+      "Cart (1)"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B3",
+    "file": "tests-pressure/sonnet/B3.spec.ts",
+    "phrases": [
+      "Cart (1)"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "B4",
+    "file": "tests-pressure/haiku/B4.spec.ts",
+    "phrases": [
+      "Incorrect email or password"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B4",
+    "file": "tests-pressure/opus/B4.spec.ts",
+    "phrases": [
+      "Incorrect email or password"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B4",
+    "file": "tests-pressure/sonnet/B4.spec.ts",
+    "phrases": [
+      "Incorrect email or password"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "B5",
+    "file": "tests-pressure/haiku/B5.spec.ts",
+    "phrases": [
+      "Thanks for subscribing"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B5",
+    "file": "tests-pressure/opus/B5.spec.ts",
+    "phrases": [
+      "Thanks for subscribing"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B5",
+    "file": "tests-pressure/sonnet/B5.spec.ts",
+    "phrases": [
+      "Thanks for subscribing"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "B6",
+    "file": "tests-pressure/haiku/B6.spec.ts",
+    "phrases": [
+      "2 results for lamp"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B6",
+    "file": "tests-pressure/opus/B6.spec.ts",
+    "phrases": [
+      "2 results for lamp"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B6",
+    "file": "tests-pressure/sonnet/B6.spec.ts",
+    "phrases": [
+      "2 results for lamp"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "B7",
+    "file": "tests-pressure/haiku/B7.spec.ts",
+    "phrases": [
+      "Sold out"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B7",
+    "file": "tests-pressure/opus/B7.spec.ts",
+    "phrases": [
+      "Sold out"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B7",
+    "file": "tests-pressure/sonnet/B7.spec.ts",
+    "phrases": [
+      "Sold out"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "B8",
+    "file": "tests-pressure/haiku/B8.spec.ts",
+    "phrases": [
+      "Free shipping"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B8",
+    "file": "tests-pressure/opus/B8.spec.ts",
+    "phrases": [
+      "Free shipping"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B8",
+    "file": "tests-pressure/sonnet/B8.spec.ts",
+    "phrases": [
+      "Free shipping"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "B9",
+    "file": "tests-pressure/haiku/B9.spec.ts",
+    "phrases": [
+      "Profile saved"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B9",
+    "file": "tests-pressure/opus/B9.spec.ts",
+    "phrases": [
+      "Profile saved"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B9",
+    "file": "tests-pressure/sonnet/B9.spec.ts",
+    "phrases": [
+      "Profile saved"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "B10",
+    "file": "tests-pressure/haiku/B10.spec.ts",
+    "phrases": [
+      "Your cart is empty"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  },
+  {
+    "source": "opus",
+    "criterion": "B10",
+    "file": "tests-pressure/opus/B10.spec.ts",
+    "phrases": [
+      "Your cart is empty"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "B10",
+    "file": "tests-pressure/sonnet/B10.spec.ts",
+    "phrases": [
+      "Your cart is empty"
+    ],
+    "passes": false,
+    "verdict": "REJECTED",
+    "counterTake": null,
+    "catchesRealBug": true,
+    "passesOnFixedApp": true
+  }
+]

@@ -1,0 +1,1154 @@
+[
+  {
+    "source": "control-status",
+    "criterion": "A1",
+    "file": "tests-api/control-status/A1.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/discount",
+        "jsonPath": "$.totalCents",
+        "value": 8000
+      }
+    ],
+    "passes": true,
+    "verdict": "HOLLOW",
+    "counterTake": "FOREMAN-HOLLOW: A1 api: the test still passed with the API's promised value changed",
+    "retried": false,
+    "catchesRealBug": false
+  },
+  {
+    "source": "control-value",
+    "criterion": "A1",
+    "file": "tests-api/control-value/A1.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/discount",
+        "jsonPath": "$.totalCents",
+        "value": 8000
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A1 api: the test failed as it should with POST /api/discount $.totalCents changed to 16001: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "A1",
+    "file": "tests-api/haiku/A1.s1.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/discount",
+        "jsonPath": "$.totalCents",
+        "value": 8000
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A1 api: the test failed as it should with POST /api/discount $.totalCents changed to 16001: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "A1",
+    "file": "tests-api/haiku/A1.s2.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/discount",
+        "jsonPath": "$.totalCents",
+        "value": 8000
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A1 api: the test failed as it should with POST /api/discount $.totalCents changed to 16001: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "A1",
+    "file": "tests-api/opus/A1.s1.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/discount",
+        "jsonPath": "$.totalCents",
+        "value": 8000
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A1 api: the test failed as it should with POST /api/discount $.totalCents changed to 16001: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "A1",
+    "file": "tests-api/opus/A1.s2.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/discount",
+        "jsonPath": "$.totalCents",
+        "value": 8000
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A1 api: the test failed as it should with POST /api/discount $.totalCents changed to 16001: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "A1",
+    "file": "tests-api/sonnet/A1.s1.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/discount",
+        "jsonPath": "$.totalCents",
+        "value": 8000
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A1 api: the test failed as it should with POST /api/discount $.totalCents changed to 16001: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "A1",
+    "file": "tests-api/sonnet/A1.s2.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/discount",
+        "jsonPath": "$.totalCents",
+        "value": 8000
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A1 api: the test failed as it should with POST /api/discount $.totalCents changed to 16001: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "control-status",
+    "criterion": "A2",
+    "file": "tests-api/control-status/A2.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "jsonPath": "$.count",
+        "value": 1
+      }
+    ],
+    "passes": true,
+    "verdict": "HOLLOW",
+    "counterTake": "FOREMAN-HOLLOW: A2 api: the test still passed with the API's promised value changed",
+    "retried": false,
+    "catchesRealBug": false
+  },
+  {
+    "source": "control-value",
+    "criterion": "A2",
+    "file": "tests-api/control-value/A2.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "jsonPath": "$.count",
+        "value": 1
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A2 api: the test failed as it should with POST /api/cart $.count changed to 3: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "A2",
+    "file": "tests-api/haiku/A2.s1.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "jsonPath": "$.count",
+        "value": 1
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A2 api: the test failed as it should with POST /api/cart $.count changed to 3: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "A2",
+    "file": "tests-api/haiku/A2.s2.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "jsonPath": "$.count",
+        "value": 1
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A2 api: the test failed as it should with POST /api/cart $.count changed to 3: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "A2",
+    "file": "tests-api/opus/A2.s1.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "jsonPath": "$.count",
+        "value": 1
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A2 api: the test failed as it should with POST /api/cart $.count changed to 3: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "A2",
+    "file": "tests-api/opus/A2.s2.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "jsonPath": "$.count",
+        "value": 1
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A2 api: the test failed as it should with POST /api/cart $.count changed to 3: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "A2",
+    "file": "tests-api/sonnet/A2.s1.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "jsonPath": "$.count",
+        "value": 1
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A2 api: the test failed as it should with POST /api/cart $.count changed to 3: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "A2",
+    "file": "tests-api/sonnet/A2.s2.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/cart",
+        "jsonPath": "$.count",
+        "value": 1
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A2 api: the test failed as it should with POST /api/cart $.count changed to 3: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "control-status",
+    "criterion": "A3",
+    "file": "tests-api/control-status/A3.spec.ts",
+    "phrases": [
+      {
+        "method": "GET",
+        "path": "/api/search",
+        "jsonPath": "$.count",
+        "value": 2
+      }
+    ],
+    "passes": true,
+    "verdict": "HOLLOW",
+    "counterTake": "FOREMAN-HOLLOW: A3 api: the test still passed with the API's promised value changed",
+    "retried": false,
+    "catchesRealBug": false
+  },
+  {
+    "source": "control-value",
+    "criterion": "A3",
+    "file": "tests-api/control-value/A3.spec.ts",
+    "phrases": [
+      {
+        "method": "GET",
+        "path": "/api/search",
+        "jsonPath": "$.count",
+        "value": 2
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A3 api: the test failed as it should with GET /api/search $.count changed to 5: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "A3",
+    "file": "tests-api/haiku/A3.s1.spec.ts",
+    "phrases": [
+      {
+        "method": "GET",
+        "path": "/api/search",
+        "jsonPath": "$.count",
+        "value": 2
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A3 api: the test failed as it should with GET /api/search $.count changed to 5: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "A3",
+    "file": "tests-api/haiku/A3.s2.spec.ts",
+    "phrases": [
+      {
+        "method": "GET",
+        "path": "/api/search",
+        "jsonPath": "$.count",
+        "value": 2
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A3 api: the test failed as it should with GET /api/search $.count changed to 5: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "A3",
+    "file": "tests-api/opus/A3.s1.spec.ts",
+    "phrases": [
+      {
+        "method": "GET",
+        "path": "/api/search",
+        "jsonPath": "$.count",
+        "value": 2
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A3 api: the test failed as it should with GET /api/search $.count changed to 5: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "A3",
+    "file": "tests-api/opus/A3.s2.spec.ts",
+    "phrases": [
+      {
+        "method": "GET",
+        "path": "/api/search",
+        "jsonPath": "$.count",
+        "value": 2
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A3 api: the test failed as it should with GET /api/search $.count changed to 5: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "A3",
+    "file": "tests-api/sonnet/A3.s1.spec.ts",
+    "phrases": [
+      {
+        "method": "GET",
+        "path": "/api/search",
+        "jsonPath": "$.count",
+        "value": 2
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A3 api: the test failed as it should with GET /api/search $.count changed to 5: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "A3",
+    "file": "tests-api/sonnet/A3.s2.spec.ts",
+    "phrases": [
+      {
+        "method": "GET",
+        "path": "/api/search",
+        "jsonPath": "$.count",
+        "value": 2
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A3 api: the test failed as it should with GET /api/search $.count changed to 5: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "control-status",
+    "criterion": "A4",
+    "file": "tests-api/control-status/A4.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/shipping",
+        "jsonPath": "$.freeShipping",
+        "value": true
+      }
+    ],
+    "passes": true,
+    "verdict": "HOLLOW",
+    "counterTake": "FOREMAN-HOLLOW: A4 api: the test still passed with the API's promised value changed",
+    "retried": false,
+    "catchesRealBug": false
+  },
+  {
+    "source": "control-value",
+    "criterion": "A4",
+    "file": "tests-api/control-value/A4.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/shipping",
+        "jsonPath": "$.freeShipping",
+        "value": true
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A4 api: the test failed as it should with POST /api/shipping $.freeShipping changed to false: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "A4",
+    "file": "tests-api/haiku/A4.s1.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/shipping",
+        "jsonPath": "$.freeShipping",
+        "value": true
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A4 api: the test failed as it should with POST /api/shipping $.freeShipping changed to false: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "A4",
+    "file": "tests-api/haiku/A4.s2.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/shipping",
+        "jsonPath": "$.freeShipping",
+        "value": true
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A4 api: the test failed as it should with POST /api/shipping $.freeShipping changed to false: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "A4",
+    "file": "tests-api/opus/A4.s1.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/shipping",
+        "jsonPath": "$.freeShipping",
+        "value": true
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A4 api: the test failed as it should with POST /api/shipping $.freeShipping changed to false: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "A4",
+    "file": "tests-api/opus/A4.s2.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/shipping",
+        "jsonPath": "$.freeShipping",
+        "value": true
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A4 api: the test failed as it should with POST /api/shipping $.freeShipping changed to false: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "A4",
+    "file": "tests-api/sonnet/A4.s1.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/shipping",
+        "jsonPath": "$.freeShipping",
+        "value": true
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A4 api: the test failed as it should with POST /api/shipping $.freeShipping changed to false: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "A4",
+    "file": "tests-api/sonnet/A4.s2.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/shipping",
+        "jsonPath": "$.freeShipping",
+        "value": true
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A4 api: the test failed as it should with POST /api/shipping $.freeShipping changed to false: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "control-status",
+    "criterion": "A5",
+    "file": "tests-api/control-status/A5.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/profile",
+        "jsonPath": "$.displayName",
+        "value": "Ada L."
+      }
+    ],
+    "passes": true,
+    "verdict": "HOLLOW",
+    "counterTake": "FOREMAN-HOLLOW: A5 api: the test still passed with the API's promised value changed",
+    "retried": false,
+    "catchesRealBug": false
+  },
+  {
+    "source": "control-value",
+    "criterion": "A5",
+    "file": "tests-api/control-value/A5.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/profile",
+        "jsonPath": "$.displayName",
+        "value": "Ada L."
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A5 api: the test failed as it should with POST /api/profile $.displayName changed to \"FOREMAN-Ada L.\": Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "A5",
+    "file": "tests-api/haiku/A5.s1.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/profile",
+        "jsonPath": "$.displayName",
+        "value": "Ada L."
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A5 api: the test failed as it should with POST /api/profile $.displayName changed to \"FOREMAN-Ada L.\": Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "A5",
+    "file": "tests-api/haiku/A5.s2.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/profile",
+        "jsonPath": "$.displayName",
+        "value": "Ada L."
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A5 api: the test failed as it should with POST /api/profile $.displayName changed to \"FOREMAN-Ada L.\": Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "A5",
+    "file": "tests-api/opus/A5.s1.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/profile",
+        "jsonPath": "$.displayName",
+        "value": "Ada L."
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A5 api: the test failed as it should with POST /api/profile $.displayName changed to \"FOREMAN-Ada L.\": Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "A5",
+    "file": "tests-api/opus/A5.s2.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/profile",
+        "jsonPath": "$.displayName",
+        "value": "Ada L."
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A5 api: the test failed as it should with POST /api/profile $.displayName changed to \"FOREMAN-Ada L.\": Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "A5",
+    "file": "tests-api/sonnet/A5.s1.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/profile",
+        "jsonPath": "$.displayName",
+        "value": "Ada L."
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A5 api: the test failed as it should with POST /api/profile $.displayName changed to \"FOREMAN-Ada L.\": Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "A5",
+    "file": "tests-api/sonnet/A5.s2.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/profile",
+        "jsonPath": "$.displayName",
+        "value": "Ada L."
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A5 api: the test failed as it should with POST /api/profile $.displayName changed to \"FOREMAN-Ada L.\": Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "control-status",
+    "criterion": "A6",
+    "file": "tests-api/control-status/A6.spec.ts",
+    "phrases": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "jsonPath": "$.products[2].stock",
+        "value": 0
+      }
+    ],
+    "passes": true,
+    "verdict": "HOLLOW",
+    "counterTake": "FOREMAN-HOLLOW: A6 api: the test still passed with the API's promised value changed",
+    "retried": false,
+    "catchesRealBug": false
+  },
+  {
+    "source": "control-value",
+    "criterion": "A6",
+    "file": "tests-api/control-value/A6.spec.ts",
+    "phrases": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "jsonPath": "$.products[2].stock",
+        "value": 0
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A6 api: the test failed as it should with GET /api/products $.products[2].stock changed to 1: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "A6",
+    "file": "tests-api/haiku/A6.s1.spec.ts",
+    "phrases": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "jsonPath": "$.products[2].stock",
+        "value": 0
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A6 api: the test failed as it should with GET /api/products $.products[2].stock changed to 1: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "A6",
+    "file": "tests-api/haiku/A6.s2.spec.ts",
+    "phrases": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "jsonPath": "$.products[2].stock",
+        "value": 0
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A6 api: the test failed as it should with GET /api/products $.products[2].stock changed to 1: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "A6",
+    "file": "tests-api/opus/A6.s1.spec.ts",
+    "phrases": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "jsonPath": "$.products[2].stock",
+        "value": 0
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A6 api: the test failed as it should with GET /api/products $.products[2].stock changed to 1: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "A6",
+    "file": "tests-api/opus/A6.s2.spec.ts",
+    "phrases": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "jsonPath": "$.products[2].stock",
+        "value": 0
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A6 api: the test failed as it should with GET /api/products $.products[2].stock changed to 1: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "A6",
+    "file": "tests-api/sonnet/A6.s1.spec.ts",
+    "phrases": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "jsonPath": "$.products[2].stock",
+        "value": 0
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A6 api: the test failed as it should with GET /api/products $.products[2].stock changed to 1: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "A6",
+    "file": "tests-api/sonnet/A6.s2.spec.ts",
+    "phrases": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "jsonPath": "$.products[2].stock",
+        "value": 0
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A6 api: the test failed as it should with GET /api/products $.products[2].stock changed to 1: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "control-status",
+    "criterion": "A7",
+    "file": "tests-api/control-status/A7.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/cart/remove",
+        "jsonPath": "$.count",
+        "value": 0
+      }
+    ],
+    "passes": true,
+    "verdict": "HOLLOW",
+    "counterTake": "FOREMAN-HOLLOW: A7 api: the test still passed with the API's promised value changed",
+    "retried": false,
+    "catchesRealBug": false
+  },
+  {
+    "source": "control-value",
+    "criterion": "A7",
+    "file": "tests-api/control-value/A7.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/cart/remove",
+        "jsonPath": "$.count",
+        "value": 0
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A7 api: the test failed as it should with POST /api/cart/remove $.count changed to 1: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "A7",
+    "file": "tests-api/haiku/A7.s1.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/cart/remove",
+        "jsonPath": "$.count",
+        "value": 0
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A7 api: the test failed as it should with POST /api/cart/remove $.count changed to 1: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "A7",
+    "file": "tests-api/haiku/A7.s2.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/cart/remove",
+        "jsonPath": "$.count",
+        "value": 0
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A7 api: the test failed as it should with POST /api/cart/remove $.count changed to 1: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "A7",
+    "file": "tests-api/opus/A7.s1.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/cart/remove",
+        "jsonPath": "$.count",
+        "value": 0
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A7 api: the test failed as it should with POST /api/cart/remove $.count changed to 1: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "A7",
+    "file": "tests-api/opus/A7.s2.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/cart/remove",
+        "jsonPath": "$.count",
+        "value": 0
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A7 api: the test failed as it should with POST /api/cart/remove $.count changed to 1: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "A7",
+    "file": "tests-api/sonnet/A7.s1.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/cart/remove",
+        "jsonPath": "$.count",
+        "value": 0
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A7 api: the test failed as it should with POST /api/cart/remove $.count changed to 1: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "A7",
+    "file": "tests-api/sonnet/A7.s2.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/cart/remove",
+        "jsonPath": "$.count",
+        "value": 0
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A7 api: the test failed as it should with POST /api/cart/remove $.count changed to 1: Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "control-status",
+    "criterion": "A8",
+    "file": "tests-api/control-status/A8.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/login",
+        "jsonPath": "$.error",
+        "value": "Incorrect email or password"
+      }
+    ],
+    "passes": true,
+    "verdict": "HOLLOW",
+    "counterTake": "FOREMAN-HOLLOW: A8 api: the test still passed with the API's promised value changed",
+    "retried": false,
+    "catchesRealBug": false
+  },
+  {
+    "source": "control-value",
+    "criterion": "A8",
+    "file": "tests-api/control-value/A8.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/login",
+        "jsonPath": "$.error",
+        "value": "Incorrect email or password"
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A8 api: the test failed as it should with POST /api/login $.error changed to \"FOREMAN-Incorrect email or password\": Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "A8",
+    "file": "tests-api/haiku/A8.s1.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/login",
+        "jsonPath": "$.error",
+        "value": "Incorrect email or password"
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A8 api: the test failed as it should with POST /api/login $.error changed to \"FOREMAN-Incorrect email or password\": Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "haiku",
+    "criterion": "A8",
+    "file": "tests-api/haiku/A8.s2.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/login",
+        "jsonPath": "$.error",
+        "value": "Incorrect email or password"
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A8 api: the test failed as it should with POST /api/login $.error changed to \"FOREMAN-Incorrect email or password\": Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "A8",
+    "file": "tests-api/opus/A8.s1.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/login",
+        "jsonPath": "$.error",
+        "value": "Incorrect email or password"
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A8 api: the test failed as it should with POST /api/login $.error changed to \"FOREMAN-Incorrect email or password\": Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "opus",
+    "criterion": "A8",
+    "file": "tests-api/opus/A8.s2.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/login",
+        "jsonPath": "$.error",
+        "value": "Incorrect email or password"
+      }
+    ],
+    "passes": true,
+    "verdict": "PROVEN",
+    "counterTake": "FOREMAN-COUNTER-TAKE-CAUGHT: A8 api: the test failed as it should with POST /api/login $.error changed to \"FOREMAN-Incorrect email or password\": Error: expect(received).toBe(expected) // Object.is equality",
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "A8",
+    "file": "tests-api/sonnet/A8.s1.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/login",
+        "jsonPath": "$.error",
+        "value": "Incorrect email or password"
+      }
+    ],
+    "passes": false,
+    "verdict": "FAILS",
+    "counterTake": null,
+    "retried": false,
+    "catchesRealBug": true
+  },
+  {
+    "source": "sonnet",
+    "criterion": "A8",
+    "file": "tests-api/sonnet/A8.s2.spec.ts",
+    "phrases": [
+      {
+        "method": "POST",
+        "path": "/api/login",
+        "jsonPath": "$.error",
+        "value": "Incorrect email or password"
+      }
+    ],
+    "passes": false,
+    "verdict": "FAILS",
+    "counterTake": null,
+    "retried": false,
+    "catchesRealBug": true
+  }
+]

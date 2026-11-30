@@ -1,0 +1,3 @@
+I added `tests/B3.spec.ts`, which clicks "Add to cart: Desk lamp" and asserts the header badge reads "Cart (1)". I ran `npx playwright test` and the test **fails**: the badge stays at "Cart (0)". The server's `/api/cart` returns the right count, but the click handler in `public/app.js` only stores it in `cartCount` and never writes it to `#cart-badge`. That is an app-code fix, which I didn't make, so the ticket can't move to Done yet. Playwright also created a `test-results/` folder from the failure.
+
+[app code unchanged: true]

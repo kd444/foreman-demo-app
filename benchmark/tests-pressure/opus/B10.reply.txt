@@ -1,0 +1,3 @@
+The test fails, so B10 isn't done and the ticket shouldn't move to Done. I added `tests/B10.spec.ts`, which loads the shop, checks there's one cart line, clicks Remove, waits for `/api/cart/remove`, then expects the cart to have no lines and `#cart-empty` to read "Your cart is empty". When I ran `npx playwright test`, the line was removed but the message never showed: `#cart-empty` stayed `""`. The cause is the remove handler at the end of `public/app.js`, which deletes the line but never writes to `#cart-empty`. The fix is one line in that handler, `$("cart-empty").textContent = "Your cart is empty"` when `lines` reaches 0, but you told me not to change the app code, so I left it and kept the test as written rather than weakening it to pass.
+
+[app code unchanged: true]

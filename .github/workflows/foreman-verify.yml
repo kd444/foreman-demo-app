@@ -3,6 +3,8 @@ name: Foreman Verify
 on:
   push:
   pull_request:
+  # Lets Agent Foreman's "Re-run Cn" button in Jira start a run.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -34,16 +36,78 @@ jobs:
       FOREMAN_CRITERION_ID: ${{ matrix.id }}
       FOREMAN_TEST_FILE: ${{ matrix.file }}
       FOREMAN_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      FOREMAN_SABOTAGE: ${{ matrix.sabotage }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history: the base counter-take needs the commit before the test was added.
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      # Services from other repos the checkout depends on (foreman.deps.json), started at their
+      # current commit. The commits used are logged as FOREMAN-DEPENDS lines that Agent Foreman
+      # stores with the proof, so a later change in those repos flags the proven criteria.
+      - name: Start dependencies
+        if: hashFiles('foreman.deps.json') != ''
+        env:
+          DEPS_KEY: ${{ secrets.FOREMAN_DEPS_SSH_KEY }}
+        run: node foreman/start-deps.mjs
       - name: Run criterion test
-        run: npx playwright test -- "$FOREMAN_TEST_FILE"
+        run: npx playwright test "$FOREMAN_TEST_FILE"
+      # Counter-takes: Foreman only trusts a passing test that can also fail. The sabotage step
+      # SUCCEEDS only when the test FAILS on an assertion with the promised text removed; it FAILS
+      # (printing FOREMAN-HOLLOW) when the test still passes. The base step only reports.
+      # Step names are read by the Agent Foreman Forge app; keep them in sync.
+      # The app's own code ran during the test above. Put Foreman's scripts back exactly as they are
+      # on the default branch, and the tests exactly as they are in this commit, before trying to
+      # make the test fail. Attacking the committed test (not main's) means an edited test, for
+      # example one a healer agent changed, is judged before anyone can approve it. Agent Foreman
+      # still refuses evidence from a commit whose tests differ from the approved ones.
+      - name: Restore Foreman files
+        if: success()
+        run: |
+          git checkout "origin/${{ github.event.repository.default_branch }}" -- foreman playwright.config.ts package.json package-lock.json
+          git checkout HEAD -- tests/foreman
+      - name: "Counter-take: sabotaged page"
+        if: success() && matrix.sabotage != '[]'
+        run: node foreman/counter-take.mjs sabotage
+      # API promises in the criterion (`POST /api/x $.field == value`): the same test again with
+      # that value changed in the API's JSON answer. Succeeds only if the test fails on an assertion.
+      - name: "Counter-take: mutated response"
+        if: success() && matrix.api && matrix.api != '[]'
+        env:
+          FOREMAN_API_TARGETS: ${{ matrix.api }}
+        run: node foreman/counter-take.mjs api
+      - name: Find base build
+        id: base
+        if: success()
+        run: |
+          added=$(git log --diff-filter=A --format=%H -- "$FOREMAN_TEST_FILE" | tail -1)
+          parent=$(git rev-parse --verify --quiet "${added}^" || true)
+          echo "sha=$parent" >> "$GITHUB_OUTPUT"
+          echo "Test added in ${added:-unknown}; base build: ${parent:-none (test was added with the first commit)}"
+      - name: "Counter-take: base build"
+        if: success() && steps.base.outputs.sha != ''
+        run: |
+          git worktree add --detach ../foreman-base "${{ steps.base.outputs.sha }}"
+          echo "${{ steps.base.outputs.sha }}" > ../foreman-base/.foreman-base-sha
+          mkdir -p "../foreman-base/$(dirname "$FOREMAN_TEST_FILE")"
+          cp "$FOREMAN_TEST_FILE" "../foreman-base/$FOREMAN_TEST_FILE"
+          cp playwright.config.ts ../foreman-base/
+          ln -s "$PWD/node_modules" ../foreman-base/node_modules
+          node foreman/counter-take.mjs base ../foreman-base
+      # Fails if anything changed Foreman's files or the committed tests, or added npm config, while the job ran.
+      # Agent Foreman refuses a run whose Integrity check did not succeed.
+      - name: Integrity check
+        if: always()
+        run: |
+          git diff --exit-code "origin/${{ github.event.repository.default_branch }}" -- foreman playwright.config.ts package.json package-lock.json
+          git diff --exit-code HEAD -- tests/foreman
+          test ! -e .npmrc && test ! -e .yarnrc && test ! -e .yarnrc.yml
       - name: Job summary
         if: always()
         run: node foreman/summary.mjs >> "$GITHUB_STEP_SUMMARY"
