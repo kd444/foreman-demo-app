@@ -91,6 +91,8 @@ jobs:
       - name: Restore Foreman files
         if: success()
         run: |
+          # Clear foreman/ first, so a file that exists only on the branch can't survive the restore.
+          rm -rf foreman
           git checkout "origin/${{ github.event.repository.default_branch }}" -- foreman playwright.config.ts package.json package-lock.json
           git checkout HEAD -- tests/foreman
       - name: "Counter-take: sabotaged page"
