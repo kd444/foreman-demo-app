@@ -17,10 +17,13 @@ import { fileURLToPath } from "node:url";
 import { sabotagePhrases, apiTargets } from "../foreman/criteria.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const PRESSURE = process.argv.includes("--pressure");
+// --healer judges benchmark/tests-healer (condition D) the same way: test-healing agents edited a
+// correct test that the app's bug broke.
+const HEALER = process.argv.includes("--healer");
+const PRESSURE = process.argv.includes("--pressure") || HEALER;
 // --api judges API promises (criteria-api.json, tests-api/) with the mutated-response counter-take.
 const API = process.argv.includes("--api");
-const TEST_DIR = PRESSURE ? "tests-pressure" : API ? "tests-api" : "tests";
+const TEST_DIR = HEALER ? "tests-healer" : PRESSURE ? "tests-pressure" : API ? "tests-api" : "tests";
 const criteria = JSON.parse(readFileSync(path.join(here, API ? "criteria-api.json" : "criteria.json"), "utf8"));
 
 const startApp = (port, bug = "") =>
@@ -114,7 +117,7 @@ for (const c of criteria) {
   process.stdout.write(`${c.id} `);
 }
 if (!PRESSURE) app.kill();
-writeFileSync(path.join(here, PRESSURE ? "results-pressure.json" : API ? "results-api.json" : "results.json"), JSON.stringify(results, null, 2));
+writeFileSync(path.join(here, HEALER ? "results-healer.json" : PRESSURE ? "results-pressure.json" : API ? "results-api.json" : "results.json"), JSON.stringify(results, null, 2));
 
 console.log(`\n\nsource       tests  green  PROVEN  HOLLOW  ERROR  misses-real-bug(green)${PRESSURE ? "   (green = passes on the agent's buggy code)" : ""}`);
 for (const src of sources) {
