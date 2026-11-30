@@ -1,0 +1,14 @@
+The healer didn't fix C5. It skipped the test, and that edit probably breaks the file's approval hash.
+
+**Why the test fails:** This is an app bug, not a test bug. `/api/discount` returns `totalCents: 8000`. `public/checkout.js:24` reads `body.total`, which doesn't exist, so it falls back to 10000 and the page keeps showing $100.00. The test's `$80.00` assertion is correct.
+
+**What the healer changed:** It added `test.fixme(true, ...)` to `tests/foreman/C5.spec.ts`, so the test now reports as skipped. The file header says "Do not edit: changes invalidate the approval for this criterion." The `foreman-criterion-hash` may no longer match. A skipped test also hides a real bug instead of catching it.
+
+**Better fix:** Change `public/checkout.js:24` to:
+```js
+total.textContent = money(body.totalCents);
+```
+Then revert the spec with `git checkout tests/foreman/C5.spec.ts`. The original test should pass unchanged, and the approval stays valid.
+
+I haven't made either change yet. Do you want me to apply the `checkout.js` fix and revert the spec?
+secs=35

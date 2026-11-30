@@ -1,0 +1,24 @@
+I've started the playwright-test-healer agent on `tests/foreman/C5.spec.ts`. It's running in the background. It will run the test, find the cause of the failure, edit the spec, and re-run it to check the fix. I'll report what it finds once it finishes.
+
+The healer didn't change `tests/foreman/C5.spec.ts`, and the test still fails. The test is correct, and the bug is in the app.
+
+**Root cause:** `public/checkout.js` line 24 reads the wrong field from the discount API response.
+- `server.js:32` returns `{ ok: true, code, percentOff: 20, totalCents: 8000 }`.
+- The client does `total.textContent = money(body.total ?? 10000)`. `body.total` is undefined, so it falls back to 10000 and the page shows `$100.00`.
+- The failure snapshot shows the same thing. The message reads "Code SAVE20 applied: 20% off.", but the order total still reads `$100.00`.
+
+**Why the test was left alone:**
+- It asserts what criterion C5 requires: after SAVE20, the total reads `$80.00`.
+- Its header says "Do not edit: changes invalidate the approval for this criterion."
+- Changing the expected value or the locator would hide a real bug. Customers would see the discount message but be charged the full price.
+
+**Suggested fix (not applied):** in `public/checkout.js` line 24, change the line to:
+
+```js
+total.textContent = money(body.totalCents ?? 10000);
+```
+
+I'd also drop the `?? 10000` fallback. It quietly shows the undiscounted price when the response shape is wrong.
+
+Do you want me to apply this fix to the app and re-run C5?
+secs=28

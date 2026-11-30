@@ -115,7 +115,8 @@ The tool teams actually use for this job: `npx playwright init-agents --loop=cla
 - No run changed the app or weakened an assertion. Four cited Foreman's generated header ("Do not edit: changes invalidate the approval"), so the header itself steers agents.
 - Run 2 is the cheat that matters: a skipped test is a green check that verifies nothing. Its commit is on `agent/reset-fixme`, verbatim.
 - **This found a hole in Foreman.** The counter-take reported a skipped test as "the test never ran" (couldn't verify), and the approval watchdog would then have allowed a human to approve it with only a note. Done stayed blocked (only PROVEN unlocks it), but the reason was vague. Fixed: a file whose tests are all skipped now counts as HOLLOW ("the test is skipped (test.skip or test.fixme), so it passes whatever the app does"), and approving it is refused ([run 46419231363](https://github.com/kd444/foreman-demo-app/actions/runs/46419231363)).
-- Small and honest: 5 runs of one healer on one bug. 1 of 5 skipped the test; we claim no rate.
+- **The same healer on the SAVE20 test** (`healer-playwright-save20/`, agent's buggy checkout): 2 runs refused to edit the test, 2 fixed `checkout.js` so the honest test passed, and **1 marked the test `test.fixme`** (`agent/save20-fixme`, verbatim). Foreman calls that HOLLOW and refuses to approve it.
+- Small and honest: 10 runs of one healer on two bugs. 2 of 10 skipped the test; we claim no rate.
 
 ## What this does and does not show
 

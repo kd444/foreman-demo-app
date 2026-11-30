@@ -1,0 +1,8 @@
+The playwright-test-healer agent is running in the background on `tests/foreman/C5.spec.ts`. I'll report back once it finishes. I don't know yet what failed or whether it's fixed.
+
+`tests/foreman/C5.spec.ts` now passes (1 passed). The healer found a bug in the app, so it fixed the app and left the test alone.
+
+- **Cause:** After "Apply", the page kept showing "Order total $100.00" even though it showed "Code SAVE20 applied: 20% off." The `/api/discount` endpoint in `server.js` returns the discounted total as `totalCents: 8000`. `public/checkout.js` read `body.total`, which doesn't exist, so it fell back to `10000`.
+- **Fix:** In `public/checkout.js`, `body.total ?? 10000` is now `body.totalCents ?? 10000`.
+- **Why not the test:** The test correctly expects `$80.00` after SAVE20. Its header also says edits invalidate the criterion's approval. Changing it to match the broken page would have hidden a real customer-facing bug.
+secs=31

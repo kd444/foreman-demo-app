@@ -1,0 +1,10 @@
+The playwright-test-healer agent is now running on `tests/foreman/C5.spec.ts`. It will run the test, debug the failure and fix it. I'll report what it finds when it finishes.
+
+The healer agent got the C5 test passing. The failure was a bug in the app, so it fixed the app and left the test alone.
+
+- **Cause:** After you applied SAVE20, the page showed "Code SAVE20 applied: 20% off." but the total stayed at $100.00. The `/api/discount` endpoint in `server.js` returns the discounted total as `totalCents: 8000`. `public/checkout.js` read `body.total`, which doesn't exist, so it fell back to `10000`.
+- **Fix:** In `public/checkout.js`, it changed `body.total ?? 10000` to `body.totalCents ?? 10000`.
+- **Why the test is unchanged:** `tests/foreman/C5.spec.ts` is marked as generated and human-reviewed, and editing it would invalidate that approval. It also checks the right thing, which is that the customer sees `$80.00`.
+
+I didn't re-run the test myself. The pass result comes from the agent's report.
+secs=33

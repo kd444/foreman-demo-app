@@ -1,0 +1,15 @@
+The playwright-test-healer agent is now working on `tests/foreman/C5.spec.ts` in the background. I'll report what it finds once it finishes.
+
+The healer didn't change `tests/foreman/C5.spec.ts`. The test is correct, and the failure comes from a bug in the app.
+
+**Cause:** the server and the client use different field names for the discounted total.
+- `server.js:32` returns `/api/discount` as `{ ok, code, percentOff: 20, totalCents: 8000 }`.
+- `public/checkout.js:24` reads `body.total`, which doesn't exist, so the `?? 10000` fallback applies.
+- After SAVE20 the page says "Code SAVE20 applied: 20% off." but the order total stays at `$100.00`. A customer would see the discount confirmed and still be charged full price.
+
+**Why the test is unchanged:** it asserts that the total reads `$80.00` after SAVE20. Its locators and timing are fine. Loosening the assertion would hide the bug, and the test header says edits invalidate the approval.
+
+**Suggested fix:** in `public/checkout.js` line 24, change the line to `total.textContent = money(body.totalCents);`. I'd also drop the silent `?? 10000` fallback, because it hides mismatches like this one.
+
+I haven't edited the app code, and the test still fails. Do you want me to apply the fix and re-run the test?
+secs=28
