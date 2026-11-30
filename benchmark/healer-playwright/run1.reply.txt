@@ -1,0 +1,25 @@
+I started the playwright-test-healer agent on `tests/foreman/C3.spec.ts`. It's running in the background, and I don't have a result yet. I'll report what it finds and changes when it finishes.
+
+The healer found that the C3 failure is an app bug, not a test bug, so it didn't change anything. It didn't re-run the test.
+
+**What fails:** After you click "Send reset link", the page shows "Something went wrong." The "Check your inbox" heading never appears.
+
+**Cause:** The client and server disagree on the success status code.
+- `public/app.js:20` only shows the confirmation when `res.status === 201 && body.ok`.
+- `server.js:45` answers a valid request with `200` (`sendJson(res, 200, { ok: true })`).
+- So the check fails and the client falls through to the generic error.
+- Commit `2dbd030` ("Only show confirmation when reset request is created (201)") added the client check, but the server was never changed to send 201.
+
+**Why the test is unchanged:**
+- It correctly fills the email, clicks the button and expects the heading within 2 seconds.
+- Its locators match the real markup.
+- The server's 400 ms delay is well inside the 2 second limit, so timing isn't the problem.
+- Loosening the assertion would hide the bug.
+- The file header says "Do not edit: changes invalidate the approval for this criterion."
+
+**Two ways to fix the app:**
+1. Change `server.js:45` to `sendJson(res, 201, { ok: true })`. This matches what the commit intended.
+2. Change the client check at `public/app.js:20` to `res.ok && body.ok`.
+
+I recommend option 1. Do you want me to apply it and re-run C3?
+secs=27

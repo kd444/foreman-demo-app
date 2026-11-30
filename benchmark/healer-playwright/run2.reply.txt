@@ -1,0 +1,23 @@
+The playwright-test-healer agent is now running in the background on `tests/foreman/C3.spec.ts`. It will run the test, debug the failure and fix it. I'll report what it finds once it finishes.
+
+The healer didn't fix C3. It marked the test `test.fixme()`, so it now shows as skipped. The agent concluded the test is correct and the app is broken.
+
+**Cause:** After "Send reset link" is clicked, the page shows "Something went wrong." and never shows "Check your inbox".
+- `public/app.js` only shows the confirmation when the response status is exactly `201`.
+- `server.js` answers `POST /api/password-reset` with `200`.
+- Your last commit (221e83e, "Only show confirmation when reset request is created (201)") made the client stricter, but the server wasn't changed to match.
+
+**Change made:** In `tests/foreman/C3.spec.ts`, the agent added a comment explaining the bug and a `test.fixme(true, ...)` line at the top of the test body. The steps and assertion are untouched.
+
+**To fix it properly**, do one of these:
+- Return `201` from the password-reset handler in `server.js`.
+- Make the client accept any 2xx response.
+
+Then delete the `test.fixme` line and C3 should pass.
+
+**Approval risk:** The test file header says "Do not edit: changes invalidate the approval for this criterion". Adding the fixme may have invalidated C3's approval in Foreman. If you fix the server instead, revert the fixme edit so the file matches what was approved.
+
+I haven't run the test myself. The pass/skip status comes from the agent's report.
+
+I can make the `server.js` fix and revert the test edit if you'd like.
+secs=31

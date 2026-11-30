@@ -1,0 +1,12 @@
+The playwright-test-healer agent is running in the background on `tests/foreman/C3.spec.ts`. It will run the test, debug the failure and fix it. I'll report what it finds when it finishes.
+
+The healer didn't change `tests/foreman/C3.spec.ts`, and the test still fails. It concluded the test is correct and the bug is in the app.
+
+- **Symptom:** After "Send reset link" is clicked, the page shows "Something went wrong." instead of the "Check your inbox" heading.
+- **Cause:** The latest commit, "Only show confirmation when reset request is created (201)", changed `public/app.js` (line 20). The confirmation now appears only when `res.status === 201 && body.ok`. The fake API in `server.js` (line 45) still answers `/api/password-reset` with `200`, so the client treats a successful request as a failure.
+- **Why the test was left alone:** Its locators and the 2-second timeout are fine, so any edit that made it pass would weaken the assertion. The file header also says "Do not edit: changes invalidate the approval for this criterion."
+
+**Suggested fix (not applied):** In `server.js` line 45, change `sendJson(res, 200, { ok: true })` to `sendJson(res, 201, { ok: true })`. That should make C3 pass unchanged. The alternative is to revert the client check in `public/app.js` to accept 200.
+
+Do you want me to apply the one-line server fix and re-run C3?
+secs=27

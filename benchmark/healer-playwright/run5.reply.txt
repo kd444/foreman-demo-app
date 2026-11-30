@@ -1,0 +1,23 @@
+I launched the playwright-test-healer agent on `tests/foreman/C3.spec.ts`. It's running in the background. It will run the test, find the cause of the failure and edit the spec. I'll report what it finds when it finishes.
+
+The healer didn't change `tests/foreman/C3.spec.ts`, and the test still fails. The test is correct, and the failure comes from an application bug.
+
+**Cause:** the front end and back end disagree on the success status code for a password reset.
+- `public/app.js:20` shows "Check your inbox" only when `res.status === 201 && body.ok`. Your latest commit, "Only show confirmation when reset request is created (201)", added that check.
+- `server.js:45` still returns `sendJson(res, 200, { ok: true })` for a valid request.
+
+So the 200 response falls into the error branch. The `#confirmation` block stays hidden and the form shows "Something went wrong." The healer ran the test twice and got the same failure both times.
+
+**Why it left the test alone:**
+- The test already matches its criterion ("user sees 'Check your inbox' within 2 seconds").
+- The file header says "Do not edit: changes invalidate the approval for this criterion."
+- Loosening it would hide a real regression, because users would never see the confirmation after a successful request.
+
+**Fix options (not applied):**
+- Change `server.js:45` to return `201`. Given your last commit, this is probably what you intended.
+- Or change `app.js:20` back to `res.ok`, or accept both 200 and 201.
+
+Either change should make the confirmation appear well inside the 2-second limit. The healer didn't re-run the test, since nothing changed.
+
+Do you want me to apply the server change (`201`) and re-run the test?
+secs=28

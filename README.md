@@ -170,17 +170,15 @@ The same rules as the page apply:
 - every counter-take that applies must catch it.
 
 ### 7. The healer watchdog: an edited test can't become the judge
-Test-healing agents repair failing tests so CI goes green. When the app is what broke, the "repair" can strip out the very check that caught the bug. Foreman Verify attacks the test **as committed**, so an edited test is judged on its own branch before anyone approves it.
+Test-healing agents repair failing tests so CI goes green. When the app is what broke, the "repair" can switch off the very check that caught the bug. Foreman Verify attacks the test **as committed**, so an edited test is judged on its own branch before anyone approves it.
 
 Open the fifth item:
 1. **REJECTED.** The approved test failed on the broken reset code: 'Check your inbox' never appears.
-2. On branch [`agent/reset-healed`](https://github.com/kd444/foreman-demo-app/compare/main...agent/reset-healed), a healer "repaired" the test.
-   - It waits for the reset API call instead of the heading, so CI goes green on the broken code.
-   - Foreman Verify erased 'Check your inbox' and the edited test still passed ([run 46348199975](https://github.com/kd444/foreman-demo-app/actions/runs/46348199975)).
-3. Click **Approve test** and enter branch `agent/reset-healed`. Foreman refuses: *"This version of the test still passes with the criterion's promised text removed from the page…"*, with the run link.
-4. Approve with the branch left empty (main): it is accepted, with the note that Foreman already made that test fail with the text removed.
+2. On branch [`agent/reset-fixme`](https://github.com/kd444/foreman-demo-app/compare/heal/base...agent/reset-fixme), **Playwright's own test healer** (`npx playwright init-agents --loop=claude`) was asked to fix it, and marked the test `test.fixme(...)`: skipped, CI green, nothing checked. Its commit is verbatim.
+3. Click **Approve test** and enter branch `agent/reset-fixme`. Foreman refuses: *"This version of the test is skipped (test.skip or test.fixme), so it passes whatever the app does"* ([run 46419231363](https://github.com/kd444/foreman-demo-app/actions/runs/46419231363)).
+4. Approve with the branch left empty (main): accepted, with the note that Foreman already made that test fail.
 
-This is not hypothetical. In the [benchmark's healer condition](benchmark/REPORT.md#condition-d-a-test-healing-agent-with-a-correct-test-that-the-bug-broke), 1 of 30 Claude healers weakened a correct test to green, and Foreman called it HOLLOW.
+How often does this happen? In 5 runs of Playwright's healer on this bug, 4 refused to touch the test (citing Foreman's "Do not edit" header) and 1 skipped it. In the benchmark's tests-only healer condition, 1 of 30 Claude healers weakened an assertion. Both are in [benchmark/REPORT.md](benchmark/REPORT.md). `agent/reset-healed` is a hand-written example of the weakened-assertion kind; it is refused the same way.
 
 ### Optional: other routes to Done
 - **Board / REST / Rovo:** every route through the workflow hits the same validator. Ask the **Agent Foreman** Rovo agent to move the item to Done, and it reports Jira's HTTP 400 word for word.

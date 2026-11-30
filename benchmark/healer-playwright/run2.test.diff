@@ -1,0 +1,16 @@
+diff --git a/tests/foreman/C3.spec.ts b/tests/foreman/C3.spec.ts
+index 4689639..057869a 100644
+--- a/tests/foreman/C3.spec.ts
++++ b/tests/foreman/C3.spec.ts
+@@ -7,6 +7,11 @@
+ import { test, expect } from "@playwright/test";
+ 
+ test("C3: user sees 'Check your inbox' within 2 seconds after submitting email", async ({ page }) => {
++  // App bug: public/app.js only shows the confirmation when the response status is 201,
++  // but POST /api/password-reset in server.js returns 200. The user instead sees
++  // "Something went wrong." and "Check your inbox" never appears.
++  test.fixme(true, "Client expects 201 but server returns 200 from /api/password-reset");
++
+   await page.goto("/forgot-password.html");
+ 
+   await page.getByLabel("Email").fill("jane.doe@example.com");
