@@ -36,7 +36,9 @@ proof, or mark anything proven. Humans do those in the Jira panel.
 | Tool | Inputs | Use it to | Writes? |
 | --- | --- | --- | --- |
 | `get-contract` | `issueKey` | Read criteria, proof state, reject reasons, challenges | No |
-| `check-done-ready` | `issueKey` | Ask "can this move to Done?" and list what blocks it | No |
+| `check-done-ready` | `issueKey` | Ask "can this move to Done?". `advice` gives each unproven criterion a `reasonCode`, a `fixHint` and `allowedNextTools` | No |
+| `request-rerun` | `issueKey`, `criterionId` | Start a fresh Foreman Verify run of the approved test, on the commit the proof is about | Starts CI |
+| `rerun-status` | `issueKey`, `criterionId` | Follow that run (each call waits up to ~20 s). When `phase` is `done`, returns the new verdict and advice | No |
 | `submit-evidence` | `issueKey`, `criterionId`, `evidenceUrl` or `evidenceText`, optional `agentName` | Attach proof to one criterion | **Yes** |
 
 ## Proof states
@@ -53,7 +55,8 @@ proof, or mark anything proven. Humans do those in the Jira panel.
 
 ## Rules
 
-1. **Start with `check-done-ready`.** Before you say a task is finished,
+1. **Start with `check-done-ready`, and follow its `advice`.** Each `fixHint` says what to change; use only the tools in `allowedNextTools`. To prove something again, call `request-rerun`, then `rerun-status` until it is done.
+1. **Before you say a task is finished, start with `check-done-ready`.** Before you say a task is finished,
    call it and repeat its summary exactly.
 2. **Never claim Done.** Say "ready for Done" only when `check-done-ready`
    returns ready. Moving the ticket is the gate's decision, not yours.

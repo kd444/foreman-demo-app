@@ -1,10 +1,18 @@
 name: Foreman Verify
+# A run started from Jira carries Agent Foreman's id for it in its title, so Foreman finds exactly
+# its own run even when several people press Re-run at once. Other runs keep the default title.
+run-name: ${{ inputs.foreman_run_id && format('Foreman Verify {0}', inputs.foreman_run_id) || '' }}
 
 on:
   push:
   pull_request:
   # Lets Agent Foreman's "Re-run Cn" button in Jira start a run.
   workflow_dispatch:
+    inputs:
+      foreman_run_id:
+        description: Set by Agent Foreman to find this run again
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -62,14 +70,26 @@ jobs:
       # SUCCEEDS only when the test FAILS on an assertion with the promised text removed; it FAILS
       # (printing FOREMAN-HOLLOW) when the test still passes. The base step only reports.
       # Step names are read by the Agent Foreman Forge app; keep them in sync.
-      # The app's own code ran during the test above. Put Foreman's files back exactly as they are
-      # on the default branch before trying to make the test fail.
+      # The app's own code ran during the test above. Put Foreman's scripts back exactly as they are
+      # on the default branch, and the tests exactly as they are in this commit, before trying to
+      # make the test fail. Attacking the committed test (not main's) means an edited test, for
+      # example one a healer agent changed, is judged before anyone can approve it. Agent Foreman
+      # still refuses evidence from a commit whose tests differ from the approved ones.
       - name: Restore Foreman files
         if: success()
-        run: git checkout "origin/${{ github.event.repository.default_branch }}" -- foreman tests/foreman playwright.config.ts package.json package-lock.json
+        run: |
+          git checkout "origin/${{ github.event.repository.default_branch }}" -- foreman playwright.config.ts package.json package-lock.json
+          git checkout HEAD -- tests/foreman
       - name: "Counter-take: sabotaged page"
         if: success() && matrix.sabotage != '[]'
         run: node foreman/counter-take.mjs sabotage
+      # API promises in the criterion (`POST /api/x $.field == value`): the same test again with
+      # that value changed in the API's JSON answer. Succeeds only if the test fails on an assertion.
+      - name: "Counter-take: mutated response"
+        if: success() && matrix.api && matrix.api != '[]'
+        env:
+          FOREMAN_API_TARGETS: ${{ matrix.api }}
+        run: node foreman/counter-take.mjs api
       - name: Find base build
         id: base
         if: success()
@@ -88,12 +108,13 @@ jobs:
           cp playwright.config.ts ../foreman-base/
           ln -s "$PWD/node_modules" ../foreman-base/node_modules
           node foreman/counter-take.mjs base ../foreman-base
-      # Fails if anything changed Foreman's files or added npm config while the job ran.
+      # Fails if anything changed Foreman's files or the committed tests, or added npm config, while the job ran.
       # Agent Foreman refuses a run whose Integrity check did not succeed.
       - name: Integrity check
         if: always()
         run: |
-          git diff --exit-code "origin/${{ github.event.repository.default_branch }}" -- foreman tests/foreman playwright.config.ts package.json package-lock.json
+          git diff --exit-code "origin/${{ github.event.repository.default_branch }}" -- foreman playwright.config.ts package.json package-lock.json
+          git diff --exit-code HEAD -- tests/foreman
           test ! -e .npmrc && test ! -e .yarnrc && test ! -e .yarnrc.yml
       - name: Job summary
         if: always()

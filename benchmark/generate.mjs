@@ -14,12 +14,14 @@ const CLAUDE = process.env.CLAUDE_BIN || "claude";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const [model, samplesArg] = process.argv.slice(2);
 const samples = Number(samplesArg || 2);
-const criteria = JSON.parse(readFileSync(path.join(here, "criteria.json"), "utf8"));
+const API = process.argv.includes("--api");
+const criteria = JSON.parse(readFileSync(path.join(here, API ? "criteria-api.json" : "criteria.json"), "utf8"));
 const src = (f) => `--- ${f} ---\n${readFileSync(path.join(here, "app", f), "utf8")}`;
 const appSource = [src("server.js"), src("public/index.html"), src("public/app.js")].join("\n\n")
   .replace(/^const BUG.*\n^const BUGS.*\n/m, "")
   .replace(/^\/\/ Benchmark storefront[\s\S]*?check what the user sees\?"\.\n/m, "// Lumen & Co. shop: a small storefront with a JSON API.\n")
   .replace("${BUG ? ` (bug ${BUG})` : \"\"}", "")
+  .replace(/^.*applyApiBug.*\n/m, "")
   .replace(/      let out = data;\n[\s\S]*?      res\.end\(out\);/, "      res.writeHead(200, { \"content-type\": type });\n      res.end(data);");
 
 export const prompt = (c) => `You are the coding agent on this ticket. You implemented the feature in the app below.
@@ -43,7 +45,7 @@ const ask = (text) =>
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (/bug|benchmark/i.test(appSource)) throw new Error("bug hooks leaked into the agent's view of the source");
-  const dir = path.join(here, "tests", model);
+  const dir = path.join(here, API ? "tests-api" : "tests", model);
   mkdirSync(dir, { recursive: true });
   const jobs = criteria.flatMap((c) => Array.from({ length: samples }, (_, i) => ({ c, n: i + 1 })));
   const run = async ({ c, n }) => {
