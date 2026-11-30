@@ -22,7 +22,7 @@
   A test that still passes never checked the promise, so it is **HOLLOW** and Done stays blocked.
 - **Proof Snap.** The frames, or the API answers, that Foreman judged are shown in the ticket.
 - **Done isn't forever.** When a repo a proven criterion depends on changes (for example, a separate discount API), Foreman marks it STALE, comments on the Done item, and re-proves it on today's code.
-- **Agents ask first.** Through the Rovo agent and Atlassian MCP tools, coding agents check readiness and submit proof. Only a human approves the test that judges them.
+- **Agents ask first.** Through the Rovo agent and Atlassian MCP tools, coding agents check readiness and get a reason code and a concrete fix for each unproven criterion. They can re-run CI and submit proof. Only a human approves the test that judges them.
 - **Searchable.** `foremanState`, `foremanProven`, `foremanTotal` and `foremanCriteria` are JQL fields, ready for filters, dashboards and automation.
 - **No LLM decides anything.** Every verdict comes from a real CI run, read through GitHub's API.
 

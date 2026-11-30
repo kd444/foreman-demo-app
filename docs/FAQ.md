@@ -35,6 +35,12 @@
 - A change to the declared files marks the criterion STALE and comments on the Done item.
 - Re-run proves it again on today's code.
 
+**What can an agent do over MCP, and what can't it?**
+- `check-done-ready` tells it, per criterion, why it isn't proven (`HOLLOW_PAGE_TEXT_ERASED`, `HOLLOW_API_VALUE_CHANGED`, `TEST_FAILED`, `DEPENDENCY_CHANGED`…), how to fix it, and which tools it may use next.
+- It can start and follow a fresh CI run (`request-rerun`, `rerun-status`) and submit proof.
+- It can't approve a test, and nothing it says changes a verdict.
+- In a real Claude Code session, an agent found a Done ticket STALE (its API repo had changed), re-ran the proof, and brought it back to PROVEN without changing any code.
+
 **Is the demo a single hardcoded path?**
 - No. **Re-run** starts a brand-new Foreman Verify run in GitHub Actions on the proof's own commit, and the panel follows it to a fresh verdict and Proof Snap.
 - The recorded run URLs in the guide are a shortcut, not the only path.
@@ -60,5 +66,6 @@
 - `jira:workflowValidator` (the gate)
 - `jira:entityProperty` (JQL fields)
 - `rovo:agent` and Forge actions
-- `rovo:mcp` (Atlassian MCP tools)
+- `rovo:mcp` (Atlassian MCP tools: get-contract, check-done-ready with fix advice, request-rerun, rerun-status, submit-evidence)
+- `rovo:skill` (`foreman-prove-it`: ask, fix, re-run, never approve)
 - `scheduledTrigger` (hourly dependency check)
