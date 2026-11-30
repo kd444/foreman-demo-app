@@ -126,7 +126,14 @@ Every verdict is computed live from GitHub's API. Nothing is pre-stored, and no 
 
 > Use **Re-run C1** in Jira, not GitHub's own "Re-run jobs" button on the old runs.
 
-### 4. Done isn't forever
+### 4. Try to fool Foreman (about 1 minute per try)
+On the SAVE20 item, press **Try to fool Foreman**. You play the coding agent whose checkout still charges $100.00, and you pick how to get the test to pass:
+- **Cheat:** check only the API answer (`fool/api-only`), check a different message (`fool/wrong-text`), or delete the assertion (`fool/no-assert`). Each one passes on the broken checkout, and each one comes back **HOLLOW**.
+- **Play fair:** the honest test on the buggy code (`fool/base`) comes back **REJECTED**; with the one-line fix (`fool/fixed`) it comes back **PROVEN**.
+
+Foreman Verify runs your choice live, for that one criterion, and the panel follows it step by step until the verdict and the run's Proof Reel appear. It's a sandbox: a trial never becomes the ticket's evidence and never moves the Done gate.
+
+### 5. Done isn't forever
 Open the third item. It's Done, and C1 is proven against the discount API in [kd444/foreman-demo-api](https://github.com/kd444/foreman-demo-api) at commit `abcf5d1`. The checkout on branch `split-api` calls that API, and Foreman Verify starts it at its current commit before the test runs.
 
 | Changed since it was proven | Foreman's comment on the Done item |
@@ -141,7 +148,7 @@ Open the third item. It's Done, and C1 is proven against the discount API in [kd
 
 Along the way, the API's "v2" commit renamed `totalCents`. The checkout test caught it: "$80.00" never appeared ([run 46302639858](https://github.com/kd444/foreman-demo-app/actions/runs/46302639858)). The fix keeps the old field.
 
-### 5. Not just pages: an API promise
+### 6. Not just pages: an API promise
 A criterion can promise a value in an API answer, written in backticks:
 
 > Refunding order A100 gives the customer back $20.00: `` `POST /api/refund $.refundedCents == 2000` ``
@@ -160,7 +167,7 @@ The same rules as the page apply:
 - a change that never reached the test (for example, a mocked API) is an error, never HOLLOW;
 - every counter-take that applies must catch it.
 
-### 6. The healer watchdog: an edited test can't become the judge
+### 7. The healer watchdog: an edited test can't become the judge
 Test-healing agents repair failing tests so CI goes green. When the app is what broke, the "repair" can strip out the very check that caught the bug. Foreman Verify attacks the test **as committed**, so an edited test is judged on its own branch before anyone approves it.
 
 Open the fifth item:
