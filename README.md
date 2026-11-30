@@ -13,6 +13,8 @@
 4. Search Jira with `status = Done AND foremanState != PROVEN` to find Done work whose proof no longer holds.
 
 ## What it is
+> **Not tied to this demo.** Any repo with Playwright tests in GitHub Actions can use Foreman: copy two paths and write one test per criterion. See [Add Foreman to your repo](docs/ADD_TO_YOUR_REPO.md). We checked it on an unrelated Vite app; [docs/FAQ.md](docs/FAQ.md) answers "will it work on my repo?".
+
 - **Done Contract.** Each Jira work item gets acceptance criteria (C1…Cn), each tied to a human-approved test pinned by its git blob hash.
 - **Fail-closed Done gate.** A workflow validator refuses **Done** until every criterion has fresh, checked proof. The board, REST, Rovo and agents over MCP all hit the same gate.
 - **Hollow Proof.** Before Foreman trusts a passing test, it attacks the proof. It reruns the test with the criterion's promise changed:

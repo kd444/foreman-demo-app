@@ -1,5 +1,58 @@
 # Agent Foreman: questions judges ask
 
+## Will it work on my repo?
+
+**Is this tied to the demo app?**
+- No. The Forge app and Foreman Verify work on any GitHub repo. Only Load demo, the Judge passport and Try to fool Foreman point at our demo repos.
+- To check, we added Foreman to an unrelated app using only [Add Foreman to your repo](ADD_TO_YOUR_REPO.md): a Vite single-page app on port 5173 that renders in the browser.
+- In its own CI, the honest test came back CAUGHT, and a test that only checked the form came back HOLLOW, each with a Proof Reel. In Jira, the criterion's hash matched the test header written by `foreman/new-test.mjs`.
+
+**What does my repo need?**
+- GitHub Actions, Playwright tests and a command that starts the app.
+- Copy two paths (`foreman/` and the workflow), set `testDir` and `baseURL` in `playwright.config.ts`, and write one test per criterion. About 10 minutes.
+- If the app isn't on port 3000, set the `FOREMAN_APP_URL` repository variable.
+
+**Does it change my app, or need instrumentation?**
+- No. The counter-takes run your unchanged test through a local proxy, which erases the promised text or changes the promised JSON value on the way to the browser.
+- The backend can be any language, as long as CI can start it.
+
+**Single-page apps? Text rendered by JavaScript?**
+- Yes. The proxy injects a script that keeps erasing the phrase as the page renders.
+- The Vite check renders everything in the browser.
+- Text drawn into a canvas or an image can't be erased. Foreman then reports "couldn't verify", never PROVEN.
+
+**Only Playwright and GitHub Actions?**
+- Today, yes. The idea (re-run the approved test with the promise broken at the boundary) doesn't depend on either, but the kit and the verifier read Playwright results from GitHub Actions.
+- Cypress, GitLab CI and Bitbucket Pipelines are not supported yet.
+
+**Private repos? Whose GitHub token is it?**
+- Public repos can be read without a token.
+- For a private repo, or to use **Re-run** on your own repo, a Jira admin adds a fine-grained token in Agent Foreman settings → **GitHub access**. It needs Actions read and write, Contents read and Metadata read, on those repos only.
+- The token is stored as an encrypted Forge secret, only ever sent to `api.github.com`, and never shown again. **Check access** tells you what Foreman can do with a given repo.
+- Without a site token, Foreman uses its own token, which only reaches the demo repos.
+
+**Team-managed projects?**
+- Yes. On a brand-new Jira site whose only projects were team-managed, Load demo attached the Done gate and Done was refused for a hollow proof.
+
+**How long does a check take, and what does it cost?**
+- About a minute per criterion on a GitHub-hosted runner: install, test, counter-takes, then a Proof Reel built while the verdict is already decided.
+- Runs are free on public repos and use Actions minutes on private ones.
+
+**What if my test is flaky, or fails before its assertion?**
+- Only an assertion failure counts as "the test noticed".
+- A failure in a click or a navigation, or a counter-take that couldn't apply, gives "couldn't verify", never PROVEN. Re-run starts a fresh run.
+
+**What if a coding agent skips or weakens the test to get green?**
+- `test.skip` and `test.fixme` are HOLLOW: a skipped test passes whatever the app does.
+- A weakened assertion that survives the counter-take is HOLLOW.
+- Approving either one is refused (the healer watchdog). We saw Playwright's own test healer skip a failing test in 1 of 5 runs ([benchmark/REPORT.md](../benchmark/REPORT.md)).
+
+**Does a PROVEN test mean the feature is correct?**
+- It means the approved test passed, and failed when the promise was broken. In other words, the test checks the promise and could have failed.
+- It doesn't prove there are no other bugs. Foreman makes sure the proof isn't hollow; it doesn't replace testing.
+
+## How it works, and why you can trust it
+
 **Isn't this just mutation testing?**
 - **The family is mutation testing.** Mutation testing changes the code and checks whether the tests notice.
 - **What Foreman changes instead is the acceptance criterion's own promise.** That means the text the criterion says the user sees, or the value it says the API returns. It changes it at the page or API boundary, so it works for any language with no instrumentation.
@@ -47,7 +100,7 @@
 
 **How is it scored that it works?**
 - The [Hollow Benchmark](../benchmark/REPORT.md) checks Foreman's verdicts against hidden real bugs.
-- **Results:** 78 of 78 on the page and 62 of 62 on API promises, with no false alarms on honest tests.
+- **Results:** 140 of 140 judged tests matched the real bug (78 page, 62 API), with no false alarms on 122 honest tests. Healer conditions: 1 of 30 Claude healers and 1 of 5 Playwright healer runs cheated; Foreman caught both.
 
 **What permissions does it ask for?**
 
