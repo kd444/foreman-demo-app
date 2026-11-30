@@ -61,11 +61,26 @@ const contentBox = (png) => {
   for (let y = 0; y < H; y += 1) for (let x = 0; x < W; x += 1) if (gray[y * W + x] >= 252) { rows[y] += 1; cols[x] += 1; }
   const first = (a, n) => a.findIndex((v) => v >= n), last = (a, n) => a.length - 1 - [...a].reverse().findIndex((v) => v >= n);
   const y0 = first(rows, MIN), y1 = last(rows, MIN), x0 = first(cols, Math.max(20, Math.round(H * 0.05))), x1 = last(cols, Math.max(20, Math.round(H * 0.05)));
-  if (y0 < 0 || x0 < 0 || x1 - x0 < 120 || y1 - y0 < 80) return whole;
-  if ((x1 - x0) * (y1 - y0) > W * H * 0.9) return whole; // a white page: no card to zoom in on
+  const noCard = y0 < 0 || x0 < 0 || x1 - x0 < 120 || y1 - y0 < 80 || (x1 - x0) * (y1 - y0) > W * H * 0.9;
+  if (noCard) return inkBox(gray, W, H) || whole; // a plain page: zoom in on its text and controls
   const pad = 16;
   const x = Math.max(0, x0 - pad), y = Math.max(0, y0 - pad);
   return { x, y, w: Math.min(W - x, x1 - x0 + 1 + 2 * pad), h: Math.min(H - y, y1 - y0 + 1 + 2 * pad), W, H };
+};
+
+// Box around everything drawn on a plain light page (text, inputs, buttons), padded, at least
+// 360x220 so a short page still reads at reel size. Null when the page is mostly dark.
+const inkBox = (gray, W, H) => {
+  let x0 = W, y0 = H, x1 = -1, y1 = -1;
+  for (let y = 0; y < H; y += 1) for (let x = 0; x < W; x += 1) {
+    if (gray[y * W + x] < 200) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  }
+  if (x1 < 0 || (x1 - x0) * (y1 - y0) > W * H * 0.8) return null;
+  const pad = 24;
+  let x = Math.max(0, x0 - pad), y = Math.max(0, y0 - pad);
+  let w = Math.min(W - x, x1 - x0 + 1 + 2 * pad), h = Math.min(H - y, y1 - y0 + 1 + 2 * pad);
+  w = Math.min(W - x, Math.max(w, 360)); h = Math.min(H - y, Math.max(h, 220));
+  return { x, y, w, h, W, H };
 };
 
 const tmp = mkdtempSync(path.join(tmpdir(), "reel-"));

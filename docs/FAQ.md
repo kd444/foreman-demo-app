@@ -5,7 +5,10 @@
 **Is this tied to the demo app?**
 - No. The Forge app and Foreman Verify work on any GitHub repo. Only Load demo, the Judge passport and Try to fool Foreman point at our demo repos.
 - To check, we added Foreman to an unrelated app using only [Add Foreman to your repo](ADD_TO_YOUR_REPO.md): a Vite single-page app on port 5173 that renders in the browser.
-- In its own CI, the honest test came back CAUGHT, and a test that only checked the form came back HOLLOW, each with a Proof Reel. In Jira, the criterion's hash matched the test header written by `foreman/new-test.mjs`.
+- In its own CI, the honest test came back CAUGHT, and a test that only checked the form came back HOLLOW, each with a Proof Reel.
+- On a brand-new Jira site, using that site's own GitHub token for the private repo:
+  - The criterion's hash matched the test header written by `foreman/new-test.mjs`.
+  - The honest test was approved, Re-run brought it to PROVEN, and approving the form-only branch was refused.
 
 **What does my repo need?**
 - GitHub Actions, Playwright tests and a command that starts the app.
