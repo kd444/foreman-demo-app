@@ -67,6 +67,9 @@ const firstError = (report) => {
 // Only an assertion failing proves the test checks something. A click or navigation that timed
 // out (e.g. the criterion quoted a button label the test needs) proves nothing.
 const isAssertion = (msg) => /expect\(/.test(msg);
+// Where the app under test listens (Playwright's webServer starts it). Set FOREMAN_APP_URL, for
+// example with the repository variable of the same name, if it isn't http://localhost:3000.
+const APP_URL = process.env.FOREMAN_APP_URL || "http://localhost:3000";
 const ran = (r) => r.stats && r.stats.expected + r.stats.unexpected > 0;
 // Every test skipped (test.skip / test.fixme) and Playwright exited 0: green whatever the page or
 // API does. That is a test that can never fail, so it counts as HOLLOW, not "couldn't verify".
@@ -80,7 +83,7 @@ if (mode === "sabotage") {
   for (const [i, phrase] of phrases.entries()) {
     let proxy;
     try {
-      proxy = await startSabotageProxy({ port: PROXY_PORT, upstream: "http://localhost:3000", phrases: [phrase] });
+      proxy = await startSabotageProxy({ port: PROXY_PORT, upstream: APP_URL, phrases: [phrase] });
     } catch (e) {
       fail("FOREMAN-COUNTER-TAKE-ERROR", `could not start the sabotage proxy on port ${PROXY_PORT}: ${e.code || e.message}`);
     }
@@ -123,7 +126,7 @@ if (mode === "api") {
     const label = `${t.method} ${t.path} ${t.jsonPath}`;
     let proxy;
     try {
-      proxy = await startSabotageProxy({ port: PROXY_PORT, upstream: "http://localhost:3000", phrases: [], apiTargets: [t] });
+      proxy = await startSabotageProxy({ port: PROXY_PORT, upstream: APP_URL, phrases: [], apiTargets: [t] });
     } catch (e) {
       fail("FOREMAN-COUNTER-TAKE-ERROR", `could not start the proxy on port ${PROXY_PORT}: ${e.code || e.message}`);
     }

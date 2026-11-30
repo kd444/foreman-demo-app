@@ -51,6 +51,8 @@ jobs:
       FOREMAN_TEST_FILE: ${{ matrix.file }}
       FOREMAN_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       FOREMAN_SABOTAGE: ${{ matrix.sabotage }}
+      # Where your app listens during the test (repository variable FOREMAN_APP_URL to change it).
+      FOREMAN_APP_URL: ${{ vars.FOREMAN_APP_URL || 'http://localhost:3000' }}
     steps:
       - uses: actions/checkout@v4
         with:
