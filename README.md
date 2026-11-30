@@ -1,17 +1,30 @@
-# foreman-demo-app
+# Agent Foreman: Done means proven
 
-The demo app and CI workflow for **Agent Foreman**, a Jira (Forge) app built for Atlassian Codegeist 2026.
+**A Forge app for Jira. AI agents can mark work Done; Agent Foreman makes them prove it, with a test that could have failed.**
 
-> AI agents can mark Jira work Done. Agent Foreman makes them prove it, with a test that could have failed.
+**Video:** see the Devpost submission &nbsp;·&nbsp; **Install:** the Forge installation link on the Devpost submission &nbsp;·&nbsp; **Questions judges ask:** [FAQ](docs/FAQ.md) &nbsp;·&nbsp; **Built for:** Atlassian Codegeist 2026, Apps for Software Teams, Best app with Atlassian MCP
 
 ![Foreman reruns the agent's test on a page where "$80.00" can never appear. It still passes, so the proof is HOLLOW.](docs/images/hollow.gif)
 
-- **Agent Foreman** puts a **Done Contract** on a Jira work item. A Done Contract is a list of acceptance criteria (C1…Cn).
-- Each criterion is tied to a human-approved Playwright test, pinned by its git blob hash.
-- A workflow validator refuses **Done** until every criterion has fresh, checked proof.
-- Before Foreman trusts a passing test, it **attacks the proof**. It reruns the test with the criterion's promised text erased from the page.
-- A test that still passes never looked at the screen. Foreman marks it **HOLLOW**, and Done stays blocked.
-- The frames it judged are shown in the ticket (**Proof Snap**), next to a link to the full CI evidence.
+## The 2-minute version
+1. **Install** the app and open Jira settings → Apps → **Agent Foreman** → **Sample data** → **Load demo**.
+2. Open **[Foreman demo] Apply discount code SAVE20 at checkout** and drag it to **Done**. Jira refuses: `C1 (hollow proof)`. The panel's **Proof Snap** shows why: the agent's test passed even on a page where "$80.00" was erased.
+3. Press **Re-run C1**. Foreman starts a fresh run in GitHub Actions and decides again, live, in about 3 minutes.
+4. Search Jira with `status = Done AND foremanState != PROVEN` to find Done work whose proof no longer holds.
+
+## What it is
+- **Done Contract.** Each Jira work item gets acceptance criteria (C1…Cn), each tied to a human-approved test pinned by its git blob hash.
+- **Fail-closed Done gate.** A workflow validator refuses **Done** until every criterion has fresh, checked proof. The board, REST, Rovo and agents over MCP all hit the same gate.
+- **Hollow Proof.** Before Foreman trusts a passing test, it attacks the proof. It reruns the test with the criterion's promise changed:
+  - on the page, by erasing the quoted text;
+  - in the API, by changing the promised value in the JSON answer.
+
+  A test that still passes never checked the promise, so it is **HOLLOW** and Done stays blocked.
+- **Proof Snap.** The frames, or the API answers, that Foreman judged are shown in the ticket.
+- **Done isn't forever.** When a repo a proven criterion depends on changes (for example, a separate discount API), Foreman marks it STALE, comments on the Done item, and re-proves it on today's code.
+- **Agents ask first.** Through the Rovo agent and Atlassian MCP tools, coding agents check readiness and submit proof. Only a human approves the test that judges them.
+- **Searchable.** `foremanState`, `foremanProven`, `foremanTotal` and `foremanCriteria` are JQL fields, ready for filters, dashboards and automation.
+- **No LLM decides anything.** Every verdict comes from a real CI run, read through GitHub's API.
 
 **Contents:**
 - [The hollow test, explained](#the-hollow-test-explained)
@@ -20,6 +33,10 @@ The demo app and CI workflow for **Agent Foreman**, a Jira (Forge) app built for
 - [How it fits together](#how-it-fits-together)
 - [Hollow Benchmark](#hollow-benchmark)
 - [How Foreman Verify works](#how-foreman-verify-works)
+- [Honest limitations](#honest-limitations)
+- [FAQ](docs/FAQ.md)
+
+This repository is the demo storefront, its CI workflow (Foreman Verify) and the benchmark. The Forge app's source lives in a separate repo (`kd444/agent-foreman`).
 
 ---
 
@@ -78,7 +95,10 @@ Open the installation link from the Devpost submission (a Forge "sharing" link),
 ### 2. Load the demo (one click)
 Go to Jira settings (gear) → **Apps** → **Agent Foreman** (left sidebar) → **Sample data**. Pick your project and click **Load demo**.
 
-This attaches the Done gate to the project and creates three work items. Each is bound to a real test and a real CI run in this repository:
+This attaches the Done gate to the project and creates four work items. Each is bound to a real test and a real CI run in this repository.
+
+> **Why the test file is `C5.spec.ts` when Jira says C1:** criteria are numbered per work item (C1, C2…), while test files are numbered across this repo. The test's header carries the criterion's text hash, so Foreman matches them by content, not by number.
+
 
 | Work item | What Foreman says |
 | --- | --- |
@@ -320,6 +340,15 @@ npm run test:foreman
 FOREMAN_TEST_FILE=tests/foreman/C5.spec.ts FOREMAN_CRITERION_ID=C5 \
   FOREMAN_SABOTAGE='["$80.00"]' node foreman/counter-take.mjs sabotage
 ```
+
+## Honest limitations
+- **Criteria must name the promise.** The page counter-take needs the criterion to quote on-screen text ('$80.00'); the API counter-take needs a backtick promise. Criteria with neither are reported as "couldn't verify", never PROVEN.
+- **One CI system.** Verification reads GitHub Actions runs of the Foreman Verify workflow, with Playwright tests. Other CI systems are roadmap.
+- **It only removes or changes the promised value.** A test can still miss other bugs; Foreman only proves it would notice the promise being broken.
+- **A demo-sized app.** The storefront and the benchmark shop are small, on purpose, so judges can read everything.
+- **Agents in our benchmark wrote honest tests.** Claude Haiku, Sonnet and Opus mostly wrote tests that check the screen or the value, so Foreman found none of theirs hollow. Published research shows agents weaken or edit tests under pressure (conflicting specs, stuck runs, auto-healers); that is the case Foreman is built to stop. We don't claim a hollow rate for any agent.
+- **Admins can still edit the workflow.** An admin can remove the validator; Foreman's gate protects the workflow as configured.
+- **The app calls GitHub.** It reads runs, logs and screenshot artifacts from `api.github.com` (and GitHub's artifact storage host). That is its only outside call.
 
 ## License
 MIT. See [LICENSE](LICENSE).
