@@ -13,6 +13,10 @@ on:
         description: Set by Agent Foreman to find this run again
         required: false
         type: string
+      criterion:
+        description: Only this criterion test (for example C5); all of them when empty
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -26,6 +30,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: list
+        env:
+          FOREMAN_ONLY: ${{ inputs.criterion }}
         run: node foreman/list-criteria.mjs >> "$GITHUB_OUTPUT"
 
   verify:
