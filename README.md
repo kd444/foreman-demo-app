@@ -85,6 +85,7 @@ This attaches the Done gate to the project and creates three work items. Each is
 | [Foreman demo] Apply discount code SAVE20 at checkout | **HOLLOW** |
 | [Foreman demo] Password reset shows a confirmation | **REJECTED** |
 | [Foreman demo] SAVE20 total, with the discount API in its own repo | **PROVEN**, already Done |
+| [Foreman demo] Refund API returns the full amount | **HOLLOW** |
 
 ### 3. Walk the SAVE20 story
 1. **HOLLOW.** Try to move the item to **Done**. Jira refuses it with `C1 (hollow proof)`.
@@ -107,6 +108,10 @@ Every verdict is computed live from GitHub's API. Nothing is pre-stored, and no 
 ### 4. Done isn't forever
 Open the third item. It's Done, and C1 is proven against the discount API in [kd444/foreman-demo-api](https://github.com/kd444/foreman-demo-api) at commit `abcf5d1`. The checkout on branch `split-api` calls that API, and Foreman Verify starts it at its current commit before the test runs.
 
+| Changed since it was proven | Foreman's comment on the Done item |
+| --- | --- |
+| ![C1 is STALE because the API repo changed](docs/images/done-not-forever-stale.png) | ![Agent Foreman comments on the Done item](docs/images/done-not-forever-comment.png) |
+
 1. Press **Check for changes**. The API repo has changed since that proof, so C1 turns **STALE**.
    - The panel shows the commit and the files it touched.
    - Foreman comments on the Done item.
@@ -114,6 +119,25 @@ Open the third item. It's Done, and C1 is proven against the discount API in [kd
 2. Press **Re-run C1**. A fresh run tests the checkout against today's API and proves it again, showing "Proven against kd444/foreman-demo-api@6fc1c42" and a new Proof Snap.
 
 Along the way, the API's "v2" commit renamed `totalCents`. The checkout test caught it: "$80.00" never appeared ([run 46302639858](https://github.com/kd444/foreman-demo-app/actions/runs/46302639858)). The fix keeps the old field.
+
+### 5. Not just pages: an API promise
+A criterion can promise a value in an API answer, written in backticks:
+
+> Refunding order A100 gives the customer back $20.00: `` `POST /api/refund $.refundedCents == 2000` ``
+
+The **Counter-take: mutated response** step reruns the approved test with exactly that value changed in the API's JSON answer (2000 → 4001). Open the fourth item:
+1. **HOLLOW.** The agent's test only checked `status 200` and `ok: true`, and it still passed with the refund changed ([run 46304364013](https://github.com/kd444/foreman-demo-app/actions/runs/46304364013)).
+2. **Approve test** (main) pins the reviewer's test, which asserts `refundedCents` is 2000.
+3. **Add proof** `https://github.com/kd444/foreman-demo-app/actions/runs/46304386188`. It returns **PROVEN**: the test passed, and failed with the API's promised value changed.
+
+| HOLLOW | PROVEN |
+| --- | --- |
+| ![The agent's API test still passed with refundedCents changed](docs/images/proof-snap-api-hollow.png) | ![The reviewer's test failed when the value changed](docs/images/proof-snap-api-proven.png) |
+
+The same rules as the page apply:
+- only an assertion failure counts as caught;
+- a change that never reached the test (for example, a mocked API) is an error, never HOLLOW;
+- every counter-take that applies must catch it.
 
 ### Optional: other routes to Done
 - **Board / REST / Rovo:** every route through the workflow hits the same validator. Ask the **Agent Foreman** Rovo agent to move the item to Done, and it reports Jira's HTTP 400 word for word.
@@ -164,7 +188,9 @@ The job's steps:
 | --- | --- |
 | Run criterion test | The approved test, run on the agent's commit |
 | Counter-take: sabotaged page | The same test with the criterion's quoted text erased. **This step succeeds only if the test fails.** It prints `FOREMAN-HOLLOW` when the test survives. |
+| Counter-take: mutated response | For an API promise in backticks: the same test with that value changed in the JSON answer. It also succeeds only if the test fails. |
 | Counter-take: base build | The same test on the commit before the test was added. Supporting evidence only. |
+| Start dependencies | When `foreman.deps.json` lists services in other repos, starts them at their current commit and logs `FOREMAN-DEPENDS` |
 | Integrity check | Fails if the run changed Foreman's own files |
 | Job summary | A short result table at the top of the run page |
 | Upload screenshots, video and trace | The artifact `foreman-Cn-<hash12>` |
