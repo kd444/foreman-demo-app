@@ -139,9 +139,20 @@ try {
   mkdirSync(path.dirname(out), { recursive: true });
   const inputs = parts.flatMap((p) => ["-i", p.file]);
   const h = Math.max(...parts.map((p) => p.h));
+  // A HOLLOW reel shows two pages that look alike, because the test never looked at the promise.
+  // A caption under both says so, so the reel reads on its own.
+  const hollow = Boolean(sab) && sabOutcome === "failure";
+  const CAP = 40;
+  const caption = phrase
+    ? `The test passed with and without “${phrase}”, so it never checked it.`
+    : "The test passed with and without the promised text, so it never checked it.";
+  const capW = parts.length === 2 ? SIDE_W * 2 + 12 : SIDE_W;
+  const capFilter = hollow
+    ? `,pad=${capW}:${h + CAP}:0:0:color=0x7F1D1D,drawtext=fontfile='${esc(FONT)}':textfile='${esc(textFile("cap", caption))}':fontsize=17:fontcolor=white:x=(w-tw)/2:y=${h + 11}`
+    : "";
   const stack = parts.length === 2
-    ? `[0:v]pad=${SIDE_W + 12}:${h}:0:0:color=0x0B1220[a];[1:v]pad=${SIDE_W}:${h}:0:0:color=0x0B1220[b];[a][b]hstack=inputs=2[s]`
-    : `[0:v]pad=${SIDE_W}:${h}:0:0:color=0x0B1220[s]`;
+    ? `[0:v]pad=${SIDE_W + 12}:${h}:0:0:color=0x0B1220[a];[1:v]pad=${SIDE_W}:${h}:0:0:color=0x0B1220[b];[a][b]hstack=inputs=2${capFilter}[s]`
+    : `[0:v]pad=${SIDE_W}:${h}:0:0:color=0x0B1220${capFilter}[s]`;
   // The first frame is the poster (what a still, a thumbnail or a slow load shows), so the reel opens
   // on POSTER seconds of its own last frame, with both results, then plays and ends there again.
   const stacked = path.join(tmp, "stacked.mp4");

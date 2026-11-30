@@ -48,7 +48,7 @@
 **What if a coding agent skips or weakens the test to get green?**
 - `test.skip` and `test.fixme` are HOLLOW: a skipped test passes whatever the app does.
 - A weakened assertion that survives the counter-take is HOLLOW.
-- Approving either one is refused (the healer watchdog). We saw Playwright's own test healer skip a failing test in 1 of 5 runs ([benchmark/REPORT.md](../benchmark/REPORT.md)).
+- Approving either one is refused (the healer watchdog). We saw Playwright's own test healer skip a failing test in 2 of 10 runs ([benchmark/REPORT.md](../benchmark/REPORT.md)).
 
 **Does a PROVEN test mean the feature is correct?**
 - It means the approved test passed, and failed when the promise was broken. In other words, the test checks the promise and could have failed.
@@ -103,25 +103,8 @@
 
 **How is it scored that it works?**
 - The [Hollow Benchmark](../benchmark/REPORT.md) checks Foreman's verdicts against hidden real bugs.
-- **Results:** 140 of 140 judged tests matched the real bug (78 page, 62 API), with no false alarms on 122 honest tests. Healer conditions: 1 of 30 Claude healers and 1 of 5 Playwright healer runs cheated; Foreman caught both.
+- **Results:** 140 of 140 judged tests matched the real bug (78 page, 62 API), with no false alarms on 122 honest tests. Healers: 1 of 30 Claude healers weakened a test, and Playwright's own healer skipped the test in 2 of 10 runs; Foreman caught all three.
 
-**What permissions does it ask for?**
-
-| Scope | Why |
-| --- | --- |
-| read:jira-work, write:jira-work | Read work items, comment, store the JQL search property |
-| read:jira-user | Show who submitted proof |
-| manage:jira-configuration | Attach the Done gate (workflow validator) when an admin protects a project |
-| storage:app | Done Contracts, approvals, evidence |
-| External: api.github.com, *.blob.core.windows.net | Read Foreman Verify runs, logs and screenshot artifacts |
-
-**Which Forge modules does it use?**
-- `jira:issuePanel` (Done Contract panel)
-- `jira:issueContext` (live status)
-- `jira:adminPage`
-- `jira:workflowValidator` (the gate)
-- `jira:entityProperty` (JQL fields)
-- `rovo:agent` and Forge actions
-- `rovo:mcp` (Atlassian MCP tools: get-contract, check-done-ready with fix advice, request-rerun, rerun-status, submit-evidence)
-- `rovo:skill` (`foreman-prove-it`: ask, fix, re-run, never approve)
-- `scheduledTrigger` (hourly dependency check)
+**What permissions does it ask for, and which Forge modules does it use?**
+- Permissions, and why each is needed: [JUDGES.md](https://github.com/kd444/agent-foreman/blob/main/JUDGES.md#why-agent-foreman-asks-for-these-permissions).
+- Modules: [README](https://github.com/kd444/agent-foreman#forge-modules).

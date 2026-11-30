@@ -9,7 +9,7 @@ GitHub keeps Foreman Verify artifacts for 30 days. These are permanent copies of
 | `proven-run46197129899-…zip` | [46197129899](https://github.com/kd444/foreman-demo-app/actions/runs/46197129899) | The same test passing on the fix and failing when "$80.00" is erased → PROVEN |
 | `password-reset-rejected-run43764139646-…zip` | [43764139646](https://github.com/kd444/foreman-demo-app/actions/runs/43764139646) | The password-reset test failing → REJECTED |
 | `proven-split-api-run46302394893-…zip` | [46302394893](https://github.com/kd444/foreman-demo-app/actions/runs/46302394893) | SAVE20 proven with the discount API started from its own repo (FOREMAN-DEPENDS in the log) → PROVEN |
-| `healer-hollow-run46348199975-…zip` | [46348199975](https://github.com/kd444/foreman-demo-app/actions/runs/46348199975) | The password-reset test after a healer edit, still passing with 'Check your inbox' erased → HOLLOW |
+| `healer-hollow-run46348199975-…zip` | [46348199975](https://github.com/kd444/foreman-demo-app/actions/runs/46348199975) | The password-reset test after a hand-written, healer-style edit, still passing with 'Check your inbox' erased → HOLLOW |
 
 Open one:
 
