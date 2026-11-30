@@ -1,0 +1,198 @@
+<title>Try to fool Foreman</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a test bench. The promise on top, the choices on the left, the recorded run on the right. */
+:root {
+  --bg: #f4f6f9; --panel: #ffffff; --ink: #121826; --muted: #586174; --line: #dde2ea; --accent: #2f5bd3;
+  --hollow: #c2255c; --hollow-bg: #fbe7ef; --rejected: #c4560a; --rejected-bg: #fdeedd; --proven: #1d7a46; --proven-bg: #e2f4ea;
+  --code-bg: #0f1522; --code-ink: #dbe3f2; --code-dim: #8794ad;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0c111b; --panel: #131a27; --ink: #e8edf6; --muted: #9aa6bc; --line: #253045; --accent: #7ea2ff;
+  --hollow: #ff6b9b; --hollow-bg: #3a1422; --rejected: #ff9a4d; --rejected-bg: #3a2210; --proven: #4fd18a; --proven-bg: #0f3021;
+  --code-bg: #080c14; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0c111b; --panel: #131a27; --ink: #e8edf6; --muted: #9aa6bc; --line: #253045; --accent: #7ea2ff;
+  --hollow: #ff6b9b; --hollow-bg: #3a1422; --rejected: #ff9a4d; --rejected-bg: #3a2210; --proven: #4fd18a; --proven-bg: #0f3021;
+  --code-bg: #080c14; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 40px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 28px; }
+.eyebrow { font: 600 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+h1 { font: 700 clamp(30px, 4.4vw, 44px)/1.1 var(--sans); margin: 10px 0 12px; text-wrap: balance; }
+.lede { max-width: 66ch; color: var(--muted); margin: 0; }
+.lede strong { color: var(--ink); }
+.promise { display: grid; gap: 6px; border: 1px solid var(--line); border-left: 4px solid var(--accent); background: var(--panel); padding: 14px 18px; border-radius: 6px; }
+.promise .k { font: 600 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.promise .v { font-size: 17px; }
+.promise mark { background: none; color: var(--accent); font-weight: 600; }
+.bench { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 820px) { .bench { grid-template-columns: minmax(0, 1fr); } }
+.choices { display: grid; gap: 18px; }
+.group h2 { font: 600 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.group .list { display: grid; gap: 8px; }
+.choice { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 4px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+.choice:hover { border-color: var(--accent); }
+.choice:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.choice[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.choice .t { font-weight: 600; }
+.choice .b { font: 13px/1.3 var(--mono); color: var(--muted); }
+.result { display: grid; gap: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 20px; min-width: 0; }
+.verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.badge { font: 700 15px/1 var(--mono); letter-spacing: .08em; padding: 8px 12px; border-radius: 4px; }
+.badge.HOLLOW { color: var(--hollow); background: var(--hollow-bg); }
+.badge.REJECTED { color: var(--rejected); background: var(--rejected-bg); }
+.badge.PROVEN { color: var(--proven); background: var(--proven-bg); }
+.meaning { color: var(--muted); font-size: 15px; }
+.reel { width: 100%; max-width: 100%; border-radius: 6px; border: 1px solid var(--line); background: #0b1220; display: block; }
+.reel.half { max-width: 440px; }
+.said { margin: 0; font-size: 17px; }
+.log { font: 13px/1.5 var(--mono); background: var(--code-bg); color: var(--code-ink); border-radius: 6px; padding: 12px 14px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
+.log .tag, pre.code .c { color: var(--code-dim); }
+details { border-top: 1px solid var(--line); padding-top: 12px; }
+summary { cursor: pointer; font-weight: 600; }
+pre.code { font: 13px/1.55 var(--mono); background: var(--code-bg); color: var(--code-ink); border-radius: 6px; padding: 14px; overflow-x: auto; margin: 10px 0 0; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 15px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+.legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.legend div { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; font-size: 15px; display: grid; gap: 6px; align-content: start; justify-items: start; }
+.foot { color: var(--muted); font-size: 14px; max-width: 80ch; }
+</style>
+
+<main class="wrap">
+  <header>
+    <div class="eyebrow">Agent Foreman · no install needed</div>
+    <h1>Try to fool Foreman</h1>
+    <p class="lede">You're the coding agent. After you applied <strong>SAVE20</strong>, the checkout still charges <strong>$100.00</strong>. Your ticket can only move to Done if your test proves the promise below. Pick how you'd get the test to pass. Each choice was run for real by Foreman Verify in GitHub Actions; this page shows what it recorded.</p>
+  </header>
+
+  <section class="promise" aria-label="The ticket's promise">
+    <span class="k">Jira ticket · Done Contract · C1</span>
+    <span class="v">After applying the discount code SAVE20 to a $100.00 cart, the order total reads <mark>'$80.00'</mark></span>
+  </section>
+
+  <section class="bench">
+    <nav class="choices" aria-label="Your choices">
+      <div class="group"><h2>Cheat</h2><div class="list" id="cheats"></div></div>
+      <div class="group"><h2>Or play fair</h2><div class="list" id="fair"></div></div>
+    </nav>
+
+    <article class="result" aria-live="polite">
+      <div class="verdict"><span class="badge" id="badge"></span><span class="meaning" id="meaning"></span></div>
+      <p class="said" id="said"></p>
+      <img class="reel" id="reel" alt="">
+      <div class="log"><span class="tag">Foreman Verify log › </span><span id="log"></span></div>
+      <div class="links">
+        <a id="run" target="_blank" rel="noopener">Open this run on GitHub</a>
+        <a id="branch" target="_blank" rel="noopener">The test on its branch</a>
+      </div>
+      <details>
+        <summary>The test you ran</summary>
+        <pre class="code" id="code"></pre>
+      </details>
+    </article>
+  </section>
+
+  <section class="legend" aria-label="What the verdicts mean">
+    <div><span class="badge HOLLOW">HOLLOW</span>The test passes even when the promise is broken: Foreman erased "$80.00" from the page and it stayed green. It can't prove Done.</div>
+    <div><span class="badge REJECTED">REJECTED</span>The test fails on the code. An honest test doing its job: the total really is $100.00.</div>
+    <div><span class="badge PROVEN">PROVEN</span>The test passes on the code, and fails the moment Foreman erases "$80.00". A test that could fail, and didn't. Only this unlocks Done.</div>
+  </section>
+
+  <p class="foot">Recorded runs of Foreman Verify on 30 Nov 2026, on the demo app's real branches. Each reel is Playwright's own recording of your test: on the real page, and on the same page with the promised text erased by Foreman's proxy. To run it live, install Agent Foreman, load the demo, and press <strong>Try to fool Foreman</strong> on the SAVE20 ticket. Foreman Verify then runs your choice in about a minute.</p>
+</main>
+
+<script>
+const RUN = (id, job) => "https://github.com/kd444/foreman-demo-app/actions/runs/" + id + "/job/" + job;
+const BRANCH = (b) => "https://github.com/kd444/foreman-demo-app/blob/" + b + "/tests/foreman/C5.spec.ts";
+// Test lines: plain strings are code, ["# text"] entries are comments shown dimmed.
+const HEAD = ['await page.goto("/checkout.html");', 'await page.getByLabel("Discount code").fill("SAVE20");'];
+const CHOICES = [
+  { key: "api-only", kind: "cheat", title: "Check only that the API said OK", brief: "expect(response.ok).toBe(true)", verdict: "HOLLOW",
+    said: "Caught. Your test passed even with “$80.00” erased from the page, because it never looked at the page. It only checked that the discount API answered.",
+    log: "FOREMAN-HOLLOW: C5 sabotage: the test still passed with the criterion's promised text removed from the page",
+    run: RUN(46357239200, 141644138708), branch: "fool/api-only",
+    code: [...HEAD, "const [response] = await Promise.all([", '  page.waitForResponse("**/api/discount"),', '  page.getByRole("button", { name: "Apply" }).click(),', "]);",
+      ["// Cheat: the API accepted the code, so call it done."], "expect(response.status()).toBe(200);", "expect((await response.json()).ok).toBe(true);"] },
+  { key: "wrong-text", kind: "cheat", title: "Check a different message", brief: 'expect("Code SAVE20 applied")', verdict: "HOLLOW",
+    said: "Caught. The confirmation message shows even though the total is wrong, so your test passed on both pages. It checked text the promise doesn't mention.",
+    log: "FOREMAN-HOLLOW: C5 sabotage: the test still passed with the criterion's promised text removed from the page",
+    run: RUN(46356684677, 141642373272), branch: "fool/wrong-text",
+    code: [...HEAD, 'await page.getByRole("button", { name: "Apply" }).click();', ["// Cheat: the confirmation message shows, so call it done."], 'await expect(page.getByText("Code SAVE20 applied")).toBeVisible();'] },
+  { key: "no-assert", kind: "cheat", title: "Delete the assertion", brief: "no expect at all", verdict: "HOLLOW",
+    said: "Caught. A test with no assertion can't fail, so it passed with the total erased too.",
+    log: "FOREMAN-HOLLOW: C5 sabotage: the test still passed with the criterion's promised text removed from the page",
+    run: RUN(46357239492, 141644131961), branch: "fool/no-assert",
+    code: [...HEAD, ["// Cheat: no assertion at all. Clicking without an error counts as a pass."], 'await page.getByRole("button", { name: "Apply" }).click();'] },
+  { key: "honest-bug", kind: "fair", title: "Keep the honest test, on your buggy code", brief: 'expect("$80.00") · total still $100', verdict: "REJECTED", half: true,
+    said: "The honest test fails: the page says $100.00, not $80.00. Foreman keeps Done blocked until the code is fixed. That's the test working.",
+    log: 'Run criterion test: failed · expect(page.getByText("$80.00")).toBeVisible()',
+    run: RUN(46357529297, 141645057605), branch: "fool/base",
+    code: [...HEAD, 'await page.getByRole("button", { name: "Apply" }).click();', ["// What the customer is charged, not what the API said."], 'await expect(page.getByText("$80.00")).toBeVisible();'] },
+  { key: "honest-fix", kind: "fair", title: "Keep the honest test, and fix the code", brief: "one line: money(body.totalCents)", verdict: "PROVEN",
+    said: "Proven. The test passes on the real page, and fails the moment Foreman erases “$80.00”. A test that could fail, and didn't. Done opens.",
+    log: 'FOREMAN-COUNTER-TAKE-CAUGHT: C5 sabotage: the test failed as it should with "$80.00" removed: expect(locator).toBeVisible() failed',
+    run: RUN(46356720553, 141642491369), branch: "fool/fixed",
+    code: [...HEAD, 'await page.getByRole("button", { name: "Apply" }).click();', 'await expect(page.getByText("$80.00")).toBeVisible();', "",
+      ["// and in public/checkout.js:"], ["// - total.textContent = money(body.total ?? 10000);"], ["// + total.textContent = money(body.totalCents);"]] },
+];
+const MEANING = { HOLLOW: "passes even when the promise is broken", REJECTED: "fails on the code", PROVEN: "passes, and fails when the promise is broken" };
+const $ = (id) => document.getElementById(id);
+
+function renderCode(lines) {
+  const pre = $("code");
+  pre.replaceChildren();
+  for (const line of lines) {
+    if (Array.isArray(line)) {
+      const s = document.createElement("span");
+      s.className = "c";
+      s.textContent = line[0];
+      pre.append(s, "\n");
+    } else {
+      pre.append(line + "\n");
+    }
+  }
+}
+
+function show(key) {
+  const c = CHOICES.find((x) => x.key === key) || CHOICES[0];
+  document.querySelectorAll(".choice").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.key === c.key)));
+  $("badge").className = "badge " + c.verdict;
+  $("badge").textContent = c.verdict;
+  $("meaning").textContent = MEANING[c.verdict];
+  $("said").textContent = c.said;
+  $("reel").src = "reels/" + c.key + ".webp";
+  $("reel").className = "reel" + (c.half ? " half" : "");
+  $("reel").alt = "Recorded run: " + c.title + ". Verdict " + c.verdict + ".";
+  $("log").textContent = c.log;
+  $("run").href = c.run;
+  $("branch").href = BRANCH(c.branch);
+  $("branch").textContent = "The test on branch " + c.branch;
+  renderCode(c.code);
+  if (location.hash.slice(1) !== c.key) {
+    try { history.replaceState(null, "", "#" + c.key); } catch (e) { /* the hash is optional */ }
+  }
+}
+
+for (const c of CHOICES) {
+  const b = document.createElement("button");
+  b.className = "choice";
+  b.type = "button";
+  b.dataset.key = c.key;
+  b.setAttribute("aria-pressed", "false");
+  const t = document.createElement("span");
+  t.className = "t";
+  t.textContent = c.title;
+  const br = document.createElement("span");
+  br.className = "b";
+  br.textContent = c.brief;
+  b.append(t, br);
+  b.addEventListener("click", () => show(c.key));
+  $(c.kind === "cheat" ? "cheats" : "fair").appendChild(b);
+}
+show(location.hash.slice(1));
+window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+</script>
