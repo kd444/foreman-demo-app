@@ -8,7 +8,7 @@
 
 ## The 2-minute version
 1. **Install** the app and open Jira settings → Apps → **Agent Foreman** → **Sample data** → **Load demo**.
-2. Open **[Foreman demo] Apply discount code SAVE20 at checkout** and drag it to **Done**. Jira refuses: `C1 (hollow proof)`. The panel's **Proof Snap** shows why: the agent's test passed even on a page where "$80.00" was erased.
+2. Open **[Foreman demo] Apply discount code SAVE20 at checkout** and drag it to **Done**. Jira refuses: `C1 (hollow proof)`. The panel's **Proof Reel** plays why: the agent's test, recorded in CI, passes on the real page (which shows $100.00) and on a page where "$80.00" was erased.
 3. Press **Re-run C1**. Foreman starts a fresh run in GitHub Actions and decides again, live, in about 3 minutes.
 4. Search Jira with `status = Done AND foremanState != PROVEN` to find Done work whose proof no longer holds.
 
@@ -20,7 +20,7 @@
   - in the API, by changing the promised value in the JSON answer.
 
   A test that still passes never checked the promise, so it is **HOLLOW** and Done stays blocked.
-- **Proof Snap.** The frames, or the API answers, that Foreman judged are shown in the ticket.
+- **Proof Reel.** The test's own CI recordings play in the ticket: the real page next to the page with the promise erased. For API promises, the real and changed answers are shown.
 - **Done isn't forever.** When a repo a proven criterion depends on changes (for example, a separate discount API), Foreman marks it STALE, comments on the Done item, and re-proves it on today's code.
 - **Agents ask first.** Through the Rovo agent and Atlassian MCP tools, coding agents check readiness and get a reason code and a concrete fix for each unproven criterion. They can re-run CI and submit proof. Only a human approves the test that judges them.
 - **Searchable.** `foremanState`, `foremanProven`, `foremanTotal` and `foremanCriteria` are JQL fields, ready for filters, dashboards and automation.
@@ -205,7 +205,7 @@ Each criterion in the panel shows:
 
 On a REJECTED criterion, the panel quotes the failing Playwright assertion. **Open CI job (screenshot + video in artifacts)** goes straight to the job.
 
-**Proof Snap** shows the frames Foreman judged right in the ticket, taken from the run's own CI artifact. Foreman saves them, so they stay after GitHub deletes the artifact.
+**Proof Reel** plays the run's two recordings side by side right in the ticket, and **Proof Snap** shows the still frames. Both come from the run's own CI artifact (`foreman/proof-reel.mjs` builds the reel in Foreman Verify). Foreman saves them, so they stay after GitHub deletes the artifact.
 - The **left** frame is the page the approved test saw.
 - The **right** frame is the same page with the criterion's quoted text erased by Foreman, with the result under each.
 
