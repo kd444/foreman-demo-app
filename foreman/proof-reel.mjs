@@ -1,0 +1,133 @@
+#!/usr/bin/env node
+// Proof Reel: one looping clip of what Foreman judged, for the Done Contract panel in Jira.
+// Left: the approved test on the real page. Right: the same test with the criterion's promised
+// text erased by the sabotage counter-take. Both are Playwright's own recordings from this job,
+// slowed down, then held on the sharp final screenshot with the result under each side.
+//
+// CI (after the counter-takes):   node foreman/proof-reel.mjs
+//   reads FOREMAN_TEST_FILE, FOREMAN_SABOTAGE, FOREMAN_REAL_OUTCOME (success|failure) and
+//   FOREMAN_SABOTAGE_OUTCOME (success = test failed as it should | failure = HOLLOW | skipped).
+// Local (saved artifacts):        node foreman/proof-reel.mjs <dir with test-results/> <out.webp>
+// Never fails the job: a reel is a picture of the evidence, not evidence.
+import { execFileSync, spawnSync } from "node:child_process";
+import { existsSync, mkdtempSync, readdirSync, statSync, writeFileSync, mkdirSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+
+const [rootArg, outArg] = process.argv.slice(2);
+const root = rootArg || ".";
+const out = outArg || path.join(root, "foreman-report", "proof-reel.webp");
+const testId = path.basename(process.env.FOREMAN_TEST_FILE || "", ".spec.ts") || process.env.FOREMAN_REEL_TEST_ID;
+const phrase = (() => { try { return JSON.parse(process.env.FOREMAN_SABOTAGE || "[]")[0] || null; } catch { return null; } })();
+const realOutcome = process.env.FOREMAN_REAL_OUTCOME || "success";
+const sabOutcome = process.env.FOREMAN_SABOTAGE_OUTCOME || "skipped";
+const FONT = process.env.FOREMAN_REEL_FONT
+  || ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/System/Library/Fonts/Supplemental/Arial Unicode.ttf"].find(existsSync);
+
+const SIDE_W = 420;   // each side's width in the reel
+const SPEED = 0.6;    // play the recording at 60% speed
+const HOLD = 2.6;     // seconds on the final screenshot with the result
+const FPS = 8;
+
+const ff = (args) => execFileSync("ffmpeg", ["-v", "error", "-y", ...args], { stdio: ["ignore", "ignore", "pipe"] });
+const probe = (file) => execFileSync("ffprobe", ["-v", "error", "-count_frames", "-select_streams", "v:0", "-show_entries", "stream=width,height,nb_read_frames,r_frame_rate", "-of", "csv=p=0", file]).toString().trim().split(",");
+
+// The test's own result folder: test-results/<id>-<slug>-chromium (normal run) or
+// test-results/counter-take-sabotage/<id>-... (with the promised text erased).
+const findDir = (base) => {
+  const dir = path.join(root, "test-results", base);
+  if (!existsSync(dir)) return null;
+  const hit = readdirSync(dir).find((d) => (!testId || d.startsWith(`${testId}-`)) && !d.startsWith("counter-take") && statSync(path.join(dir, d)).isDirectory());
+  return hit ? path.join(dir, hit) : null;
+};
+const pieces = (dir) => {
+  if (!dir) return null;
+  const files = readdirSync(dir);
+  const video = files.find((f) => f.endsWith(".webm"));
+  const shot = files.find((f) => /^test-(finished|failed)-\d+\.png$/.test(f)) || files.find((f) => f.endsWith(".png"));
+  return video && shot ? { video: path.join(dir, video), shot: path.join(dir, shot) } : null;
+};
+
+// Box around the card the test works in, from the final screenshot: the region of near-white
+// pixels (the card) on the page's grey background, ignoring dark bars such as a nav header.
+// Falls back to the whole screenshot when the page has no such card.
+const contentBox = (png) => {
+  const [W, H] = probe(png).map(Number);
+  const gray = spawnSync("ffmpeg", ["-v", "error", "-i", png, "-vf", "format=gray", "-f", "rawvideo", "-"], { maxBuffer: 64 * 1024 * 1024 }).stdout;
+  const whole = { x: 0, y: 0, w: W, h: H, W, H };
+  if (!gray || gray.length < W * H) return whole;
+  const MIN = Math.max(20, Math.round(W * 0.05)); // a row/column counts if it has this many card pixels
+  const rows = new Array(H).fill(0), cols = new Array(W).fill(0);
+  for (let y = 0; y < H; y += 1) for (let x = 0; x < W; x += 1) if (gray[y * W + x] >= 252) { rows[y] += 1; cols[x] += 1; }
+  const first = (a, n) => a.findIndex((v) => v >= n), last = (a, n) => a.length - 1 - [...a].reverse().findIndex((v) => v >= n);
+  const y0 = first(rows, MIN), y1 = last(rows, MIN), x0 = first(cols, Math.max(20, Math.round(H * 0.05))), x1 = last(cols, Math.max(20, Math.round(H * 0.05)));
+  if (y0 < 0 || x0 < 0 || x1 - x0 < 120 || y1 - y0 < 80) return whole;
+  if ((x1 - x0) * (y1 - y0) > W * H * 0.9) return whole; // a white page: no card to zoom in on
+  const pad = 16;
+  const x = Math.max(0, x0 - pad), y = Math.max(0, y0 - pad);
+  return { x, y, w: Math.min(W - x, x1 - x0 + 1 + 2 * pad), h: Math.min(H - y, y1 - y0 + 1 + 2 * pad), W, H };
+};
+
+const tmp = mkdtempSync(path.join(tmpdir(), "reel-"));
+const textFile = (name, text) => { const f = path.join(tmp, `${name}.txt`); writeFileSync(f, text); return f; };
+const esc = (p) => p.replace(/\\/g, "/").replace(/:/g, "\\:").replace(/'/g, "\\'");
+
+// One side: header, slowed recording padded to `playSec`, then the final screenshot for HOLD
+// seconds, with `result` written in the footer once the recording has finished.
+const side = ({ name, src, box, playSec, header, result, good }) => {
+  const sideH = Math.round((SIDE_W * box.h) / box.w / 2) * 2;
+  const [vw] = probe(src.video);
+  const k = +vw / box.W;
+  const crop = (b, s) => `crop=${Math.round(b.w * s / 2) * 2}:${Math.round(b.h * s / 2) * 2}:${Math.round(b.x * s)}:${Math.round(b.y * s)}`;
+  const HEAD = 44, FOOT = 50, total = playSec + HOLD;
+  const font = `fontfile='${esc(FONT)}'`;
+  const file = path.join(tmp, `${name}.mp4`);
+  const graph = [
+    `[0:v]${crop(box, k)},scale=${SIDE_W}:${sideH},setpts=PTS/${SPEED},fps=${FPS},tpad=stop_mode=clone:stop_duration=${playSec},trim=duration=${playSec},setpts=PTS-STARTPTS,format=yuv420p,setsar=1[rec]`,
+    `[1:v]${crop(box, 1)},scale=${SIDE_W}:${sideH},fps=${FPS},trim=duration=${HOLD},setpts=PTS-STARTPTS,format=yuv420p,setsar=1[still]`,
+    `[rec][still]concat=n=2:v=1[body]`,
+    `[body]pad=${SIDE_W}:${sideH + HEAD + FOOT}:0:${HEAD}:color=0x0F172A,`
+      + `drawtext=${font}:textfile='${esc(textFile(`${name}-h`, header))}':fontsize=19:fontcolor=white:x=(w-tw)/2:y=13,`
+      + `drawbox=x=0:y=ih-${FOOT}:w=iw:h=${FOOT}:color=0x334155:t=fill,`
+      + `drawtext=${font}:textfile='${esc(textFile(`${name}-r`, "running the test..."))}':fontsize=18:fontcolor=0xCBD5E1:x=(w-tw)/2:y=h-${FOOT - 15}:enable='lt(t,${playSec})',`
+      + `drawbox=x=0:y=ih-${FOOT}:w=iw:h=${FOOT}:color=${good ? "0x15803D" : "0xB91C1C"}:t=fill:enable='gte(t,${playSec})',`
+      + `drawtext=${font}:textfile='${esc(textFile(`${name}-f`, result))}':fontsize=20:fontcolor=white:x=(w-tw)/2:y=h-${FOOT - 14}:enable='gte(t,${playSec})'[out]`,
+  ].join(";");
+  ff(["-i", src.video, "-loop", "1", "-t", String(HOLD + 1), "-i", src.shot, "-filter_complex", graph, "-map", "[out]", "-t", String(total), "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p", file]);
+  return { file, h: sideH + HEAD + FOOT };
+};
+
+try {
+  if (!FONT) throw new Error("no font found for the reel labels");
+  const real = pieces(findDir(""));
+  if (!real) throw new Error(`no recording of ${testId || "the test"} in ${root}/test-results`);
+  // The sabotage counter-take writes to counter-take-sabotage, or counter-take-sabotage-<n> (one per phrase).
+  const sabDirs = existsSync(path.join(root, "test-results")) ? readdirSync(path.join(root, "test-results")).filter((d) => /^counter-take-sabotage(-\d+)?$/.test(d)).sort() : [];
+  const sab = sabOutcome === "success" || sabOutcome === "failure" ? sabDirs.map((d) => pieces(findDir(d))).find(Boolean) || null : null;
+  const box = contentBox(real.shot);
+  const secs = (v) => { const [, , rate, n] = probe(v); const [a, b] = rate.split("/"); return (+n / (+a / (+b || 1))) / SPEED; };
+  const playSec = Math.min(6, Math.max(1.5, ...[real, sab].filter(Boolean).map((s) => secs(s.video))));
+  const passed = realOutcome === "success";
+  const left = side({ name: "real", src: real, box, playSec, header: "Real page", result: passed ? "✓ test passed" : "✗ test failed: REJECTED", good: passed });
+  const parts = [left];
+  if (sab) {
+    const hollow = sabOutcome === "failure";
+    parts.push(side({
+      name: "sab", src: sab, box, playSec,
+      header: phrase ? `“${phrase}” erased by Foreman` : "Promised text erased by Foreman",
+      result: hollow ? "✓ still passed: HOLLOW" : "✗ failed: the test can fail",
+      good: !hollow,
+    }));
+  }
+  mkdirSync(path.dirname(out), { recursive: true });
+  const inputs = parts.flatMap((p) => ["-i", p.file]);
+  const h = Math.max(...parts.map((p) => p.h));
+  const stack = parts.length === 2
+    ? `[0:v]pad=${SIDE_W + 12}:${h}:0:0:color=0x0B1220[a];[1:v]pad=${SIDE_W}:${h}:0:0:color=0x0B1220[b];[a][b]hstack=inputs=2[s]`
+    : `[0:v]pad=${SIDE_W}:${h}:0:0:color=0x0B1220[s]`;
+  ff([...inputs, "-filter_complex", stack, "-map", "[s]", "-c:v", "libwebp_anim", "-lossless", "0", "-q:v", "55", "-compression_level", "6", "-loop", "0", "-an", out]);
+  console.log(`Proof Reel: ${out} (${Math.round(statSync(out).size / 1024)} KB, ${parts.length === 2 ? "real page and sabotaged page" : "real page only"})`);
+} catch (e) {
+  const detail = String(e.stderr || "").trim().split("\n").pop();
+  console.log(`Proof Reel skipped: ${String(e.message || e).split("\n")[0].slice(0, 200)}${detail ? ` (${detail.slice(0, 200)})` : ""}`);
+}
