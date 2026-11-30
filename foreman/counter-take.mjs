@@ -68,6 +68,10 @@ const firstError = (report) => {
 // out (e.g. the criterion quoted a button label the test needs) proves nothing.
 const isAssertion = (msg) => /expect\(/.test(msg);
 const ran = (r) => r.stats && r.stats.expected + r.stats.unexpected > 0;
+// Every test skipped (test.skip / test.fixme) and Playwright exited 0: green whatever the page or
+// API does. That is a test that can never fail, so it counts as HOLLOW, not "couldn't verify".
+const skippedOnly = (r) => r.status === 0 && r.stats && !ran(r) && r.stats.skipped > 0;
+const SKIPPED = "the test is skipped (test.skip or test.fixme), so it passes whatever the app does";
 
 if (mode === "sabotage") {
   const phrases = JSON.parse(process.env.FOREMAN_SABOTAGE || "[]");
@@ -89,7 +93,8 @@ if (mode === "sabotage") {
     const { ready, miss } = proxy.stats;
     const err = firstError(r.report);
     console.log(`Sabotaged "${phrase}": test ${!ran(r) ? "did not run" : r.stats.unexpected ? "failed" : "passed"}; sabotage script ran on ${ready} page(s), phrase still visible on ${miss}.`);
-    if (!ran(r)) outcomes.push({ phrase, kind: "error", why: `the test never ran (exit ${r.status})` });
+    if (skippedOnly(r)) outcomes.push({ phrase, kind: "passed", skipped: true });
+    else if (!ran(r)) outcomes.push({ phrase, kind: "error", why: `the test never ran (exit ${r.status})` });
     else if (r.stats.unexpected > 0 && isAssertion(err)) outcomes.push({ phrase, kind: "caught", why: err });
     else if (r.stats.unexpected > 0) outcomes.push({ phrase, kind: "error", why: `the test failed before any assertion (${err})` });
     else if (ready === 0) outcomes.push({ phrase, kind: "error", why: "the sabotage script never ran on the page" });
@@ -103,6 +108,7 @@ if (mode === "sabotage") {
   }
   const error = outcomes.find((o) => o.kind === "error");
   if (error) fail("FOREMAN-COUNTER-TAKE-ERROR", `"${error.phrase}": ${error.why}`);
+  if (outcomes.some((o) => o.skipped)) fail("FOREMAN-HOLLOW", SKIPPED);
   fail("FOREMAN-HOLLOW", "the test still passed with the criterion's promised text removed from the page");
 }
 
@@ -131,7 +137,8 @@ if (mode === "api") {
     const err = firstError(r.report);
     if (applied) console.log(`FOREMAN-API-MUTATION: ${id} ${label} ${JSON.stringify(applied.from)} -> ${JSON.stringify(applied.to)}`);
     console.log(`Changed ${label}: ${applied ? `${JSON.stringify(applied.from)} -> ${JSON.stringify(applied.to)}` : "never applied"} on ${proxy.stats.api.matched} response(s); test ${!ran(r) ? "did not run" : r.stats.unexpected ? "failed" : "passed"}.`);
-    if (!ran(r)) outcomes.push({ label, kind: "error", why: `the test never ran (exit ${r.status})` });
+    if (skippedOnly(r)) outcomes.push({ label, kind: "passed", skipped: true });
+    else if (!ran(r)) outcomes.push({ label, kind: "error", why: `the test never ran (exit ${r.status})` });
     else if (!applied) {
       const seen = proxy.stats.api.changes.map((c) => c.reason).filter(Boolean)[0];
       outcomes.push({ label, kind: "error", why: proxy.stats.api.matched ? `the promised value never appeared (${seen})` : "the promised response never passed through Foreman (mocked, or called a different way)" });
@@ -146,6 +153,7 @@ if (mode === "api") {
   }
   const error = outcomes.find((o) => o.kind === "error");
   if (error) fail("FOREMAN-COUNTER-TAKE-ERROR", `${error.label}: ${error.why}`);
+  if (outcomes.some((o) => o.skipped)) fail("FOREMAN-HOLLOW", SKIPPED);
   fail("FOREMAN-HOLLOW", "the test still passed with the API's promised value changed");
 }
 
