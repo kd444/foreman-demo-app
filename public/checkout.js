@@ -21,5 +21,5 @@ form.addEventListener("submit", async (event) => {
   }
   msg.textContent = "Code " + body.code + " applied: " + body.percentOff + "% off.";
   // Recalculate the total from the response.
-  total.textContent = money(body.total ?? 10000);
+  total.textContent = money(body.totalCents);
 });
