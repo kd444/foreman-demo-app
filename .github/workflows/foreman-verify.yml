@@ -1,10 +1,18 @@
 name: Foreman Verify
+# A run started from Jira carries Agent Foreman's id for it in its title, so Foreman finds exactly
+# its own run even when several people press Re-run at once. Other runs keep the default title.
+run-name: ${{ inputs.foreman_run_id && format('Foreman Verify {0}', inputs.foreman_run_id) || '' }}
 
 on:
   push:
   pull_request:
   # Lets Agent Foreman's "Re-run Cn" button in Jira start a run.
   workflow_dispatch:
+    inputs:
+      foreman_run_id:
+        description: Set by Agent Foreman to find this run again
+        required: false
+        type: string
 
 permissions:
   contents: read
