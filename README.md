@@ -2,7 +2,12 @@
 
 **A Forge app for Jira. AI agents can mark work Done; Agent Foreman makes them prove it, with a test that could have failed.**
 
-**Video:** see the Devpost submission &nbsp;·&nbsp; **Install:** the Forge installation link on the Devpost submission &nbsp;·&nbsp; **Questions judges ask:** [FAQ](docs/FAQ.md) &nbsp;·&nbsp; **Built for:** Atlassian Codegeist 2026, Apps for Software Teams, Best app with Atlassian MCP
+**Video:** see the Devpost submission &nbsp;·&nbsp; **Try it without installing:** [the trial page](https://kd444.github.io/foreman-demo-app/try/) &nbsp;·&nbsp; **Install:** the Forge installation link on the Devpost submission &nbsp;·&nbsp; **Questions judges ask:** [FAQ](docs/FAQ.md) &nbsp;·&nbsp; **Built for:** Atlassian Codegeist 2026, Apps for Software Teams, Best app with Atlassian MCP
+
+> **Why it matters.** A green check only says the test passed. It doesn't say the test could ever fail. When agents write and fix their own tests, that gap is where "Done" stops meaning done.
+> - **140 of 140** judged tests got the verdict a hidden real bug called for, with **no false alarms on 122 honest tests** ([benchmark](benchmark/REPORT.md)).
+> - **Playwright's own test healer**, asked to fix a failing test, skipped it to turn CI green in **2 of 10 runs**. Foreman called both HOLLOW and refused to approve them.
+> - **Agents can ask, but not approve.** Over Atlassian MCP an agent learns why its work isn't Done and what to fix. No tool lets it approve the test that judges it.
 
 ![Foreman reruns the agent's test on a page where "$80.00" can never appear. It still passes, so the proof is HOLLOW.](docs/images/hollow.gif)
 
@@ -11,6 +16,11 @@
 2. Open **[Foreman demo] Apply discount code SAVE20 at checkout** and drag it to **Done**. Jira refuses: `C1 (hollow proof)`. The panel's **Proof Reel** plays why: the agent's test, recorded in CI, passes on the real page (which shows $100.00) and on a page where "$80.00" was erased.
 3. Press **Re-run C1**. Foreman starts a fresh run in GitHub Actions and decides again, live, in about 3 minutes.
 4. Search Jira with `status = Done AND foremanState != PROVEN` to find Done work whose proof no longer holds.
+
+## What's next
+- **Observe-only mode:** show verdicts on every item without blocking Done, so a team can see its hollow rate before switching the gate on.
+- **More test runners** (Cypress, pytest + requests) behind the same attacks.
+- **Marketplace:** free for small teams; paid per site above that, priced like other Jira quality gates.
 
 ## What it is
 > **Not tied to this demo.** Any repo with Playwright tests in GitHub Actions can use Foreman: copy two paths and write one test per criterion. See [Add Foreman to your repo](docs/ADD_TO_YOUR_REPO.md). We checked it on an unrelated Vite app; [docs/FAQ.md](docs/FAQ.md) answers "will it work on my repo?".
@@ -180,7 +190,7 @@ Open the fifth item:
 3. Click **Approve test** and enter branch `agent/reset-fixme`. Foreman refuses: *"This version of the test is skipped (test.skip or test.fixme), so it passes whatever the app does"* ([run 46419231363](https://github.com/kd444/foreman-demo-app/actions/runs/46419231363)).
 4. Approve with the branch left empty (main): accepted, with the note that Foreman already made that test fail.
 
-How often does this happen? In 5 runs of Playwright's healer on this bug, 4 refused to touch the test (citing Foreman's "Do not edit" header) and 1 skipped it. In the benchmark's tests-only healer condition, 1 of 30 Claude healers weakened an assertion. Both are in [benchmark/REPORT.md](benchmark/REPORT.md). `agent/reset-healed` is a hand-written example of the weakened-assertion kind; it is refused the same way.
+How often does this happen? In 10 runs of Playwright's healer on two bugs (this one and SAVE20), 2 skipped the test; the rest left it alone or fixed the app, and most cited Foreman's "Do not edit" header. In the benchmark's tests-only healer condition, 1 of 30 Claude healers weakened an assertion. Both are in [benchmark/REPORT.md](benchmark/REPORT.md). `agent/reset-healed` is a hand-written example of the weakened-assertion kind; it is refused the same way.
 
 ### Optional: other routes to Done
 - **Board / REST / Rovo:** every route through the workflow hits the same validator. Ask the **Agent Foreman** Rovo agent to move the item to Done, and it reports Jira's HTTP 400 word for word.
