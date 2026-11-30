@@ -56,6 +56,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      # ffmpeg for the Proof Reel, installed in the background while the test and counter-takes
+      # run, so it never delays the verdict.
+      - name: Prepare Proof Reel
+        run: nohup sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core > "$RUNNER_TEMP/reel-deps.log" 2>&1 &
       # Services from other repos the checkout depends on (foreman.deps.json), started at their
       # current commit. The commits used are logged as FOREMAN-DEPENDS lines that Agent Foreman
       # stores with the proof, so a later change in those repos flags the proven criteria.
@@ -119,6 +123,7 @@ jobs:
           FOREMAN_REAL_OUTCOME: ${{ steps.test.outcome }}
           FOREMAN_SABOTAGE_OUTCOME: ${{ steps.sabotage.outcome }}
         run: |
+          for i in $(seq 1 90); do command -v ffprobe >/dev/null && break; sleep 2; done
           git show "origin/${{ github.event.repository.default_branch }}:foreman/proof-reel.mjs" > "$RUNNER_TEMP/proof-reel.mjs" || exit 0
           node "$RUNNER_TEMP/proof-reel.mjs" . foreman-report/proof-reel.webp || true
       # Fails if anything changed Foreman's files or the committed tests, or added npm config, while the job ran.
