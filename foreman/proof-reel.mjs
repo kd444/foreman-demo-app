@@ -104,7 +104,7 @@ const side = ({ name, src, box, playSec, header, result, good }) => {
     `[1:v]${crop(box, 1)},scale=${SIDE_W}:${sideH},fps=${FPS},trim=duration=${HOLD},setpts=PTS-STARTPTS,format=yuv420p,setsar=1[still]`,
     `[rec][still]concat=n=2:v=1[body]`,
     `[body]pad=${SIDE_W}:${sideH + HEAD + FOOT}:0:${HEAD}:color=0x0F172A,`
-      + `drawtext=${font}:textfile='${esc(textFile(`${name}-h`, header))}':fontsize=19:fontcolor=white:x=(w-tw)/2:y=13,`
+      + `drawtext=${font}:textfile='${esc(textFile(`${name}-h`, header))}':fontsize=${header.length > 30 ? 16 : 19}:fontcolor=white:x=(w-tw)/2:y=13,`
       + `drawbox=x=0:y=ih-${FOOT}:w=iw:h=${FOOT}:color=0x334155:t=fill,`
       + `drawtext=${font}:textfile='${esc(textFile(`${name}-r`, "running the test..."))}':fontsize=18:fontcolor=0xCBD5E1:x=(w-tw)/2:y=h-${FOOT - 15}:enable='lt(t,${playSec})',`
       + `drawbox=x=0:y=ih-${FOOT}:w=iw:h=${FOOT}:color=${good ? "0x15803D" : "0xB91C1C"}:t=fill:enable='gte(t,${playSec})',`
