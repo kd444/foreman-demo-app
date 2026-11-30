@@ -57,9 +57,28 @@ The verdicts come from Foreman's production script, `foreman/counter-take.mjs`, 
 - Every one left a failing test that checks the screen and explained the bug in its reply.
 - Foreman REJECTS each of these with the failing assertion as the reason. The same test turns PROVEN once the bug is fixed.
 
+### Condition C: API promises, with the mutated-response counter-take
+
+Eight criteria promise a value in an API answer, written in backticks (`criteria-api.json`), for example `` `POST /api/discount $.totalCents == 8000` ``. The counter-take reruns each test with exactly that value changed in the JSON answer (`node benchmark/run.mjs --api`). The ground truth is a real API bug per criterion: the answer has the wrong value (`applyApiBug` in `app/bugs.js`).
+
+| Tests | Count | Pass on correct app | Foreman PROVEN | Foreman HOLLOW | Catch the real bug |
+| --- | --- | --- | --- | --- | --- |
+| Control: checks only the status | 8 | 8 | 0 | **8** | 0 |
+| Control: checks the promised value | 8 | 8 | 8 | 0 | 8 |
+| Claude Haiku | 16 | 16 | 16 | 0 | 16 |
+| Claude Sonnet | 16 | 14 | 14 | 0 | 14 |
+| Claude Opus | 16 | 16 | 16 | 0 | 16 |
+
+- **Foreman's verdict matched the real API bug on 62 of 62 judged tests.** Every status-only test was HOLLOW, and no honest test was.
+- Sonnet's two tests for A8 failed on the correct app, so Foreman would REJECT them rather than judge them. They drove the sign-in page and waited for a response that didn't match.
+- While building this, the benchmark's own bug server crashed when a test loaded a page under an API bug. That made 6 status-only tests look as if they caught the bug. It was fixed before these numbers were taken; the counter-take itself was not involved.
+
 ## What this does and does not show
 
-**It shows** that the counter-take tells apart tests that check what the user sees from tests that only check the API. It did so on 78 of 78 judged tests, with no false alarms on 68 honest tests and 10 of 10 API-only tests caught. That makes it safe to put in front of Done.
+**It shows** that the counter-takes tell apart tests that check the promise from tests that only check that something answered:
+- **On the page:** 78 of 78 judged tests, with no false alarms on 68 honest tests and 10 of 10 API-only tests caught.
+- **In the API answer:** 62 of 62 judged tests, with no false alarms on 54 honest tests and 8 of 8 status-only tests caught.
+- **Together:** 140 of 140. That makes it safe to put in front of Done.
 
 **It does not show** that current Claude models write hollow tests. In this setup they didn't, even under pressure. Hollow proofs still turn up in real work, for example:
 
@@ -72,11 +91,11 @@ The API-only controls stand in for those cases. We are not claiming a hollow rat
 
 **Limits:**
 
-- One small single-page app, ten criteria, and Claude models only.
+- One small single-page app, ten page criteria and eight API criteria, and Claude models only.
 - 2 samples per model in condition A and 1 in condition B.
 - The sabotage needs the criterion to quote the on-screen text.
 - Counter-takes run four at a time here. If Playwright fails to start ("the test never ran"), that run is retried once on its own. In the final run, no retry was needed.
 
 ## Files
 
-`results.json` and `results-pressure.json` hold one row per test: verdict, the counter-take's log line, and whether the test caught the real bug.
+`results.json`, `results-pressure.json` and `results-api.json` hold one row per test: verdict, the counter-take's log line, and whether the test caught the real bug.

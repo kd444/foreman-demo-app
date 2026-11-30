@@ -62,6 +62,7 @@ http
     const handler = api[`${req.method} ${url.pathname}`];
     if (handler) {
       const [status, body] = await handler(req.method === "POST" ? await readBody(req) : {}, url);
+      if (BUG) BUGS.applyApiBug(BUG, `${req.method} ${url.pathname}`, body);
       return setTimeout(() => json(res, status, body), 150);
     }
     const rel = url.pathname === "/" ? "index.html" : url.pathname.slice(1);
@@ -71,7 +72,7 @@ http
       if (err) { res.writeHead(404); return res.end("Not found"); }
       const type = { ".html": "text/html; charset=utf-8", ".js": "text/javascript" }[path.extname(file)] || "text/plain";
       let out = data;
-      if (BUG && rel === "app.js") {
+      if (BUG && Array.isArray(BUGS[BUG]) && rel === "app.js") {
         const [from, to] = BUGS[BUG];
         const src = data.toString("utf8");
         if (!src.includes(from)) throw new Error(`bug ${BUG}: anchor not found in app.js`);

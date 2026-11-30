@@ -278,8 +278,9 @@ Does the check judge tests correctly? [`benchmark/`](benchmark/REPORT.md) measur
 - **78 of 78** judged tests got a verdict that matched a real hidden UI bug.
 - **10 of 10** API-only tests were caught as HOLLOW, with **0** false alarms on 68 honest tests. The tests came from Claude Haiku, Sonnet and Opus, plus controls.
 - In **30 of 30** runs, an agent closed a ticket whose code had a hidden bug, and the result was REJECTED before Done.
+- **API promises:** in **62 of 62** judged API tests the verdict matched a real hidden API bug. All **8 of 8** status-only tests were HOLLOW, with **0** false alarms.
 
-The full method and limits are in [benchmark/REPORT.md](benchmark/REPORT.md). Re-run it with `node benchmark/run.mjs`.
+The full method and limits are in [benchmark/REPORT.md](benchmark/REPORT.md). Re-run it with `node benchmark/run.mjs` (page) and `node benchmark/run.mjs --api` (API).
 
 ---
 
