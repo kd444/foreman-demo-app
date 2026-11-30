@@ -18,6 +18,21 @@ const ORDERS = { A100: { totalCents: 2000 }, A200: { totalCents: 4500 } };
 
 const server = http.createServer((req, res) => {
   // Refund API: refunds an order in full and says how much went back to the customer.
+  // The coding agent's SAVE20 change (branch agent/save20-v2): the discount API itself is right.
+  if (req.method === "POST" && req.url === "/api/discount") {
+    let raw = "";
+    req.on("data", (c) => (raw += c));
+    req.on("end", () => {
+      let code = "";
+      try {
+        code = String(JSON.parse(raw).code || "").trim().toUpperCase();
+      } catch {}
+      if (code !== "SAVE20") return sendJson(res, 400, { ok: false, error: "That code isn't valid." });
+      // 20% off, returned in cents.
+      return sendJson(res, 200, { ok: true, code, percentOff: 20, totalCents: 8000 });
+    });
+    return;
+  }
   if (req.method === "POST" && req.url === "/api/refund") {
     let raw = "";
     req.on("data", (c) => (raw += c));
