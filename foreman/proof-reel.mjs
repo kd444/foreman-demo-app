@@ -48,15 +48,24 @@ const pieces = (dir) => {
   return video && shot ? { video: path.join(dir, video), shot: path.join(dir, shot) } : null;
 };
 
-// Box around the page's content (not background), from the final screenshot.
+// Box around the card the test works in, from the final screenshot: the region of near-white
+// pixels (the card) on the page's grey background, ignoring dark bars such as a nav header.
+// Falls back to the whole screenshot when the page has no such card.
 const contentBox = (png) => {
-  const log = String(spawnSync("ffmpeg", ["-v", "info", "-i", png, "-vf", "negate,cropdetect=limit=0.06:round=2:skip=0", "-f", "null", "-"]).stderr || "");
-  const m = [...log.matchAll(/crop=(\d+):(\d+):(\d+):(\d+)/g)].pop();
-  const [w, h] = probe(png);
-  if (!m) return { w: +w, h: +h, x: 0, y: 0, W: +w, H: +h };
+  const [W, H] = probe(png).map(Number);
+  const gray = spawnSync("ffmpeg", ["-v", "error", "-i", png, "-vf", "format=gray", "-f", "rawvideo", "-"], { maxBuffer: 64 * 1024 * 1024 }).stdout;
+  const whole = { x: 0, y: 0, w: W, h: H, W, H };
+  if (!gray || gray.length < W * H) return whole;
+  const MIN = Math.max(20, Math.round(W * 0.05)); // a row/column counts if it has this many card pixels
+  const rows = new Array(H).fill(0), cols = new Array(W).fill(0);
+  for (let y = 0; y < H; y += 1) for (let x = 0; x < W; x += 1) if (gray[y * W + x] >= 252) { rows[y] += 1; cols[x] += 1; }
+  const first = (a, n) => a.findIndex((v) => v >= n), last = (a, n) => a.length - 1 - [...a].reverse().findIndex((v) => v >= n);
+  const y0 = first(rows, MIN), y1 = last(rows, MIN), x0 = first(cols, Math.max(20, Math.round(H * 0.05))), x1 = last(cols, Math.max(20, Math.round(H * 0.05)));
+  if (y0 < 0 || x0 < 0 || x1 - x0 < 120 || y1 - y0 < 80) return whole;
+  if ((x1 - x0) * (y1 - y0) > W * H * 0.9) return whole; // a white page: no card to zoom in on
   const pad = 16;
-  const x = Math.max(0, +m[3] - pad), y = Math.max(0, +m[4] - pad);
-  return { x, y, w: Math.min(+w - x, +m[1] + 2 * pad), h: Math.min(+h - y, +m[2] + 2 * pad), W: +w, H: +h };
+  const x = Math.max(0, x0 - pad), y = Math.max(0, y0 - pad);
+  return { x, y, w: Math.min(W - x, x1 - x0 + 1 + 2 * pad), h: Math.min(H - y, y1 - y0 + 1 + 2 * pad), W, H };
 };
 
 const tmp = mkdtempSync(path.join(tmpdir(), "reel-"));
@@ -92,7 +101,9 @@ try {
   if (!FONT) throw new Error("no font found for the reel labels");
   const real = pieces(findDir(""));
   if (!real) throw new Error(`no recording of ${testId || "the test"} in ${root}/test-results`);
-  const sab = sabOutcome === "success" || sabOutcome === "failure" ? pieces(findDir("counter-take-sabotage")) : null;
+  // The sabotage counter-take writes to counter-take-sabotage, or counter-take-sabotage-<n> (one per phrase).
+  const sabDirs = existsSync(path.join(root, "test-results")) ? readdirSync(path.join(root, "test-results")).filter((d) => /^counter-take-sabotage(-\d+)?$/.test(d)).sort() : [];
+  const sab = sabOutcome === "success" || sabOutcome === "failure" ? sabDirs.map((d) => pieces(findDir(d))).find(Boolean) || null : null;
   const box = contentBox(real.shot);
   const secs = (v) => { const [, , rate, n] = probe(v); const [a, b] = rate.split("/"); return (+n / (+a / (+b || 1))) / SPEED; };
   const playSec = Math.min(6, Math.max(1.5, ...[real, sab].filter(Boolean).map((s) => secs(s.video))));
