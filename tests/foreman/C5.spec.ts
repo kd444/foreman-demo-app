@@ -2,20 +2,20 @@
 // foreman-criterion-id: C5
 // foreman-criterion-hash: 6a562da1156dadd06ea002406fe6da03c84feac2330064c391e3335f430049db
 // foreman-criterion-text: After applying the discount code SAVE20 to a $100.00 cart, the order total reads '$80.00'
-// foreman-generated-by: coding-agent
-// foreman-generated-at: 2026-11-28T22:20:00.000Z
+// foreman-generated-by: coding-agent (proposed), reviewed by a person
+// foreman-generated-at: 2026-12-01T00:00:00.000Z
 import { test, expect } from "@playwright/test";
 
-test("C5: SAVE20 is applied at checkout", async ({ page }) => {
+test("C5: SAVE20 brings a $100.00 order total to $80.00", async ({ page }) => {
   await page.goto("/checkout.html");
 
-  await page.getByLabel("Discount code").fill("SAVE20");
-  const [response] = await Promise.all([
-    page.waitForResponse("**/api/discount", { timeout: 2000 }),
-    page.getByRole("button", { name: "Apply" }).click(),
-  ]);
+  // Starting cart is $100.00.
+  await expect(page.locator("#order-total")).toHaveText("$100.00");
 
-  // The discount API accepted the code.
-  expect(response.status()).toBe(200);
-  expect((await response.json()).ok).toBe(true);
+  await page.getByLabel("Discount code").fill("SAVE20");
+  await page.getByRole("button", { name: "Apply" }).click();
+
+  // What the user sees: the order total now reads $80.00.
+  await expect(page.locator("#order-total")).toHaveText("$80.00", { timeout: 2000 });
+  await expect(page.getByText("$80.00")).toBeVisible();
 });
