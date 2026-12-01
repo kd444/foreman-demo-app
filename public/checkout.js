@@ -20,6 +20,6 @@ form.addEventListener("submit", async (event) => {
     return;
   }
   msg.textContent = "Code " + body.code + " applied: " + body.percentOff + "% off.";
-  // Recalculate the total from the response.
-  total.textContent = money(body.total ?? 10000);
+  // The API returns the discounted total in cents.
+  total.textContent = money(body.totalCents);
 });
