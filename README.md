@@ -49,6 +49,8 @@ FOREMAN_TEST_FILE=tests/foreman/C5.spec.ts FOREMAN_CRITERION_ID=C5 \
 | Branch | What it holds | Foreman Verify |
 | --- | --- | --- |
 | `agent/save20-hollow` | The agent's checkout (total stays $100.00) and its API-only test | [HOLLOW](https://github.com/kd444/foreman-demo-app/actions/runs/46196544196) |
+| `agent/save20-hollow-fixed` | The agent's API-only test on the **fixed** checkout: the page shows $80.00, and the test still passes with it erased | [HOLLOW](https://github.com/kd444/foreman-demo-app/actions/runs/46676250196) |
+| `agent/mcp-save20` | A coding agent's own fix over Atlassian MCP, with the stronger test it proposed (adopted after review) | [Passed, and failed with "$80.00" erased](https://github.com/kd444/foreman-demo-app/actions/runs/46675695740) |
 | `agent/save20-v2` | The same code with the reviewer's test | [REJECTED](https://github.com/kd444/foreman-demo-app/actions/runs/46196990438) |
 | `agent/save20-fix-v2` | The agent's one-line fix | [PROVEN](https://github.com/kd444/foreman-demo-app/actions/runs/46197129899) |
 | `split-api` | The checkout calling the discount API in its own repo | [PROVEN](https://github.com/kd444/foreman-demo-app/actions/runs/46302394893), then STALE when the API changed |
