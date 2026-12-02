@@ -125,7 +125,7 @@ The tool teams actually use for this job: `npx playwright init-agents --loop=cla
 - **In the API answer:** 62 of 62 judged tests, with no false alarms on 54 honest tests and 8 of 8 status-only tests caught.
 - **Together:** 140 of 140. That makes it safe to put in front of Done.
 
-**It does not show** that current Claude models usually write hollow tests. In conditions A to C they didn't. As healers restricted to tests, 1 of 30 did, and said so in its reply. Foreman caught it. Playwright's own healer skipped the failing test in 1 of 5 runs; Foreman now calls that HOLLOW. Hollow proofs still turn up in real work, for example:
+**It does not show** that current Claude models usually write hollow tests. In conditions A to C they didn't. As healers restricted to tests, 1 of 30 did, and said so in its reply. Foreman caught it. Playwright's own healer skipped the failing test in 2 of 10 runs (5 on each of two bugs); Foreman calls that HOLLOW. Hollow proofs still turn up in real work, for example:
 
 - tests that assert on API responses, mocks or internal state;
 - tests written before the UI existed;
