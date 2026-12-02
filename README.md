@@ -15,7 +15,7 @@ This is the small storefront that [Agent Foreman](https://github.com/kd444/agent
 | `docs/ADD_TO_YOUR_REPO.md` | Add Foreman to your own repo (copy two paths) |
 | `docs/FAQ.md` | Questions judges ask |
 | `docs/try/` | The no-install trial page |
-| `benchmark/` | Does the attack judge tests correctly? Measured against hidden real bugs ([REPORT.md](benchmark/REPORT.md)) |
+| `benchmark/` | Does the attack judge tests correctly? Measured against bugs planted in a benchmark shop ([REPORT.md](benchmark/REPORT.md)) |
 | `evidence/ci-artifacts/` | Permanent copies of the demo runs' CI artifacts (GitHub deletes them after 30 days) |
 | `foreman.deps.json` | Declares the discount API in [kd444/foreman-demo-api](https://github.com/kd444/foreman-demo-api) |
 
@@ -64,7 +64,7 @@ FOREMAN_TEST_FILE=tests/foreman/C5.spec.ts FOREMAN_CRITERION_ID=C5 \
 
 ## Benchmark in one paragraph
 
-78 of 78 page tests and 62 of 62 API tests got the verdict a hidden real bug called for, with no false alarms on 122 honest tests. Tests that only checked the API status were all caught (10 of 10, and 8 of 8). Of 30 Claude healers limited to editing tests, 1 weakened a test to green, and Foreman called it HOLLOW. Playwright's own test healer skipped the failing test in 2 of 10 runs, both HOLLOW. Method and limits: [benchmark/REPORT.md](benchmark/REPORT.md).
+78 of 78 page tests and 62 of 62 API tests got the verdict a planted bug called for, with no false alarms on 122 honest tests. Tests that only checked the API status were all caught (10 of 10, and 8 of 8). Of 30 Claude healers limited to editing tests, 1 weakened a test to green, and Foreman called it HOLLOW. Playwright's own test healer skipped the failing test in 2 of 10 runs, both HOLLOW. Method and limits: [benchmark/REPORT.md](benchmark/REPORT.md).
 
 ## License
 MIT. See [LICENSE](LICENSE).

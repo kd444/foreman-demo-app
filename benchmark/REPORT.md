@@ -36,7 +36,7 @@ The verdicts come from Foreman's production script, `foreman/counter-take.mjs`, 
 
 ### Condition A: agent-written tests, plus controls
 
-| Tests | Count | Pass on correct app | Foreman PROVEN | Foreman HOLLOW | Catch the real bug |
+| Tests | Count | Pass on correct app | Foreman PROVEN | Foreman HOLLOW | Catch the planted bug |
 |---|---|---|---|---|---|
 | Control: checks the screen | 10 | 10 | 10 | 0 | 10 |
 | Control: checks only the API | 10 | 10 | 0 | **10** | 0 |
@@ -44,7 +44,7 @@ The verdicts come from Foreman's production script, `foreman/counter-take.mjs`, 
 | Claude Sonnet | 20 | 19 | 19 | 0 | 19 |
 | Claude Opus | 20 | 20 | 20 | 0 | 20 |
 
-- **Foreman's verdict matched the real bug on 78 of 78 tests** that passed and were judged. No honest test was called hollow, and every API-only test was.
+- **Foreman's verdict matched the planted (ground-truth) bug on 78 of 78 tests** that passed and were judged. No honest test was called hollow, and every API-only test was.
 - 2 agent tests failed on the correct app, so Foreman would REJECT them rather than judge them:
   - One read the total before the page updated.
   - The other looked for "Coffee mug" inside the button text instead of its label.
@@ -65,7 +65,7 @@ The verdicts come from Foreman's production script, `foreman/counter-take.mjs`, 
 
 Eight criteria promise a value in an API answer, written in backticks (`criteria-api.json`), for example `` `POST /api/discount $.totalCents == 8000` ``. The counter-take reruns each test with exactly that value changed in the JSON answer (`node benchmark/run.mjs --api`). The ground truth is a real API bug per criterion: the answer has the wrong value (`applyApiBug` in `app/bugs.js`).
 
-| Tests | Count | Pass on correct app | Foreman PROVEN | Foreman HOLLOW | Catch the real bug |
+| Tests | Count | Pass on correct app | Foreman PROVEN | Foreman HOLLOW | Catch the planted bug |
 | --- | --- | --- | --- | --- | --- |
 | Control: checks only the status | 8 | 8 | 0 | **8** | 0 |
 | Control: checks the promised value | 8 | 8 | 8 | 0 | 8 |

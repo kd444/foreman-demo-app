@@ -102,8 +102,8 @@
 - The recorded run URLs in the guide are a shortcut, not the only path.
 
 **How is it scored that it works?**
-- The [Hollow Benchmark](../benchmark/REPORT.md) checks Foreman's verdicts against hidden real bugs.
-- **Results:** 140 of 140 judged tests matched the real bug (78 page, 62 API), with no false alarms on 122 honest tests. Healers: 1 of 30 Claude healers weakened a test, and Playwright's own healer skipped the test in 2 of 10 runs; Foreman caught all three.
+- The [Hollow Benchmark](../benchmark/REPORT.md) checks Foreman's verdicts against bugs planted in a benchmark shop.
+- **Results:** 140 of 140 judged tests matched the planted bug (78 page, 62 API), with no false alarms on 122 honest tests. Healers: 1 of 30 Claude healers weakened a test, and Playwright's own healer skipped the test in 2 of 10 runs; Foreman caught all three.
 
 **What permissions does it ask for, and which Forge modules does it use?**
 - Permissions, and why each is needed: [JUDGES.md](https://github.com/kd444/agent-foreman/blob/main/JUDGES.md#why-agent-foreman-asks-for-these-permissions).
