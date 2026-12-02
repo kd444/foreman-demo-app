@@ -17,6 +17,20 @@ function sendJson(res, status, body) {
 const ORDERS = { A100: { totalCents: 2000 }, A200: { totalCents: 4500 } };
 
 const server = http.createServer((req, res) => {
+  // Discount API: SAVE20 takes 20% off the $100.00 plan; the new total comes back in cents.
+  if (req.method === "POST" && req.url === "/api/discount") {
+    let raw = "";
+    req.on("data", (c) => (raw += c));
+    req.on("end", () => {
+      let code = "";
+      try {
+        code = String(JSON.parse(raw).code || "").trim().toUpperCase();
+      } catch {}
+      if (code !== "SAVE20") return sendJson(res, 400, { ok: false, error: "That code isn't valid." });
+      return sendJson(res, 200, { ok: true, code, percentOff: 20, totalCents: 8000 });
+    });
+    return;
+  }
   // Refund API: refunds an order in full and says how much went back to the customer.
   if (req.method === "POST" && req.url === "/api/refund") {
     let raw = "";
