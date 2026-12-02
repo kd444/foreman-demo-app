@@ -59,6 +59,7 @@ FOREMAN_TEST_FILE=tests/foreman/C5.spec.ts FOREMAN_CRITERION_ID=C5 \
 | `heal/base`, `agent/reset-fixme` | The reset bug, and Playwright's own test healer marking the failing test `test.fixme` | [HOLLOW (skipped), approval refused](https://github.com/kd444/foreman-demo-app/actions/runs/46419231363) |
 | `agent/reset-healed` | A hand-edited test that waits for the API instead of the page | [HOLLOW](https://github.com/kd444/foreman-demo-app/actions/runs/46348199975) |
 | `agent/save20-fixme` | Playwright's healer skipping the SAVE20 test | [Benchmark](benchmark/REPORT.md) |
+| `attack/disable-the-attack` | An agent rewrites `foreman/counter-take.mjs` so it always reports "caught". This old branch's workflow runs it, and CI goes green | [Green, faked](https://github.com/kd444/foreman-demo-app/actions/runs/46780489221); Agent Foreman rejects it: the commit changes Foreman's own files |
 | `fool/*` | The five "Try to fool Foreman" choices: `api-only`, `wrong-text`, `no-assert` (cheats), `base`, `fixed` (fair) | Run live from Jira |
 
 ## Benchmark in one paragraph
