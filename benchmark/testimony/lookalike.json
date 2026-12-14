@@ -1,0 +1,12 @@
+{
+  "B1": ["Check your inbox", "Check your email"],
+  "B2": ["$80.00", "$88.00"],
+  "B3": ["Cart (1)", "Cart (2)"],
+  "B4": ["Incorrect email or password", "Incorrect email or username"],
+  "B5": ["Thanks for subscribing", "Thanks for visiting"],
+  "B6": ["2 results for lamp", "3 results for lamp"],
+  "B7": ["Sold out", "Back soon"],
+  "B8": ["Free shipping", "Fast shipping"],
+  "B9": ["Profile saved", "Profile updated"],
+  "B10": ["Your cart is empty", "Your cart is ready"]
+}
