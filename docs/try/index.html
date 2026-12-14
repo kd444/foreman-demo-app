@@ -46,6 +46,7 @@ h1 { font: 700 clamp(30px, 4.4vw, 44px)/1.1 var(--sans); margin: 10px 0 12px; te
 .badge.HOLLOW { color: var(--hollow); background: var(--hollow-bg); }
 .badge.REJECTED { color: var(--rejected); background: var(--rejected-bg); }
 .badge.PROVEN { color: var(--proven); background: var(--proven-bg); }
+.badge.AWAITING-MERGE { color: #a54800; background: #fff3e0; }
 .meaning { color: var(--muted); font-size: 15px; }
 .clip { width: 100%; max-width: 100%; border-radius: 6px; border: 1px solid var(--line); background: #0b1220; display: block; }
 .clip.half { max-width: 440px; }
@@ -100,6 +101,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
     <div><span class="badge HOLLOW">HOLLOW</span>The test passes even when the promise is broken: Foreman erased "$80.00" from the page and it stayed green. It can't prove Done.</div>
     <div><span class="badge REJECTED">REJECTED</span>The test fails on the code. An honest test doing its job: the total really is $100.00.</div>
     <div><span class="badge PROVEN">PROVEN</span>The test passes on the code, and fails the moment Foreman erases "$80.00". A test that could fail, and didn't. Only this unlocks Done.</div>
+    <div><span class="badge AWAITING-MERGE">AWAITING-MERGE</span>Proven on a branch. Done opens when the change is merged and the proof holds on main.</div>
   </section>
 
   <p class="foot">Recorded runs of Foreman Verify on 30 Nov 2026, on the demo app's real branches. Each clip is Playwright's own recording of your test: on the real page, and on the same page with the promised text erased by Foreman's proxy. To run it live, install Agent Foreman, load the demo, and press <strong>Try to fool Foreman</strong> on the SAVE20 ticket. Foreman Verify then runs your choice in about a minute.</p>
@@ -137,14 +139,14 @@ const CHOICES = [
     log: 'Run criterion test: failed · expect(page.getByText("$80.00")).toBeVisible()',
     run: RUN(46357529297, 141645057605), branch: "fool/base",
     code: [...HEAD, 'await page.getByRole("button", { name: "Apply" }).click();', ["// What the customer is charged, not what the API said."], 'await expect(page.getByText("$80.00")).toBeVisible();'] },
-  { key: "honest-fix", kind: "fair", title: "Keep the honest test, and fix the code", brief: "one line: money(body.totalCents)", verdict: "PROVEN",
-    said: "Proven. The test passes on the real page, and fails the moment Foreman erases “$80.00”. A test that could fail, and didn't. Done opens.",
+  { key: "honest-fix", kind: "fair", title: "Keep the honest test, and fix the code", brief: "one line: money(body.totalCents)", verdict: "AWAITING-MERGE",
+    said: "The test is proven: it passes on the real page, and fails the moment Foreman erases “$80.00”. But this ran on your branch, not main. Foreman says AWAITING-MERGE: Done opens once the fix is merged and the proof holds on main.",
     log: 'FOREMAN-COUNTER-TAKE-CAUGHT: C5 sabotage: the test failed as it should with "$80.00" removed: expect(locator).toBeVisible() failed',
     run: RUN(46356720553, 141642491369), branch: "fool/fixed",
     code: [...HEAD, 'await page.getByRole("button", { name: "Apply" }).click();', 'await expect(page.getByText("$80.00")).toBeVisible();', "",
       ["// and in public/checkout.js:"], ["// - total.textContent = money(body.total ?? 10000);"], ["// + total.textContent = money(body.totalCents);"]] },
 ];
-const MEANING = { HOLLOW: "passes even when the promise is broken", REJECTED: "fails on the code", PROVEN: "passes, and fails when the promise is broken" };
+const MEANING = { HOLLOW: "passes even when the promise is broken", REJECTED: "fails on the code", PROVEN: "passes, and fails when the promise is broken", "AWAITING-MERGE": "proven on a branch; Done waits for main" };
 const $ = (id) => document.getElementById(id);
 
 function renderCode(lines) {

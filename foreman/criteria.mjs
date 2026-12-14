@@ -88,3 +88,18 @@ export function listCriterionTests(dir = "tests/foreman") {
     })
     .filter((t) => /^C\d+$/.test(t.id || "") && /^[0-9a-f]{64}$/.test(t.hash || ""));
 }
+
+/**
+ * The verdict when a criterion promises several values and Foreman broke each one on its own.
+ * Every promised value must be caught: a test that notices the refund but not the fee only
+ * proves half the promise, so one value that stayed green makes the whole test HOLLOW.
+ * outcomes: [{ label, kind: "caught" | "passed" | "error", skipped?, why? }]
+ */
+export function decideEveryValue(outcomes) {
+  const missed = outcomes.find((o) => o.kind === "passed");
+  if (missed) return { marker: "FOREMAN-HOLLOW", missed, skipped: outcomes.some((o) => o.skipped) };
+  const error = outcomes.find((o) => o.kind === "error");
+  if (error) return { marker: "FOREMAN-COUNTER-TAKE-ERROR", error };
+  if (outcomes.length && outcomes.every((o) => o.kind === "caught")) return { marker: "FOREMAN-COUNTER-TAKE-CAUGHT", caught: outcomes };
+  return { marker: "FOREMAN-COUNTER-TAKE-ERROR", error: { label: "", why: "no promised value was tested" } };
+}

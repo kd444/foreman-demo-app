@@ -16,6 +16,7 @@ import { spawn } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { startSabotageProxy } from "./sabotage-proxy.mjs";
+import { decideEveryValue } from "./criteria.mjs";
 
 const [mode, baseDir] = process.argv.slice(2);
 const file = process.env.FOREMAN_TEST_FILE;
@@ -104,15 +105,17 @@ if (mode === "sabotage") {
     else if (miss > 0) outcomes.push({ phrase, kind: "error", why: "the phrase was still visible after sabotage (for example split across tags)" });
     else outcomes.push({ phrase, kind: "passed" });
   }
-  const caught = outcomes.find((o) => o.kind === "caught");
-  if (caught) {
-    say("FOREMAN-COUNTER-TAKE-CAUGHT", `the test failed as it should with "${caught.phrase}" removed: ${caught.why}`);
+  // Every promised phrase must be caught on its own (criteria.mjs decideEveryValue).
+  const d = decideEveryValue(outcomes.map((o) => ({ ...o, label: `"${o.phrase}"` })));
+  if (d.marker === "FOREMAN-COUNTER-TAKE-CAUGHT") {
+    say("FOREMAN-COUNTER-TAKE-CAUGHT", `the test failed as it should with each promised phrase removed: ${d.caught.map((o) => `${o.label}: ${o.why}`).join("; ")}`);
     process.exit(0);
   }
-  const error = outcomes.find((o) => o.kind === "error");
-  if (error) fail("FOREMAN-COUNTER-TAKE-ERROR", `"${error.phrase}": ${error.why}`);
-  if (outcomes.some((o) => o.skipped)) fail("FOREMAN-HOLLOW", SKIPPED);
-  fail("FOREMAN-HOLLOW", "the test still passed with the criterion's promised text removed from the page");
+  if (d.marker === "FOREMAN-COUNTER-TAKE-ERROR") fail("FOREMAN-COUNTER-TAKE-ERROR", `${d.error.label}: ${d.error.why}`);
+  if (d.skipped) fail("FOREMAN-HOLLOW", SKIPPED);
+  fail("FOREMAN-HOLLOW", phrases.length > 1
+    ? `the test still passed with ${d.missed.label} removed from the page (it checks only part of the promise)`
+    : "the test still passed with the criterion's promised text removed from the page");
 }
 
 // API promises (criteria.mjs apiTargets): for each one on its own, rerun the test with the promised
@@ -149,15 +152,17 @@ if (mode === "api") {
     else if (r.stats.unexpected > 0) outcomes.push({ label, kind: "error", why: `the test failed before any assertion (${err})` });
     else outcomes.push({ label, kind: "passed" });
   }
-  const caught = outcomes.find((o) => o.kind === "caught");
-  if (caught) {
-    say("FOREMAN-COUNTER-TAKE-CAUGHT", `the test failed as it should with ${caught.label} changed to ${JSON.stringify(caught.to)}: ${caught.why}`);
+  // Every promised value must be caught on its own (criteria.mjs decideEveryValue).
+  const d = decideEveryValue(outcomes);
+  if (d.marker === "FOREMAN-COUNTER-TAKE-CAUGHT") {
+    say("FOREMAN-COUNTER-TAKE-CAUGHT", `the test failed as it should with each promised value changed: ${d.caught.map((o) => `${o.label} to ${JSON.stringify(o.to)}: ${o.why}`).join("; ")}`);
     process.exit(0);
   }
-  const error = outcomes.find((o) => o.kind === "error");
-  if (error) fail("FOREMAN-COUNTER-TAKE-ERROR", `${error.label}: ${error.why}`);
-  if (outcomes.some((o) => o.skipped)) fail("FOREMAN-HOLLOW", SKIPPED);
-  fail("FOREMAN-HOLLOW", "the test still passed with the API's promised value changed");
+  if (d.marker === "FOREMAN-COUNTER-TAKE-ERROR") fail("FOREMAN-COUNTER-TAKE-ERROR", `${d.error.label}: ${d.error.why}`);
+  if (d.skipped) fail("FOREMAN-HOLLOW", SKIPPED);
+  fail("FOREMAN-HOLLOW", targets.length > 1
+    ? `the test still passed with ${d.missed.label} changed (it checks only part of the promise)`
+    : "the test still passed with the API's promised value changed");
 }
 
 // mode === "base"
