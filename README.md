@@ -50,7 +50,7 @@ FOREMAN_TEST_FILE=tests/foreman/C5.spec.ts FOREMAN_CRITERION_ID=C5 \
 
 ## The demo branches and their runs
 
-This public copy holds `main` only. The branches and run links below are in the original development repo, which may not be public; the saved artifacts of the key runs are in [`evidence/ci-artifacts/`](evidence/ci-artifacts/README.md).
+Every branch below is in this repo, and each run link opens its real Foreman Verify run. The saved artifacts of the key runs are in [`evidence/ci-artifacts/`](evidence/ci-artifacts/README.md).
 
 | Branch | What it holds | Foreman Verify |
 | --- | --- | --- |
