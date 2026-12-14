@@ -5,7 +5,7 @@ Agent Foreman is a hackathon Forge app for Atlassian Codegeist 2026.
 ## What we process
 - Jira issue and project data needed for Done Contracts and evidence links.
 - No data is sent to an AI service. Verdicts come from GitHub Actions runs, read through GitHub's API.
-- GitHub Actions run metadata, logs and screenshot and video artifacts (for the Proof Reel) when you submit Foreman Verify evidence URLs.
+- GitHub Actions run metadata, logs and screenshot and video artifacts (for the Proof Replay) when you submit Foreman Verify evidence URLs.
 
 ## What we do not do
 - Sell personal data.
@@ -15,4 +15,4 @@ Agent Foreman is a hackathon Forge app for Atlassian Codegeist 2026.
 App state is stored in Atlassian Forge storage on the installing site. The only secret (the GitHub token used to read Foreman Verify runs) is a Forge encrypted environment variable set by the app developer. Installers never see it, and it is never written to Jira.
 
 ## Contact
-karkeradarshan98@gmail.com
+foreman-contact@example.com

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Foreman counter-take: tries to make a passing criterion test fail on purpose.
+// Foreman attack: tries to make a passing criterion test fail on purpose.
 //
 //   node foreman/counter-take.mjs sabotage   # same build, criterion text removed from the page
 //   node foreman/counter-take.mjs base <dir> # the code before the test existed (a checked-out worktree)
@@ -29,7 +29,7 @@ if (!file || !["sabotage", "api", "base"].includes(mode)) {
 const say = (tag, msg) => console.log(`${tag}: ${id} ${mode}: ${msg}`);
 const fail = (tag, msg) => {
   say(tag, msg);
-  // The base counter-take only reports; it never fails the job.
+  // The base-build attack only reports; it never fails the job.
   process.exit(mode === "base" ? 0 : 1);
 };
 

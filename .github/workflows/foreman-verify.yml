@@ -56,7 +56,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # Full history: the base counter-take needs the commit before the test was added.
+          # Full history: the base-build attack needs the commit before the test was added.
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
@@ -64,10 +64,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      # ffmpeg for the Proof Reel, installed in the background while the test and counter-takes
+      # ffmpeg for the Proof Replay clip, installed in the background while the test and attacks
       # run, so it never delays the verdict.
-      - name: Prepare Proof Reel
-        run: nohup sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core > "$RUNNER_TEMP/reel-deps.log" 2>&1 &
+      - name: Prepare Proof Replay
+        run: nohup sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core > "$RUNNER_TEMP/replay-deps.log" 2>&1 &
       # Services from other repos the checkout depends on (foreman.deps.json), started at their
       # current commit. The commits used are logged as FOREMAN-DEPENDS lines that Agent Foreman
       # stores with the proof, so a later change in those repos flags the proven criteria.
@@ -79,7 +79,7 @@ jobs:
       - name: Run criterion test
         id: test
         run: npx playwright test "$FOREMAN_TEST_FILE"
-      # Counter-takes: Foreman only trusts a passing test that can also fail. The sabotage step
+      # Attacks: Foreman only trusts a passing test that can also fail. The sabotage step
       # SUCCEEDS only when the test FAILS on an assertion with the promised text removed; it FAILS
       # (printing FOREMAN-HOLLOW) when the test still passes. The base step only reports.
       # Step names are read by the Agent Foreman Forge app; keep them in sync.
@@ -156,4 +156,4 @@ jobs:
             test-results/
             playwright-report/
             foreman-report/
-          retention-days: 30
+          retention-days: 90

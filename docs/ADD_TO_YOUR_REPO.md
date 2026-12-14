@@ -11,7 +11,7 @@ curl -sL https://github.com/kd444/foreman-demo-app/archive/refs/heads/main.tar.g
   | tar -xz --strip-components=1 foreman-demo-app-main/foreman foreman-demo-app-main/.github/workflows/foreman-verify.yml
 ```
 
-That gives you `foreman/` (the counter-takes, the sabotage proxy, the Proof Reel builder and `new-test.mjs`) and `.github/workflows/foreman-verify.yml`. Neither needs editing.
+That gives you `foreman/` (the attacks, the sabotage proxy, the Proof Replay builder and `new-test.mjs`) and `.github/workflows/foreman-verify.yml`. Neither needs editing.
 
 ## 2. Point Playwright at `tests/foreman`, and let Foreman reach your app
 
@@ -24,13 +24,13 @@ export default defineConfig({
   use: {
     baseURL: process.env.FOREMAN_BASE_URL || "http://localhost:5173", // your app's URL
     screenshot: "on",
-    video: "on", // for the Proof Reel
+    video: "on", // for the Proof Replay
   },
   webServer: { command: "npm run dev", url: "http://localhost:5173", reuseExistingServer: !process.env.CI },
 });
 ```
 
-`FOREMAN_BASE_URL` matters: the counter-takes re-run the same test through Foreman's proxy, which erases the promised text or changes the promised API value on the way to the browser. Your app is never changed.
+`FOREMAN_BASE_URL` matters: the attacks re-run the same test through Foreman's proxy, which erases the promised text or changes the promised API value on the way to the browser. Your app is never changed.
 
 If your app does not listen on `http://localhost:3000`, tell Foreman:
 

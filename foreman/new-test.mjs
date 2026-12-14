@@ -8,7 +8,7 @@
 //
 // The criterion text must match Jira's exactly (Foreman shows it, and the hash, in the panel).
 // Quote the text the user should see ('$80.00') or write an API promise in backticks
-// (`POST /api/refund $.refundedCents == 2000`): that is what the counter-takes erase or change.
+// (`POST /api/refund $.refundedCents == 2000`): that is what the attacks erase or change.
 // Until you replace it, the stub fails, so it can never pass by accident.
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";

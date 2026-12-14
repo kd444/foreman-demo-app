@@ -1,5 +1,7 @@
 # Agent Foreman demo app
 
+**We built and graded the benchmark ourselves; the bugs are planted.** Every number below comes from real runs.
+
 This is the small storefront that [Agent Foreman](https://github.com/kd444/agent-foreman) tests in its demo, with the **Foreman Verify** workflow that does the checking. Start at the [Agent Foreman README](https://github.com/kd444/agent-foreman#readme); the 10-minute walkthrough is [JUDGES.md](https://github.com/kd444/agent-foreman/blob/main/JUDGES.md).
 
 **Try it without installing:** [the trial page](https://kd444.github.io/foreman-demo-app/try/) plays the real recorded runs: pick how the coding agent cheats, and see Foreman's verdict.
@@ -11,17 +13,19 @@ This is the small storefront that [Agent Foreman](https://github.com/kd444/agent
 | `server.js`, `public/` | The storefront: a checkout with discount codes (`/checkout.html`) and a password reset (`/forgot-password.html`) |
 | `tests/foreman/` | One approved Playwright test per criterion. Each header carries the criterion's id and text hash |
 | `.github/workflows/foreman-verify.yml` | **Foreman Verify**: runs each criterion's test, then attacks it |
-| `foreman/` | The kit Foreman Verify runs: the attacks, the sabotage proxy, the Proof Reel builder, `new-test.mjs` |
+| `foreman/` | The kit Foreman Verify runs: the attacks, the sabotage proxy, the Proof Replay builder, `new-test.mjs` |
 | `docs/ADD_TO_YOUR_REPO.md` | Add Foreman to your own repo (copy two paths) |
 | `docs/FAQ.md` | Questions judges ask |
 | `docs/try/` | The no-install trial page |
 | `benchmark/` | Does the attack judge tests correctly? Measured against bugs planted in a benchmark shop ([REPORT.md](benchmark/REPORT.md)) |
-| `evidence/ci-artifacts/` | Permanent copies of the demo runs' CI artifacts (GitHub deletes them after 30 days) |
-| `foreman.deps.json` | Declares the discount API in [kd444/foreman-demo-api](https://github.com/kd444/foreman-demo-api) |
+| `evidence/ci-artifacts/` | Copies of the demo runs' CI artifacts, so they outlive GitHub's artifact retention ([index](evidence/ci-artifacts/README.md)) |
+| `foreman.deps.json` | Not in this copy. On the `split-api` branch it declares the discount API, which lives in its own repo |
 
 ## How Foreman Verify works
 
 One job per criterion, named `verify Cn criterion:<hash12>`. The hash ties the job to one exact version of the criterion's text.
+
+Step names are read by the Agent Foreman app, so they stay exactly as below.
 
 | Step | What it does |
 | --- | --- |
@@ -45,6 +49,8 @@ FOREMAN_TEST_FILE=tests/foreman/C5.spec.ts FOREMAN_CRITERION_ID=C5 \
 ```
 
 ## The demo branches and their runs
+
+This public copy holds `main` only. The branches and run links below are in the original development repo, which may not be public; the saved artifacts of the key runs are in [`evidence/ci-artifacts/`](evidence/ci-artifacts/README.md).
 
 | Branch | What it holds | Foreman Verify |
 | --- | --- | --- |

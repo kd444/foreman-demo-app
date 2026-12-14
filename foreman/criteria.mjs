@@ -29,7 +29,7 @@ export function parseHeader(source) {
 /**
  * The on-screen text a criterion promises: every quoted phrase in its text, e.g.
  * "the user sees 'Check your inbox' within 2 seconds" -> ["Check your inbox"].
- * The sabotage counter-take removes exactly these phrases from the page; a test that still
+ * The sabotage attack removes exactly these phrases from the page; a test that still
  * passes without them never checked what the criterion promised (HOLLOW).
  */
 export function sabotagePhrases(text) {
@@ -49,7 +49,7 @@ export function sabotagePhrases(text) {
 /**
  * API promises a criterion makes, written in backticks, for example
  *   `POST /api/refund $.refundedCents == 2000`
- * The mutated-response counter-take changes exactly that value in the API's JSON answer; a test
+ * The mutated-response attack changes exactly that value in the API's JSON answer; a test
  * that still passes never checked it (HOLLOW).
  */
 export function apiTargets(text) {

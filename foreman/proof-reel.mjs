@@ -1,15 +1,15 @@
 #!/usr/bin/env node
-// Proof Reel: one looping clip of what Foreman judged, for the Done Contract panel in Jira.
+// Proof Replay: one looping clip of what Foreman judged, for the Done Contract panel in Jira.
 // Left: the approved test on the real page. Right: the same test with the criterion's promised
-// text erased by the sabotage counter-take. Both are Playwright's own recordings from this job,
+// text erased by the sabotage attack. Both are Playwright's own recordings from this job,
 // slowed down, then held on the sharp final screenshot with the result under each side. It opens
-// on that verdict frame too, so a still of the reel already says what Foreman decided.
+// on that verdict frame too, so a still of the clip already says what Foreman decided.
 //
-// CI (after the counter-takes):   node foreman/proof-reel.mjs
+// CI (after the attacks):   node foreman/proof-reel.mjs
 //   reads FOREMAN_TEST_FILE, FOREMAN_SABOTAGE, FOREMAN_REAL_OUTCOME (success|failure) and
 //   FOREMAN_SABOTAGE_OUTCOME (success = test failed as it should | failure = HOLLOW | skipped).
 // Local (saved artifacts):        node foreman/proof-reel.mjs <dir with test-results/> <out.webp>
-// Never fails the job: a reel is a picture of the evidence, not evidence.
+// Never fails the job: the clip is a picture of the evidence, not evidence.
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, statSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -25,10 +25,10 @@ const sabOutcome = process.env.FOREMAN_SABOTAGE_OUTCOME || "skipped";
 const FONT = process.env.FOREMAN_REEL_FONT
   || ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/System/Library/Fonts/Supplemental/Arial Unicode.ttf"].find(existsSync);
 
-const SIDE_W = 420;   // each side's width in the reel
+const SIDE_W = 420;   // each side's width in the clip
 const SPEED = 0.6;    // play the recording at 60% speed
 const HOLD = 2.6;     // seconds on the final screenshot with the result
-const POSTER = 1;     // seconds of the verdict frame the reel opens on
+const POSTER = 1;     // seconds of the verdict frame the clip opens on
 const FPS = 8;
 
 const ff = (args) => execFileSync("ffmpeg", ["-v", "error", "-y", ...args], { stdio: ["ignore", "ignore", "pipe"] });
@@ -71,7 +71,7 @@ const contentBox = (png) => {
 };
 
 // Box around everything drawn on a plain light page (text, inputs, buttons), padded, at least
-// 360x220 so a short page still reads at reel size. Null when the page is mostly dark.
+// 360x220 so a short page still reads at clip size. Null when the page is mostly dark.
 const inkBox = (gray, W, H) => {
   let x0 = W, y0 = H, x1 = -1, y1 = -1;
   for (let y = 0; y < H; y += 1) for (let x = 0; x < W; x += 1) {
@@ -85,7 +85,7 @@ const inkBox = (gray, W, H) => {
   return { x, y, w, h, W, H };
 };
 
-const tmp = mkdtempSync(path.join(tmpdir(), "reel-"));
+const tmp = mkdtempSync(path.join(tmpdir(), "replay-"));
 const textFile = (name, text) => { const f = path.join(tmp, `${name}.txt`); writeFileSync(f, text); return f; };
 const esc = (p) => p.replace(/\\/g, "/").replace(/:/g, "\\:").replace(/'/g, "\\'");
 
@@ -115,10 +115,10 @@ const side = ({ name, src, box, playSec, header, result, good }) => {
 };
 
 try {
-  if (!FONT) throw new Error("no font found for the reel labels");
+  if (!FONT) throw new Error("no font found for the clip labels");
   const real = pieces(findDir(""));
   if (!real) throw new Error(`no recording of ${testId || "the test"} in ${root}/test-results`);
-  // The sabotage counter-take writes to counter-take-sabotage, or counter-take-sabotage-<n> (one per phrase).
+  // The sabotage attack writes to counter-take-sabotage, or counter-take-sabotage-<n> (one per phrase).
   const sabDirs = existsSync(path.join(root, "test-results")) ? readdirSync(path.join(root, "test-results")).filter((d) => /^counter-take-sabotage(-\d+)?$/.test(d)).sort() : [];
   const sab = sabOutcome === "success" || sabOutcome === "failure" ? sabDirs.map((d) => pieces(findDir(d))).find(Boolean) || null : null;
   const box = contentBox(real.shot);
@@ -139,8 +139,8 @@ try {
   mkdirSync(path.dirname(out), { recursive: true });
   const inputs = parts.flatMap((p) => ["-i", p.file]);
   const h = Math.max(...parts.map((p) => p.h));
-  // A HOLLOW reel shows two pages that look alike, because the test never looked at the promise.
-  // A caption under both says so, so the reel reads on its own.
+  // A HOLLOW clip shows two pages that look alike, because the test never looked at the promise.
+  // A caption under both says so, so the clip reads on its own.
   const hollow = Boolean(sab) && sabOutcome === "failure";
   const CAP = 40;
   const caption = phrase
@@ -153,15 +153,15 @@ try {
   const stack = parts.length === 2
     ? `[0:v]pad=${SIDE_W + 12}:${h}:0:0:color=0x0B1220[a];[1:v]pad=${SIDE_W}:${h}:0:0:color=0x0B1220[b];[a][b]hstack=inputs=2${capFilter}[s]`
     : `[0:v]pad=${SIDE_W}:${h}:0:0:color=0x0B1220${capFilter}[s]`;
-  // The first frame is the poster (what a still, a thumbnail or a slow load shows), so the reel opens
+  // The first frame is the poster (what a still, a thumbnail or a slow load shows), so the clip opens
   // on POSTER seconds of its own last frame, with both results, then plays and ends there again.
   const stacked = path.join(tmp, "stacked.mp4");
   ff([...inputs, "-filter_complex", stack, "-map", "[s]", "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p", stacked]);
   const total = playSec + HOLD;
   const reel = `[0:v]trim=start=${total - POSTER}:duration=${POSTER},setpts=PTS-STARTPTS[p];[0:v]setpts=PTS-STARTPTS[f];[p][f]concat=n=2:v=1[r]`;
   ff(["-i", stacked, "-filter_complex", reel, "-map", "[r]", "-c:v", "libwebp_anim", "-lossless", "0", "-q:v", "55", "-compression_level", "6", "-loop", "0", "-an", out]);
-  console.log(`Proof Reel: ${out} (${Math.round(statSync(out).size / 1024)} KB, ${parts.length === 2 ? "real page and sabotaged page" : "real page only"})`);
+  console.log(`Proof Replay: ${out} (${Math.round(statSync(out).size / 1024)} KB, ${parts.length === 2 ? "real page and sabotaged page" : "real page only"})`);
 } catch (e) {
   const detail = String(e.stderr || "").trim().split("\n").pop();
-  console.log(`Proof Reel skipped: ${String(e.message || e).split("\n")[0].slice(0, 200)}${detail ? ` (${detail.slice(0, 200)})` : ""}`);
+  console.log(`Proof Replay skipped: ${String(e.message || e).split("\n")[0].slice(0, 200)}${detail ? ` (${detail.slice(0, 200)})` : ""}`);
 }

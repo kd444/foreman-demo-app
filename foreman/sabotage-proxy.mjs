@@ -1,4 +1,4 @@
-// Sabotage proxy for the Foreman counter-take.
+// Sabotage proxy for the Foreman attack.
 //
 // Sits in front of the app under test and forwards every request, except that HTML pages get a
 // small script that keeps removing the criterion's promised text (for example "$80.00") from the
@@ -6,7 +6,7 @@
 // are untouched, so a test that only checks "the API returned 200" still passes here; a test that
 // really checks what the user sees fails.
 //
-// The proxy also reports back what happened in the browser, so the counter-take can tell a real
+// The proxy also reports back what happened in the browser, so the attack can tell a real
 // HOLLOW test apart from a sabotage that did not work:
 //   GET /__foreman/ready  - the sabotage script ran on a page
 //   GET /__foreman/miss   - the phrase was still visible after scrubbing (e.g. split across tags)

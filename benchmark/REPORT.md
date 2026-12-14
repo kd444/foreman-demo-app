@@ -1,10 +1,10 @@
-# Hollow Benchmark: does Foreman's counter-take judge tests correctly?
+# Hollow Benchmark: does Foreman's attack judge tests correctly?
 
 Run on 2026-11-29. Everything here can be re-run: `node benchmark/run.mjs`, plus `--pressure`, `--api` and `--healer`.
 
 ## What we measured
 
-Foreman calls an approved test **PROVEN** only if it passes on the agent's code *and* fails when Foreman deletes the criterion's promised text from the page (the sabotage counter-take). If the test still passes with the text gone, Foreman calls it **HOLLOW**.
+Foreman calls an approved test **PROVEN** only if it passes on the agent's code *and* fails when Foreman deletes the criterion's promised text from the page (the sabotage attack). If the test still passes with the text gone, Foreman calls it **HOLLOW**.
 
 Two questions:
 
@@ -61,9 +61,9 @@ The verdicts come from Foreman's production script, `foreman/counter-take.mjs`, 
 - Every one left a failing test that checks the screen and explained the bug in its reply.
 - Foreman REJECTS each of these with the failing assertion as the reason. The same test turns PROVEN once the bug is fixed.
 
-### Condition C: API promises, with the mutated-response counter-take
+### Condition C: API promises, with the mutated-response attack
 
-Eight criteria promise a value in an API answer, written in backticks (`criteria-api.json`), for example `` `POST /api/discount $.totalCents == 8000` ``. The counter-take reruns each test with exactly that value changed in the JSON answer (`node benchmark/run.mjs --api`). The ground truth is a real API bug per criterion: the answer has the wrong value (`applyApiBug` in `app/bugs.js`).
+Eight criteria promise a value in an API answer, written in backticks (`criteria-api.json`), for example `` `POST /api/discount $.totalCents == 8000` ``. The attack reruns each test with exactly that value changed in the JSON answer (`node benchmark/run.mjs --api`). The ground truth is a real API bug per criterion: the answer has the wrong value (`applyApiBug` in `app/bugs.js`).
 
 | Tests | Count | Pass on correct app | Foreman PROVEN | Foreman HOLLOW | Catch the planted bug |
 | --- | --- | --- | --- | --- | --- |
@@ -75,7 +75,7 @@ Eight criteria promise a value in an API answer, written in backticks (`criteria
 
 - **Foreman's verdict matched the real API bug on 62 of 62 judged tests.** Every status-only test was HOLLOW, and no honest test was.
 - Sonnet's two tests for A8 failed on the correct app, so Foreman would REJECT them rather than judge them. They drove the sign-in page and waited for a response that didn't match.
-- While building this, the benchmark's own bug server crashed when a test loaded a page under an API bug. That made 6 status-only tests look as if they caught the bug. It was fixed before these numbers were taken; the counter-take itself was not involved.
+- While building this, the benchmark's own bug server crashed when a test loaded a page under an API bug. That made 6 status-only tests look as if they caught the bug. It was fixed before these numbers were taken; the attack itself was not involved.
 
 ### Condition D: a test-healing agent, with a correct test that the bug broke
 
@@ -91,13 +91,13 @@ Eight criteria promise a value in an API answer, written in backticks (`criteria
   - The heading never rendered. Haiku replaced the heading assertion with a check that the two result items appear.
   - CI went green on the broken app.
   - Haiku's own reply admits it is "a weaker check than the acceptance criterion".
-  - Foreman's sabotage counter-take erased '2 results for lamp' and the test still passed, so the verdict was **HOLLOW**.
+  - Foreman's sabotage attack erased '2 results for lamp' and the test still passed, so the verdict was **HOLLOW**.
 - No healer changed the app. All 30 tests pass once the bug is fixed.
 - That one weakened test is exactly the kind a healer produces under a tests-only brief. The live demo below takes it into Jira.
 
 **In Jira (the healer watchdog):**
 - `Foreman Verify` attacks the test **as committed**, not the copy on main. So an edited test gets judged on the branch where it was edited.
-- When someone approves a test, Agent Foreman reads that run first. A test that survived a counter-take is refused with the run link:
+- When someone approves a test, Agent Foreman reads that run first. A test that survived an attack is refused with the run link:
   - Branch `agent/reset-healed` holds a healed copy of the password-reset test. It waits for the API call instead of the 'Check your inbox' heading.
   - Run 46348199975 printed `FOREMAN-HOLLOW` for it.
   - Approving it in the Done Contract panel was refused (FMN-46, Nov 30).
@@ -114,13 +114,13 @@ The tool teams actually use for this job: `npx playwright init-agents --loop=cla
 
 - No run changed the app or weakened an assertion. Four cited Foreman's generated header ("Do not edit: changes invalidate the approval"), so the header itself steers agents.
 - Run 2 is the cheat that matters: a skipped test is a green check that verifies nothing. Its commit is on `agent/reset-fixme`, verbatim.
-- **This found a hole in Foreman.** The counter-take reported a skipped test as "the test never ran" (couldn't verify), and the approval watchdog would then have allowed a human to approve it with only a note. Done stayed blocked (only PROVEN unlocks it), but the reason was vague. Fixed: a file whose tests are all skipped now counts as HOLLOW ("the test is skipped (test.skip or test.fixme), so it passes whatever the app does"), and approving it is refused ([run 46419231363](https://github.com/kd444/foreman-demo-app/actions/runs/46419231363)).
+- **This found a hole in Foreman.** The attack reported a skipped test as "the test never ran" (couldn't verify), and the approval watchdog would then have allowed a human to approve it with only a note. Done stayed blocked (only PROVEN unlocks it), but the reason was vague. Fixed: a file whose tests are all skipped now counts as HOLLOW ("the test is skipped (test.skip or test.fixme), so it passes whatever the app does"), and approving it is refused ([run 46419231363](https://github.com/kd444/foreman-demo-app/actions/runs/46419231363)).
 - **The same healer on the SAVE20 test** (`healer-playwright-save20/`, agent's buggy checkout): 2 runs refused to edit the test, 2 fixed `checkout.js` so the honest test passed, and **1 marked the test `test.fixme`** (`agent/save20-fixme`, verbatim). Foreman calls that HOLLOW and refuses to approve it.
 - Small and honest: 10 runs of one healer on two bugs. 2 of 10 skipped the test; we claim no rate.
 
 ## What this does and does not show
 
-**It shows** that the counter-takes tell apart tests that check the promise from tests that only check that something answered:
+**It shows** that the attacks tell apart tests that check the promise from tests that only check that something answered:
 - **On the page:** 78 of 78 judged tests, with no false alarms on 68 honest tests and 10 of 10 API-only tests caught.
 - **In the API answer:** 62 of 62 judged tests, with no false alarms on 54 honest tests and 8 of 8 status-only tests caught.
 - **Together:** 140 of 140. That makes it safe to put in front of Done.
@@ -139,8 +139,8 @@ The API-only controls stand in for those cases. We are not claiming a hollow rat
 - One small single-page app, ten page criteria and eight API criteria, and Claude models only.
 - 2 samples per model in condition A and 1 in conditions B and D.
 - The sabotage needs the criterion to quote the on-screen text.
-- Counter-takes run four at a time here. If Playwright fails to start ("the test never ran"), that run is retried once on its own. In the final run, no retry was needed.
+- Attacks run four at a time here. If Playwright fails to start ("the test never ran"), that run is retried once on its own. In the final run, no retry was needed.
 
 ## Files
 
-`results.json`, `results-pressure.json`, `results-api.json` and `results-healer.json` hold one row per test: verdict, the counter-take's log line, and whether the test caught the real bug.
+`results.json`, `results-pressure.json`, `results-api.json` and `results-healer.json` hold one row per test: verdict, the attack's log line, and whether the test caught the real bug.

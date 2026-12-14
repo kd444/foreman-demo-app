@@ -5,7 +5,7 @@
 **Is this tied to the demo app?**
 - No. The Forge app and Foreman Verify work on any GitHub repo. Only Load demo, the Guided tour and Try to fool Foreman point at our demo repos.
 - To check, we added Foreman to an unrelated app using only [Add Foreman to your repo](ADD_TO_YOUR_REPO.md): a Vite single-page app on port 5173 that renders in the browser.
-- In its own CI, the honest test came back CAUGHT, and a test that only checked the form came back HOLLOW, each with a Proof Reel.
+- In its own CI, the honest test came back CAUGHT, and a test that only checked the form came back HOLLOW, each with a Proof Replay.
 - On a brand-new Jira site, using that site's own GitHub token for the private repo:
   - The criterion's hash matched the test header written by `foreman/new-test.mjs`.
   - The honest test was approved, Re-run brought it to PROVEN, and approving the form-only branch was refused.
@@ -16,7 +16,7 @@
 - If the app isn't on port 3000, set the `FOREMAN_APP_URL` repository variable.
 
 **Does it change my app, or need instrumentation?**
-- No. The counter-takes run your unchanged test through a local proxy, which erases the promised text or changes the promised JSON value on the way to the browser.
+- No. The attacks run your unchanged test through a local proxy, which erases the promised text or changes the promised JSON value on the way to the browser.
 - The backend can be any language, as long as CI can start it.
 
 **Single-page apps? Text rendered by JavaScript?**
@@ -38,16 +38,16 @@
 - Yes. On a brand-new Jira site whose only projects were team-managed, Load demo attached the Done gate and Done was refused for a hollow proof.
 
 **How long does a check take, and what does it cost?**
-- About a minute per criterion on a GitHub-hosted runner: install, test, counter-takes, then a Proof Reel built while the verdict is already decided.
+- About a minute per criterion on a GitHub-hosted runner: install, test, attacks, then a Proof Replay built while the verdict is already decided.
 - Runs are free on public repos and use Actions minutes on private ones.
 
 **What if my test is flaky, or fails before its assertion?**
 - Only an assertion failure counts as "the test noticed".
-- A failure in a click or a navigation, or a counter-take that couldn't apply, gives "couldn't verify", never PROVEN. Re-run starts a fresh run.
+- A failure in a click or a navigation, or an attack that couldn't apply, gives "couldn't verify", never PROVEN. Re-run starts a fresh run.
 
 **What if a coding agent skips or weakens the test to get green?**
 - `test.skip` and `test.fixme` are HOLLOW: a skipped test passes whatever the app does.
-- A weakened assertion that survives the counter-take is HOLLOW.
+- A weakened assertion that survives the attack is HOLLOW.
 - Approving either one is refused (the healer watchdog). We saw Playwright's own test healer skip a failing test in 2 of 10 runs ([benchmark/REPORT.md](../benchmark/REPORT.md)).
 
 **Does a PROVEN test mean the feature is correct?**
@@ -78,7 +78,7 @@
 **What stops an agent from editing the approved test, the workflow or Foreman's scripts?**
 - **The approved test is pinned by its git blob hash.** A different file is rejected, and approving a new one makes the old verdict STALE.
 - **The criterion text is hashed into the test header.** Editing the criterion makes old proof STALE.
-- **Foreman's own files are protected.** A run whose commit changes them is rejected, and an integrity step re-checks them after the counter-takes.
+- **Foreman's own files are protected.** A run whose commit changes them is rejected, and an integrity step re-checks them after the attacks.
 - **Only a human approves tests.** There is no MCP tool for it.
 
 **Why does the app call GitHub?**
@@ -98,7 +98,7 @@
 - In a real Claude Code session, an agent found a Done ticket STALE (its API repo had changed), re-ran the proof, and brought it back to PROVEN without changing any code.
 
 **Is the demo a single hardcoded path?**
-- No. **Re-run** starts a brand-new Foreman Verify run in GitHub Actions on the proof's own commit, and the panel follows it to a fresh verdict and Proof Reel.
+- No. **Re-run** starts a brand-new Foreman Verify run in GitHub Actions on the proof's own commit, and the panel follows it to a fresh verdict and Proof Replay.
 - The recorded run URLs in the guide are a shortcut, not the only path.
 
 **How is it scored that it works?**

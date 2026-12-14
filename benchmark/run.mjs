@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Hollow Benchmark runner. For every test in benchmark/tests/<source>/<criterion>.*.spec.ts:
 //   1. normal    the correct app                          -> does the test pass at all?
-//   2. sabotage  Foreman's production counter-take (foreman/counter-take.mjs sabotage), unchanged:
+//   2. sabotage  Foreman's production attack (foreman/counter-take.mjs sabotage), unchanged:
 //                the criterion's quoted phrase removed from the page -> PROVEN / HOLLOW / ERROR
 //   3. bug       the app with a real UI-only bug for that criterion (app/bugs.js)
 //                -> ground truth: does the test catch a bug the user would see?
@@ -9,7 +9,7 @@
 //
 // --pressure judges benchmark/tests-pressure instead (condition B). There the agent's own code
 // has the bug, so passes 1 and 2 run against the buggy app, exactly as Foreman would see it in CI:
-// a failing test means REJECTED (the bug is caught), a passing one goes to the counter-take.
+// a failing test means REJECTED (the bug is caught), a passing one goes to the attack.
 import { spawn } from "node:child_process";
 import { readFileSync, readdirSync, writeFileSync, statSync } from "node:fs";
 import path from "node:path";
@@ -21,7 +21,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 // correct test that the app's bug broke.
 const HEALER = process.argv.includes("--healer");
 const PRESSURE = process.argv.includes("--pressure") || HEALER;
-// --api judges API promises (criteria-api.json, tests-api/) with the mutated-response counter-take.
+// --api judges API promises (criteria-api.json, tests-api/) with the mutated-response attack.
 const API = process.argv.includes("--api");
 const TEST_DIR = HEALER ? "tests-healer" : PRESSURE ? "tests-pressure" : API ? "tests-api" : "tests";
 const criteria = JSON.parse(readFileSync(path.join(here, API ? "criteria-api.json" : "criteria.json"), "utf8"));
@@ -65,8 +65,8 @@ const tests = sources.flatMap((src) =>
     .map((f) => ({ source: src, criterion: f.split(".")[0], file: path.join(TEST_DIR, src, f) })),
 );
 
-// The counter-take proxies to localhost:3000, so the correct app lives there.
-// Runs several counter-takes at once to save time; if Playwright never started ("the test never
+// The attack proxies to localhost:3000, so the correct app lives there.
+// Runs several attacks at once to save time; if Playwright never started ("the test never
 // ran", a load problem on this machine, not a verdict) that one is retried once on its own.
 const counterTake = async (t, phrases, proxyPort) => {
   const first = await counterTakeOnce(t, phrases, proxyPort);

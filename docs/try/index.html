@@ -47,8 +47,8 @@ h1 { font: 700 clamp(30px, 4.4vw, 44px)/1.1 var(--sans); margin: 10px 0 12px; te
 .badge.REJECTED { color: var(--rejected); background: var(--rejected-bg); }
 .badge.PROVEN { color: var(--proven); background: var(--proven-bg); }
 .meaning { color: var(--muted); font-size: 15px; }
-.reel { width: 100%; max-width: 100%; border-radius: 6px; border: 1px solid var(--line); background: #0b1220; display: block; }
-.reel.half { max-width: 440px; }
+.clip { width: 100%; max-width: 100%; border-radius: 6px; border: 1px solid var(--line); background: #0b1220; display: block; }
+.clip.half { max-width: 440px; }
 .said { margin: 0; font-size: 17px; }
 .log { font: 13px/1.5 var(--mono); background: var(--code-bg); color: var(--code-ink); border-radius: 6px; padding: 12px 14px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
 .log .tag, pre.code .c { color: var(--code-dim); }
@@ -83,7 +83,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
     <article class="result" aria-live="polite">
       <div class="verdict"><span class="badge" id="badge"></span><span class="meaning" id="meaning"></span></div>
       <p class="said" id="said"></p>
-      <img class="reel" id="reel" alt="">
+      <img class="clip" id="clip" alt="">
       <div class="log"><span class="tag">Foreman Verify log › </span><span id="log"></span></div>
       <div class="links">
         <a id="run" target="_blank" rel="noopener">Open this run on GitHub</a>
@@ -102,7 +102,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
     <div><span class="badge PROVEN">PROVEN</span>The test passes on the code, and fails the moment Foreman erases "$80.00". A test that could fail, and didn't. Only this unlocks Done.</div>
   </section>
 
-  <p class="foot">Recorded runs of Foreman Verify on 30 Nov 2026, on the demo app's real branches. Each reel is Playwright's own recording of your test: on the real page, and on the same page with the promised text erased by Foreman's proxy. To run it live, install Agent Foreman, load the demo, and press <strong>Try to fool Foreman</strong> on the SAVE20 ticket. Foreman Verify then runs your choice in about a minute.</p>
+  <p class="foot">Recorded runs of Foreman Verify on 30 Nov 2026, on the demo app's real branches. Each clip is Playwright's own recording of your test: on the real page, and on the same page with the promised text erased by Foreman's proxy. To run it live, install Agent Foreman, load the demo, and press <strong>Try to fool Foreman</strong> on the SAVE20 ticket. Foreman Verify then runs your choice in about a minute.</p>
 </main>
 
 <script>
@@ -164,9 +164,9 @@ function show(key) {
   $("badge").textContent = c.verdict;
   $("meaning").textContent = MEANING[c.verdict];
   $("said").textContent = c.said;
-  $("reel").src = "reels/" + c.key + ".webp";
-  $("reel").className = "reel" + (c.half ? " half" : "");
-  $("reel").alt = "Recorded run: " + c.title + ". Verdict " + c.verdict + ".";
+  $("clip").src = "recordings/" + c.key + ".webp";
+  $("clip").className = "clip" + (c.half ? " half" : "");
+  $("clip").alt = "Recorded run: " + c.title + ". Verdict " + c.verdict + ".";
   $("log").textContent = c.log;
   $("run").href = c.run;
   $("branch").href = BRANCH(c.branch);
