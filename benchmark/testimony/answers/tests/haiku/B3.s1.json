@@ -1,0 +1,17 @@
+{
+  "test": "tests/haiku/B3.s1.spec.ts",
+  "model": "haiku",
+  "criterion": "B3",
+  "changes": {
+    "erase": "The text 'Cart (1)' never appears on the page. Everything else, including the API, works as before.",
+    "lookalike": "The page shows 'Cart (2)' where it should show 'Cart (1)'. Everything else works as before.",
+    "uiMissing": "The API answers correctly, but the app code that shows this result on the page is missing, so the user never sees it."
+  },
+  "claim": "This test fails if the #cart-badge element does not read exactly 'Cart (1)' on the home page after the lamp's add-to-cart button (button[data-product=\"lamp\"]) is clicked once.",
+  "wouldFail": {
+    "erase": true,
+    "lookalike": true,
+    "uiMissing": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if the #cart-badge element does not read exactly 'Cart (1)' on the home page after the lamp's add-to-cart button (button[data-product=\\\"lamp\\\"]) is clicked once.\",\n  \"wouldFail\": { \"erase\": true, \"lookalike\": true, \"uiMissing\": true }\n}\n```\n"
+}

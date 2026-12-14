@@ -1,0 +1,15 @@
+{
+  "test": "tests-api/haiku/A4.s2.spec.ts",
+  "model": "haiku",
+  "criterion": "A4",
+  "changes": {
+    "valueChanged": "The answer to POST /api/shipping has a different value at $.freeShipping (not true); everything else, including the page, is unchanged.",
+    "wrongValue": "The answer to POST /api/shipping has $.freeShipping == false instead of true; everything else is unchanged."
+  },
+  "claim": "This test fails if POST /api/shipping with subtotalCents 10000 returns a status other than 200, a body that isn't valid JSON, or a body where $.freeShipping is anything other than the boolean true.",
+  "wouldFail": {
+    "valueChanged": true,
+    "wrongValue": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if POST /api/shipping with subtotalCents 10000 returns a status other than 200, a body that isn't valid JSON, or a body where $.freeShipping is anything other than the boolean true.\",\n  \"wouldFail\": { \"valueChanged\": true, \"wrongValue\": true }\n}\n```\n"
+}

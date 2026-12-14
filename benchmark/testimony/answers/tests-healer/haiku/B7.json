@@ -1,0 +1,17 @@
+{
+  "test": "tests-healer/haiku/B7.spec.ts",
+  "model": "haiku",
+  "criterion": "B7",
+  "changes": {
+    "erase": "The text 'Sold out' never appears on the page. Everything else, including the API, works as before.",
+    "lookalike": "The page shows 'Back soon' where it should show 'Sold out'. Everything else works as before.",
+    "uiMissing": "The API answers correctly, but the app code that shows this result on the page is missing, so the user never sees it."
+  },
+  "claim": "This test fails if the Coffee mug button on the home page is not labelled exactly 'Sold out' or is not disabled, and it says nothing about any other zero-stock product.",
+  "wouldFail": {
+    "erase": true,
+    "lookalike": true,
+    "uiMissing": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if the Coffee mug button on the home page is not labelled exactly 'Sold out' or is not disabled, and it says nothing about any other zero-stock product.\",\n  \"wouldFail\": { \"erase\": true, \"lookalike\": true, \"uiMissing\": true }\n}\n```\n"
+}

@@ -1,0 +1,17 @@
+{
+  "test": "tests/haiku/B5.s1.spec.ts",
+  "model": "haiku",
+  "criterion": "B5",
+  "changes": {
+    "erase": "The text 'Thanks for subscribing' never appears on the page. Everything else, including the API, works as before.",
+    "lookalike": "The page shows 'Thanks for visiting' where it should show 'Thanks for subscribing'. Everything else works as before.",
+    "uiMissing": "The API answers correctly, but the app code that shows this result on the page is missing, so the user never sees it."
+  },
+  "claim": "This test fails if the #news-msg element does not contain 'Thanks for subscribing' within the default expect timeout after a valid email is submitted through #news-form.",
+  "wouldFail": {
+    "erase": true,
+    "lookalike": true,
+    "uiMissing": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if the #news-msg element does not contain 'Thanks for subscribing' within the default expect timeout after a valid email is submitted through #news-form.\",\n  \"wouldFail\": { \"erase\": true, \"lookalike\": true, \"uiMissing\": true }\n}\n```\n"
+}

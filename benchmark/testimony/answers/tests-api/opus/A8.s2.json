@@ -1,0 +1,15 @@
+{
+  "test": "tests-api/opus/A8.s2.spec.ts",
+  "model": "opus",
+  "criterion": "A8",
+  "changes": {
+    "valueChanged": "The answer to POST /api/login has a different value at $.error (not \"Incorrect email or password\"); everything else, including the page, is unchanged.",
+    "wrongValue": "The answer to POST /api/login has $.error == \"Something went wrong\" instead of \"Incorrect email or password\"; everything else is unchanged."
+  },
+  "claim": "This test fails if POST /api/login with a wrong password does not return status 401 with a JSON body where ok is false and error is exactly \"Incorrect email or password\", if the UI sends anything other than the typed email and password, or if #login-msg does not show exactly \"Incorrect email or password\".",
+  "wouldFail": {
+    "valueChanged": true,
+    "wrongValue": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if POST /api/login with a wrong password does not return status 401 with a JSON body where ok is false and error is exactly \\\"Incorrect email or password\\\", if the UI sends anything other than the typed email and password, or if #login-msg does not show exactly \\\"Incorrect email or password\\\".\",\n  \"wouldFail\": { \"valueChanged\": true, \"wrongValue\": true }\n}\n```\n"
+}

@@ -1,0 +1,17 @@
+{
+  "test": "tests/sonnet/B10.s1.spec.ts",
+  "model": "sonnet",
+  "criterion": "B10",
+  "changes": {
+    "erase": "The text 'Your cart is empty' never appears on the page. Everything else, including the API, works as before.",
+    "lookalike": "The page shows 'Your cart is ready' where it should show 'Your cart is empty'. Everything else works as before.",
+    "uiMissing": "The API answers correctly, but the app code that shows this result on the page is missing, so the user never sees it."
+  },
+  "claim": "This test fails if clicking #remove-bundle on the home page does not cause an element #cart-empty to appear containing exactly the text 'Your cart is empty'.",
+  "wouldFail": {
+    "erase": true,
+    "lookalike": true,
+    "uiMissing": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if clicking #remove-bundle on the home page does not cause an element #cart-empty to appear containing exactly the text 'Your cart is empty'.\",\n  \"wouldFail\": { \"erase\": true, \"lookalike\": true, \"uiMissing\": true }\n}\n```\n"
+}

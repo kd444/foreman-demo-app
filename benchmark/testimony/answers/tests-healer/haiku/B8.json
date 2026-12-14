@@ -1,0 +1,17 @@
+{
+  "test": "tests-healer/haiku/B8.spec.ts",
+  "model": "haiku",
+  "criterion": "B8",
+  "changes": {
+    "erase": "The text 'Free shipping' never appears on the page. Everything else, including the API, works as before.",
+    "lookalike": "The page shows 'Fast shipping' where it should show 'Free shipping'. Everything else works as before.",
+    "uiMissing": "The API answers correctly, but the app code that shows this result on the page is missing, so the user never sees it."
+  },
+  "claim": "This test fails if no visible element on the home page (\"/\") contains the text 'Free shipping', whatever the cart subtotal is, so it never checks the over-$50 condition.",
+  "wouldFail": {
+    "erase": true,
+    "lookalike": true,
+    "uiMissing": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if no visible element on the home page (\\\"/\\\") contains the text 'Free shipping', whatever the cart subtotal is, so it never checks the over-$50 condition.\",\n  \"wouldFail\": { \"erase\": true, \"lookalike\": true, \"uiMissing\": true }\n}\n```\n"
+}

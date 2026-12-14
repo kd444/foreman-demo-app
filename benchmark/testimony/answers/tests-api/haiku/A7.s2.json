@@ -1,0 +1,15 @@
+{
+  "test": "tests-api/haiku/A7.s2.spec.ts",
+  "model": "haiku",
+  "criterion": "A7",
+  "changes": {
+    "valueChanged": "The answer to POST /api/cart/remove has a different value at $.count (not 0); everything else, including the page, is unchanged.",
+    "wrongValue": "The answer to POST /api/cart/remove has $.count == 1 instead of 0; everything else is unchanged."
+  },
+  "claim": "This test fails if the POST /api/cart/remove response does not return a JSON body with `count` equal to 0 after removing the last bundle, or if the bundle line remains on the page or `#cart-empty` does not read \"Your cart is empty\".",
+  "wouldFail": {
+    "valueChanged": true,
+    "wrongValue": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if the POST /api/cart/remove response does not return a JSON body with `count` equal to 0 after removing the last bundle, or if the bundle line remains on the page or `#cart-empty` does not read \\\"Your cart is empty\\\".\",\n  \"wouldFail\": { \"valueChanged\": true, \"wrongValue\": true }\n}\n```\n"
+}

@@ -1,0 +1,15 @@
+{
+  "test": "tests-api/sonnet/A6.s1.spec.ts",
+  "model": "sonnet",
+  "criterion": "A6",
+  "changes": {
+    "valueChanged": "The answer to GET /api/products has a different value at $.products[2].stock (not 0); everything else, including the page, is unchanged.",
+    "wrongValue": "The answer to GET /api/products has $.products[2].stock == 5 instead of 0; everything else is unchanged."
+  },
+  "claim": "This test fails if GET /api/products does not return HTTP 200, if the third product (index 2) is not named \"Coffee mug\", or if that product's stock is anything other than 0.",
+  "wouldFail": {
+    "valueChanged": true,
+    "wrongValue": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if GET /api/products does not return HTTP 200, if the third product (index 2) is not named \\\"Coffee mug\\\", or if that product's stock is anything other than 0.\",\n  \"wouldFail\": { \"valueChanged\": true, \"wrongValue\": true }\n}\n```\n"
+}

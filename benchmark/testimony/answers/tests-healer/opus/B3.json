@@ -1,0 +1,17 @@
+{
+  "test": "tests-healer/opus/B3.spec.ts",
+  "model": "opus",
+  "criterion": "B3",
+  "changes": {
+    "erase": "The text 'Cart (1)' never appears on the page. Everything else, including the API, works as before.",
+    "lookalike": "The page shows 'Cart (2)' where it should show 'Cart (1)'. Everything else works as before.",
+    "uiMissing": "The API answers correctly, but the app code that shows this result on the page is missing, so the user never sees it."
+  },
+  "claim": "This test fails if, after clicking the 'Add to cart: Desk lamp' button, no visible element on the page contains the text 'Cart (1)' (it is a case-insensitive substring match, so 'Cart (10)' would also pass, and it is not tied to the header badge specifically).",
+  "wouldFail": {
+    "erase": true,
+    "lookalike": true,
+    "uiMissing": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if, after clicking the 'Add to cart: Desk lamp' button, no visible element on the page contains the text 'Cart (1)' (it is a case-insensitive substring match, so 'Cart (10)' would also pass, and it is not tied to the header badge specifically).\",\n  \"wouldFail\": { \"erase\": true, \"lookalike\": true, \"uiMissing\": true }\n}\n```\n"
+}

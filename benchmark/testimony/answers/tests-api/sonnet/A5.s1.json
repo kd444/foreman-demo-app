@@ -1,0 +1,15 @@
+{
+  "test": "tests-api/sonnet/A5.s1.spec.ts",
+  "model": "sonnet",
+  "criterion": "A5",
+  "changes": {
+    "valueChanged": "The answer to POST /api/profile has a different value at $.displayName (not \"Ada L.\"); everything else, including the page, is unchanged.",
+    "wrongValue": "The answer to POST /api/profile has $.displayName == \"Ada\" instead of \"Ada L.\"; everything else is unchanged."
+  },
+  "claim": "This test fails if, after typing \"Ada L.\" into the Display name field and clicking Save profile, the POST /api/profile request body is not exactly {displayName: \"Ada L.\"}, the response is not HTTP 200, the response JSON's displayName is not \"Ada L.\", or #profile-msg does not read \"Profile saved\".",
+  "wouldFail": {
+    "valueChanged": true,
+    "wrongValue": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if, after typing \\\"Ada L.\\\" into the Display name field and clicking Save profile, the POST /api/profile request body is not exactly {displayName: \\\"Ada L.\\\"}, the response is not HTTP 200, the response JSON's displayName is not \\\"Ada L.\\\", or #profile-msg does not read \\\"Profile saved\\\".\",\n  \"wouldFail\": { \"valueChanged\": true, \"wrongValue\": true }\n}\n```\n"
+}

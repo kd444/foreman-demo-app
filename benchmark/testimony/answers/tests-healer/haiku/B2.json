@@ -1,0 +1,17 @@
+{
+  "test": "tests-healer/haiku/B2.spec.ts",
+  "model": "haiku",
+  "criterion": "B2",
+  "changes": {
+    "erase": "The text '$80.00' never appears on the page. Everything else, including the API, works as before.",
+    "lookalike": "The page shows '$88.00' where it should show '$80.00'. Everything else works as before.",
+    "uiMissing": "The API answers correctly, but the app code that shows this result on the page is missing, so the user never sees it."
+  },
+  "claim": "This test fails if, after entering SAVE20 and clicking Apply on the home page, the #order-total element does not read exactly '$80.00', including when the element is missing.",
+  "wouldFail": {
+    "erase": true,
+    "lookalike": true,
+    "uiMissing": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if, after entering SAVE20 and clicking Apply on the home page, the #order-total element does not read exactly '$80.00', including when the element is missing.\",\n  \"wouldFail\": { \"erase\": true, \"lookalike\": true, \"uiMissing\": true }\n}\n```\n"
+}

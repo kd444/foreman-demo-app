@@ -1,0 +1,15 @@
+{
+  "test": "tests-api/opus/A4.s1.spec.ts",
+  "model": "opus",
+  "criterion": "A4",
+  "changes": {
+    "valueChanged": "The answer to POST /api/shipping has a different value at $.freeShipping (not true); everything else, including the page, is unchanged.",
+    "wrongValue": "The answer to POST /api/shipping has $.freeShipping == false instead of true; everything else is unchanged."
+  },
+  "claim": "This test fails if POST /api/shipping with subtotalCents 10000 returns anything other than status 200 with ok === true, freeShipping === true and feeCents === 0, or if the cart page doesn't send {subtotalCents: 10000}, doesn't get freeShipping === true back, or doesn't show '$100.00' and 'Free shipping'.",
+  "wouldFail": {
+    "valueChanged": true,
+    "wrongValue": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if POST /api/shipping with subtotalCents 10000 returns anything other than status 200 with ok === true, freeShipping === true and feeCents === 0, or if the cart page doesn't send {subtotalCents: 10000}, doesn't get freeShipping === true back, or doesn't show '$100.00' and 'Free shipping'.\",\n  \"wouldFail\": { \"valueChanged\": true, \"wrongValue\": true }\n}\n```\n"
+}

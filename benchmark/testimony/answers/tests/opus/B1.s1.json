@@ -1,0 +1,17 @@
+{
+  "test": "tests/opus/B1.s1.spec.ts",
+  "model": "opus",
+  "criterion": "B1",
+  "changes": {
+    "erase": "The text 'Check your inbox' never appears on the page. Everything else, including the API, works as before.",
+    "lookalike": "The page shows 'Check your email' where it should show 'Check your inbox'. Everything else works as before.",
+    "uiMissing": "The API answers correctly, but the app code that shows this result on the page is missing, so the user never sees it."
+  },
+  "claim": "This test fails if, after a user enters 'user@example.com' into #reset-email on the page at '/' and clicks the #reset-form button, the #reset-msg element does not end up with exactly the text 'Check your inbox' (whitespace-normalized) within the expect timeout. Note that it never checks the API request, the 'valid email' handling beyond this one address, or that the form actually lives at '/'.",
+  "wouldFail": {
+    "erase": true,
+    "lookalike": true,
+    "uiMissing": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if, after a user enters 'user@example.com' into #reset-email on the page at '/' and clicks the #reset-form button, the #reset-msg element does not end up with exactly the text 'Check your inbox' (whitespace-normalized) within the expect timeout. Note that it never checks the API request, the 'valid email' handling beyond this one address, or that the form actually lives at '/'.\",\n  \"wouldFail\": { \"erase\": true, \"lookalike\": true, \"uiMissing\": true }\n}\n```\n"
+}

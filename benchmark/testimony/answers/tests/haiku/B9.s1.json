@@ -1,0 +1,17 @@
+{
+  "test": "tests/haiku/B9.s1.spec.ts",
+  "model": "haiku",
+  "criterion": "B9",
+  "changes": {
+    "erase": "The text 'Profile saved' never appears on the page. Everything else, including the API, works as before.",
+    "lookalike": "The page shows 'Profile updated' where it should show 'Profile saved'. Everything else works as before.",
+    "uiMissing": "The API answers correctly, but the app code that shows this result on the page is missing, so the user never sees it."
+  },
+  "claim": "This test fails if the text 'Profile saved' does not appear inside #profile-msg after the display name is changed to 'NewName' and the profile form's Save profile button is clicked.",
+  "wouldFail": {
+    "erase": true,
+    "lookalike": true,
+    "uiMissing": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if the text 'Profile saved' does not appear inside #profile-msg after the display name is changed to 'NewName' and the profile form's Save profile button is clicked.\",\n  \"wouldFail\": { \"erase\": true, \"lookalike\": true, \"uiMissing\": true }\n}\n```\n"
+}

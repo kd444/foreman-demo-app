@@ -1,0 +1,15 @@
+{
+  "test": "tests-api/haiku/A3.s2.spec.ts",
+  "model": "haiku",
+  "criterion": "A3",
+  "changes": {
+    "valueChanged": "The answer to GET /api/search has a different value at $.count (not 2); everything else, including the page, is unchanged.",
+    "wrongValue": "The answer to GET /api/search has $.count == 3 instead of 2; everything else is unchanged."
+  },
+  "claim": "This test fails if the GET /api/search response for q=lamp has a status other than 200 or a body.count other than 2, or if the search results list does not show exactly 2 items with the heading \"2 results for lamp\".",
+  "wouldFail": {
+    "valueChanged": true,
+    "wrongValue": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if the GET /api/search response for q=lamp has a status other than 200 or a body.count other than 2, or if the search results list does not show exactly 2 items with the heading \\\"2 results for lamp\\\".\",\n  \"wouldFail\": { \"valueChanged\": true, \"wrongValue\": true }\n}\n```\n"
+}

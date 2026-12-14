@@ -1,0 +1,15 @@
+{
+  "test": "tests-api/sonnet/A8.s2.spec.ts",
+  "model": "sonnet",
+  "criterion": "A8",
+  "changes": {
+    "valueChanged": "The answer to POST /api/login has a different value at $.error (not \"Incorrect email or password\"); everything else, including the page, is unchanged.",
+    "wrongValue": "The answer to POST /api/login has $.error == \"Something went wrong\" instead of \"Incorrect email or password\"; everything else is unchanged."
+  },
+  "claim": "This test fails if POST /api/login does not return status 401 with $.error exactly equal to \"Incorrect email or password\", or if the page's alert does not show exactly that text, or if a \"Welcome back\" message appears.",
+  "wouldFail": {
+    "valueChanged": true,
+    "wrongValue": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if POST /api/login does not return status 401 with $.error exactly equal to \\\"Incorrect email or password\\\", or if the page's alert does not show exactly that text, or if a \\\"Welcome back\\\" message appears.\",\n  \"wouldFail\": { \"valueChanged\": true, \"wrongValue\": true }\n}\n```\n"
+}

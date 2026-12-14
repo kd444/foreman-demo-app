@@ -1,0 +1,15 @@
+{
+  "test": "tests-api/haiku/A5.s1.spec.ts",
+  "model": "haiku",
+  "criterion": "A5",
+  "changes": {
+    "valueChanged": "The answer to POST /api/profile has a different value at $.displayName (not \"Ada L.\"); everything else, including the page, is unchanged.",
+    "wrongValue": "The answer to POST /api/profile has $.displayName == \"Ada\" instead of \"Ada L.\"; everything else is unchanged."
+  },
+  "claim": "This test fails if the POST /api/profile response is not HTTP 200, or if its body.displayName is anything other than exactly \"Ada L.\" (including \"Ada\"), or if no matching POST is made after filling \"Display name\" and clicking \"Save profile\".",
+  "wouldFail": {
+    "valueChanged": true,
+    "wrongValue": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if the POST /api/profile response is not HTTP 200, or if its body.displayName is anything other than exactly \\\"Ada L.\\\" (including \\\"Ada\\\"), or if no matching POST is made after filling \\\"Display name\\\" and clicking \\\"Save profile\\\".\",\n  \"wouldFail\": { \"valueChanged\": true, \"wrongValue\": true }\n}\n```\n"
+}

@@ -1,0 +1,15 @@
+{
+  "test": "tests-api/sonnet/A3.s1.spec.ts",
+  "model": "sonnet",
+  "criterion": "A3",
+  "changes": {
+    "valueChanged": "The answer to GET /api/search has a different value at $.count (not 2); everything else, including the page, is unchanged.",
+    "wrongValue": "The answer to GET /api/search has $.count == 3 instead of 2; everything else is unchanged."
+  },
+  "claim": "This test fails if GET /api/search?q=lamp returns a status other than 200, a $.count other than 2, or result ids other than floor-lamp and lamp, or if the search page does not show '2 results for lamp' with 'Desk lamp' and 'Floor lamp'.",
+  "wouldFail": {
+    "valueChanged": true,
+    "wrongValue": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if GET /api/search?q=lamp returns a status other than 200, a $.count other than 2, or result ids other than floor-lamp and lamp, or if the search page does not show '2 results for lamp' with 'Desk lamp' and 'Floor lamp'.\",\n  \"wouldFail\": { \"valueChanged\": true, \"wrongValue\": true }\n}\n```\n"
+}

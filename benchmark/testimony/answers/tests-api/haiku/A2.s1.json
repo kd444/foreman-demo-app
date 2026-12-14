@@ -1,0 +1,15 @@
+{
+  "test": "tests-api/haiku/A2.s1.spec.ts",
+  "model": "haiku",
+  "criterion": "A2",
+  "changes": {
+    "valueChanged": "The answer to POST /api/cart has a different value at $.count (not 1); everything else, including the page, is unchanged.",
+    "wrongValue": "The answer to POST /api/cart has $.count == 0 instead of 1; everything else is unchanged."
+  },
+  "claim": "This test fails if the first POST /api/cart response after clicking the lamp button on the home page has a status other than 200, or a JSON body whose count is anything other than 1.",
+  "wouldFail": {
+    "valueChanged": true,
+    "wrongValue": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if the first POST /api/cart response after clicking the lamp button on the home page has a status other than 200, or a JSON body whose count is anything other than 1.\",\n  \"wouldFail\": { \"valueChanged\": true, \"wrongValue\": true }\n}\n```\n"
+}

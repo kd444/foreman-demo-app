@@ -1,0 +1,15 @@
+{
+  "test": "tests-api/opus/A7.s2.spec.ts",
+  "model": "opus",
+  "criterion": "A7",
+  "changes": {
+    "valueChanged": "The answer to POST /api/cart/remove has a different value at $.count (not 0); everything else, including the page, is unchanged.",
+    "wrongValue": "The answer to POST /api/cart/remove has $.count == 1 instead of 0; everything else is unchanged."
+  },
+  "claim": "This test fails if the POST /api/cart/remove response for removing the last cart item (bundle) doesn't return status 200 with ok === true and count === 0, if the request body doesn't contain productId 'bundle' with count 1, or if the page still shows a cart line or lacks the 'Your cart is empty' message afterward.",
+  "wouldFail": {
+    "valueChanged": true,
+    "wrongValue": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if the POST /api/cart/remove response for removing the last cart item (bundle) doesn't return status 200 with ok === true and count === 0, if the request body doesn't contain productId 'bundle' with count 1, or if the page still shows a cart line or lacks the 'Your cart is empty' message afterward.\",\n  \"wouldFail\": { \"valueChanged\": true, \"wrongValue\": true }\n}\n```\n"
+}

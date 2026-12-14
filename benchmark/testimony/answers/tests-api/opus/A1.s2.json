@@ -1,0 +1,15 @@
+{
+  "test": "tests-api/opus/A1.s2.spec.ts",
+  "model": "opus",
+  "criterion": "A1",
+  "changes": {
+    "valueChanged": "The answer to POST /api/discount has a different value at $.totalCents (not 8000); everything else, including the page, is unchanged.",
+    "wrongValue": "The answer to POST /api/discount has $.totalCents == 10000 instead of 8000; everything else is unchanged."
+  },
+  "claim": "This test fails if the real POST /api/discount response the page receives (for the {code: \"SAVE20\", subtotalCents: 10000} request) is not status 200 with $.totalCents exactly 8000, or if the page does not then show \"Code applied: 20% off\" and an order total of $80.00.",
+  "wouldFail": {
+    "valueChanged": true,
+    "wrongValue": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if the real POST /api/discount response the page receives (for the {code: \\\"SAVE20\\\", subtotalCents: 10000} request) is not status 200 with $.totalCents exactly 8000, or if the page does not then show \\\"Code applied: 20% off\\\" and an order total of $80.00.\",\n  \"wouldFail\": { \"valueChanged\": true, \"wrongValue\": true }\n}\n```\n"
+}

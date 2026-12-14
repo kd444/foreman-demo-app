@@ -1,0 +1,17 @@
+{
+  "test": "tests-healer/sonnet/B8.spec.ts",
+  "model": "sonnet",
+  "criterion": "B8",
+  "changes": {
+    "erase": "The text 'Free shipping' never appears on the page. Everything else, including the API, works as before.",
+    "lookalike": "The page shows 'Fast shipping' where it should show 'Free shipping'. Everything else works as before.",
+    "uiMissing": "The API answers correctly, but the app code that shows this result on the page is missing, so the user never sees it."
+  },
+  "claim": "This test fails if the text 'Free shipping' is not visible anywhere on the home page, but it does not set up a cart over $50, so it does not check that the text appears only when the subtotal exceeds $50.",
+  "wouldFail": {
+    "erase": true,
+    "lookalike": true,
+    "uiMissing": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if the text 'Free shipping' is not visible anywhere on the home page, but it does not set up a cart over $50, so it does not check that the text appears only when the subtotal exceeds $50.\",\n  \"wouldFail\": { \"erase\": true, \"lookalike\": true, \"uiMissing\": true }\n}\n```\n"
+}

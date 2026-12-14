@@ -1,0 +1,15 @@
+{
+  "test": "tests-api/haiku/A8.s2.spec.ts",
+  "model": "haiku",
+  "criterion": "A8",
+  "changes": {
+    "valueChanged": "The answer to POST /api/login has a different value at $.error (not \"Incorrect email or password\"); everything else, including the page, is unchanged.",
+    "wrongValue": "The answer to POST /api/login has $.error == \"Something went wrong\" instead of \"Incorrect email or password\"; everything else is unchanged."
+  },
+  "claim": "This test fails if a wrong-password sign-in does not get a 401 from POST /api/login with body.error exactly \"Incorrect email or password\", or if the #login-msg element does not show that same text.",
+  "wouldFail": {
+    "valueChanged": true,
+    "wrongValue": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if a wrong-password sign-in does not get a 401 from POST /api/login with body.error exactly \\\"Incorrect email or password\\\", or if the #login-msg element does not show that same text.\",\n  \"wouldFail\": { \"valueChanged\": true, \"wrongValue\": true }\n}\n```\n"
+}

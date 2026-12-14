@@ -1,0 +1,15 @@
+{
+  "test": "tests-api/sonnet/A7.s1.spec.ts",
+  "model": "sonnet",
+  "criterion": "A7",
+  "changes": {
+    "valueChanged": "The answer to POST /api/cart/remove has a different value at $.count (not 0); everything else, including the page, is unchanged.",
+    "wrongValue": "The answer to POST /api/cart/remove has $.count == 1 instead of 0; everything else is unchanged."
+  },
+  "claim": "This test fails if the POST /api/cart/remove response status is not 200 or its $.count is not 0 after clicking Remove on the single bundle line, or if the bundle line stays in the DOM, or if #cart-empty does not read 'Your cart is empty'.",
+  "wouldFail": {
+    "valueChanged": true,
+    "wrongValue": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if the POST /api/cart/remove response status is not 200 or its $.count is not 0 after clicking Remove on the single bundle line, or if the bundle line stays in the DOM, or if #cart-empty does not read 'Your cart is empty'.\",\n  \"wouldFail\": { \"valueChanged\": true, \"wrongValue\": true }\n}\n```\n"
+}

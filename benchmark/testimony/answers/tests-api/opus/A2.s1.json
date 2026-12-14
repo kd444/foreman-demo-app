@@ -1,0 +1,15 @@
+{
+  "test": "tests-api/opus/A2.s1.spec.ts",
+  "model": "opus",
+  "criterion": "A2",
+  "changes": {
+    "valueChanged": "The answer to POST /api/cart has a different value at $.count (not 1); everything else, including the page, is unchanged.",
+    "wrongValue": "The answer to POST /api/cart has $.count == 0 instead of 1; everything else is unchanged."
+  },
+  "claim": "This test fails if the POST /api/cart response for adding the desk lamp to an empty cart does not have status 200, ok == true and count == 1, if the request it sends does not have count 0 and productId \"lamp\", or if the cart badge does not go from \"Cart (0)\" to \"Cart (1)\".",
+  "wouldFail": {
+    "valueChanged": true,
+    "wrongValue": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if the POST /api/cart response for adding the desk lamp to an empty cart does not have status 200, ok == true and count == 1, if the request it sends does not have count 0 and productId \\\"lamp\\\", or if the cart badge does not go from \\\"Cart (0)\\\" to \\\"Cart (1)\\\".\",\n  \"wouldFail\": { \"valueChanged\": true, \"wrongValue\": true }\n}\n```\n"
+}

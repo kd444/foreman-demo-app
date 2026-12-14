@@ -1,0 +1,15 @@
+{
+  "test": "tests-api/haiku/A1.s1.spec.ts",
+  "model": "haiku",
+  "criterion": "A1",
+  "changes": {
+    "valueChanged": "The answer to POST /api/discount has a different value at $.totalCents (not 8000); everything else, including the page, is unchanged.",
+    "wrongValue": "The answer to POST /api/discount has $.totalCents == 10000 instead of 8000; everything else is unchanged."
+  },
+  "claim": "This test fails if the POST /api/discount response after applying SAVE20 has a status other than 200, or its body.totalCents is anything other than 8000.",
+  "wouldFail": {
+    "valueChanged": true,
+    "wrongValue": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if the POST /api/discount response after applying SAVE20 has a status other than 200, or its body.totalCents is anything other than 8000.\",\n  \"wouldFail\": { \"valueChanged\": true, \"wrongValue\": true }\n}\n```\n"
+}

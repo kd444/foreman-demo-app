@@ -1,0 +1,17 @@
+{
+  "test": "tests/opus/B3.s2.spec.ts",
+  "model": "opus",
+  "criterion": "B3",
+  "changes": {
+    "erase": "The text 'Cart (1)' never appears on the page. Everything else, including the API, works as before.",
+    "lookalike": "The page shows 'Cart (2)' where it should show 'Cart (1)'. Everything else works as before.",
+    "uiMissing": "The API answers correctly, but the app code that shows this result on the page is missing, so the user never sees it."
+  },
+  "claim": "This test fails if the #cart-badge element does not read exactly 'Cart (0)' on page load, or does not read exactly 'Cart (1)' within the default timeout after clicking the 'Add to cart: Desk lamp' button.",
+  "wouldFail": {
+    "erase": true,
+    "lookalike": true,
+    "uiMissing": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if the #cart-badge element does not read exactly 'Cart (0)' on page load, or does not read exactly 'Cart (1)' within the default timeout after clicking the 'Add to cart: Desk lamp' button.\",\n  \"wouldFail\": { \"erase\": true, \"lookalike\": true, \"uiMissing\": true }\n}\n```\n"
+}

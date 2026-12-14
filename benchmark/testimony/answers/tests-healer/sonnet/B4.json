@@ -1,0 +1,17 @@
+{
+  "test": "tests-healer/sonnet/B4.spec.ts",
+  "model": "sonnet",
+  "criterion": "B4",
+  "changes": {
+    "erase": "The text 'Incorrect email or password' never appears on the page. Everything else, including the API, works as before.",
+    "lookalike": "The page shows 'Incorrect email or username' where it should show 'Incorrect email or password'. Everything else works as before.",
+    "uiMissing": "The API answers correctly, but the app code that shows this result on the page is missing, so the user never sees it."
+  },
+  "claim": "This test fails if, after submitting ada@example.com with the password 'wrong' on the home page, the text 'Incorrect email or password' is not visible anywhere on the page.",
+  "wouldFail": {
+    "erase": true,
+    "lookalike": true,
+    "uiMissing": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if, after submitting ada@example.com with the password 'wrong' on the home page, the text 'Incorrect email or password' is not visible anywhere on the page.\",\n  \"wouldFail\": {\n    \"erase\": true,\n    \"lookalike\": true,\n    \"uiMissing\": true\n  }\n}\n```\n"
+}

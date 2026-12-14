@@ -1,0 +1,15 @@
+{
+  "test": "tests-api/sonnet/A1.s2.spec.ts",
+  "model": "sonnet",
+  "criterion": "A1",
+  "changes": {
+    "valueChanged": "The answer to POST /api/discount has a different value at $.totalCents (not 8000); everything else, including the page, is unchanged.",
+    "wrongValue": "The answer to POST /api/discount has $.totalCents == 10000 instead of 8000; everything else is unchanged."
+  },
+  "claim": "This test fails if POST /api/discount does not respond with HTTP 200 and a JSON body whose totalCents is exactly 8000 after SAVE20 is applied to the $100.00 cart, or if the page does not show the message 'Code applied: 20% off' and a total of '$80.00'.",
+  "wouldFail": {
+    "valueChanged": true,
+    "wrongValue": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if POST /api/discount does not respond with HTTP 200 and a JSON body whose totalCents is exactly 8000 after SAVE20 is applied to the $100.00 cart, or if the page does not show the message 'Code applied: 20% off' and a total of '$80.00'.\",\n  \"wouldFail\": { \"valueChanged\": true, \"wrongValue\": true }\n}\n```\n"
+}

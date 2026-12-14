@@ -1,0 +1,17 @@
+{
+  "test": "tests-healer/sonnet/B5.spec.ts",
+  "model": "sonnet",
+  "criterion": "B5",
+  "changes": {
+    "erase": "The text 'Thanks for subscribing' never appears on the page. Everything else, including the API, works as before.",
+    "lookalike": "The page shows 'Thanks for visiting' where it should show 'Thanks for subscribing'. Everything else works as before.",
+    "uiMissing": "The API answers correctly, but the app code that shows this result on the page is missing, so the user never sees it."
+  },
+  "claim": "This test fails if, after filling the 'Newsletter email' field with a valid email and clicking 'Subscribe', the exact text 'Thanks for subscribing' (as a substring) is not visible on the page, regardless of whether the subscription was actually saved.",
+  "wouldFail": {
+    "erase": true,
+    "lookalike": true,
+    "uiMissing": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if, after filling the 'Newsletter email' field with a valid email and clicking 'Subscribe', the exact text 'Thanks for subscribing' (as a substring) is not visible on the page, regardless of whether the subscription was actually saved.\",\n  \"wouldFail\": { \"erase\": true, \"lookalike\": true, \"uiMissing\": true }\n}\n```\n"
+}

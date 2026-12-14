@@ -1,0 +1,15 @@
+{
+  "test": "tests-api/opus/A3.s2.spec.ts",
+  "model": "opus",
+  "criterion": "A3",
+  "changes": {
+    "valueChanged": "The answer to GET /api/search has a different value at $.count (not 2); everything else, including the page, is unchanged.",
+    "wrongValue": "The answer to GET /api/search has $.count == 3 instead of 2; everything else is unchanged."
+  },
+  "claim": "This test fails if the GET /api/search?q=lamp response is not 200, if its $.count is not exactly 2, if its $.results array does not have exactly 2 entries, or if the page does not show the heading '2 results for lamp' followed by exactly the items 'Desk lamp' and 'Floor lamp' in that order.",
+  "wouldFail": {
+    "valueChanged": true,
+    "wrongValue": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if the GET /api/search?q=lamp response is not 200, if its $.count is not exactly 2, if its $.results array does not have exactly 2 entries, or if the page does not show the heading '2 results for lamp' followed by exactly the items 'Desk lamp' and 'Floor lamp' in that order.\",\n  \"wouldFail\": { \"valueChanged\": true, \"wrongValue\": true }\n}\n```\n"
+}

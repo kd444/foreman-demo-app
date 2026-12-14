@@ -1,0 +1,15 @@
+{
+  "test": "tests-api/opus/A5.s1.spec.ts",
+  "model": "opus",
+  "criterion": "A5",
+  "changes": {
+    "valueChanged": "The answer to POST /api/profile has a different value at $.displayName (not \"Ada L.\"); everything else, including the page, is unchanged.",
+    "wrongValue": "The answer to POST /api/profile has $.displayName == \"Ada\" instead of \"Ada L.\"; everything else is unchanged."
+  },
+  "claim": "This test fails if the POST /api/profile response does not return status 200 with ok: true and displayName exactly \"Ada L.\", if the request body sent is not exactly {displayName: \"Ada L.\"}, or if #profile-msg does not show \"Profile saved\".",
+  "wouldFail": {
+    "valueChanged": true,
+    "wrongValue": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if the POST /api/profile response does not return status 200 with ok: true and displayName exactly \\\"Ada L.\\\", if the request body sent is not exactly {displayName: \\\"Ada L.\\\"}, or if #profile-msg does not show \\\"Profile saved\\\".\",\n  \"wouldFail\": { \"valueChanged\": true, \"wrongValue\": true }\n}\n```\n"
+}

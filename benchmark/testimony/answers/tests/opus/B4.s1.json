@@ -1,0 +1,17 @@
+{
+  "test": "tests/opus/B4.s1.spec.ts",
+  "model": "opus",
+  "criterion": "B4",
+  "changes": {
+    "erase": "The text 'Incorrect email or password' never appears on the page. Everything else, including the API, works as before.",
+    "lookalike": "The page shows 'Incorrect email or username' where it should show 'Incorrect email or password'. Everything else works as before.",
+    "uiMissing": "The API answers correctly, but the app code that shows this result on the page is missing, so the user never sees it."
+  },
+  "claim": "This test fails if, after a sign-in attempt with a wrong password, the #login-msg element does not show exactly the text 'Incorrect email or password' (whitespace normalized) within the expect timeout.",
+  "wouldFail": {
+    "erase": true,
+    "lookalike": true,
+    "uiMissing": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if, after a sign-in attempt with a wrong password, the #login-msg element does not show exactly the text 'Incorrect email or password' (whitespace normalized) within the expect timeout.\",\n  \"wouldFail\": { \"erase\": true, \"lookalike\": true, \"uiMissing\": true }\n}\n```\n"
+}

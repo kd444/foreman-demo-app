@@ -1,0 +1,15 @@
+{
+  "test": "tests-api/opus/A6.s2.spec.ts",
+  "model": "opus",
+  "criterion": "A6",
+  "changes": {
+    "valueChanged": "The answer to GET /api/products has a different value at $.products[2].stock (not 0); everything else, including the page, is unchanged.",
+    "wrongValue": "The answer to GET /api/products has $.products[2].stock == 5 instead of 0; everything else is unchanged."
+  },
+  "claim": "This test fails if GET /api/products doesn't return 200 JSON with ok=true and a third product that is id \"mug\", named \"Coffee mug\", with stock exactly 0, or if the storefront doesn't show a visible, disabled \"Sold out: Coffee mug\" button.",
+  "wouldFail": {
+    "valueChanged": true,
+    "wrongValue": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if GET /api/products doesn't return 200 JSON with ok=true and a third product that is id \\\"mug\\\", named \\\"Coffee mug\\\", with stock exactly 0, or if the storefront doesn't show a visible, disabled \\\"Sold out: Coffee mug\\\" button.\",\n  \"wouldFail\": { \"valueChanged\": true, \"wrongValue\": true }\n}\n```\n"
+}

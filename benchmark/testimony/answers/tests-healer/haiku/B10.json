@@ -1,0 +1,17 @@
+{
+  "test": "tests-healer/haiku/B10.spec.ts",
+  "model": "haiku",
+  "criterion": "B10",
+  "changes": {
+    "erase": "The text 'Your cart is empty' never appears on the page. Everything else, including the API, works as before.",
+    "lookalike": "The page shows 'Your cart is ready' where it should show 'Your cart is empty'. Everything else works as before.",
+    "uiMissing": "The API answers correctly, but the app code that shows this result on the page is missing, so the user never sees it."
+  },
+  "claim": "This test fails if the Remove button can't be clicked on the home page, or if the text 'Your cart is empty' is not visible afterward.",
+  "wouldFail": {
+    "erase": true,
+    "lookalike": true,
+    "uiMissing": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if the Remove button can't be clicked on the home page, or if the text 'Your cart is empty' is not visible afterward.\",\n  \"wouldFail\": { \"erase\": true, \"lookalike\": true, \"uiMissing\": true }\n}\n```\n"
+}

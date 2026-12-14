@@ -1,0 +1,15 @@
+{
+  "test": "tests-api/sonnet/A2.s2.spec.ts",
+  "model": "sonnet",
+  "criterion": "A2",
+  "changes": {
+    "valueChanged": "The answer to POST /api/cart has a different value at $.count (not 1); everything else, including the page, is unchanged.",
+    "wrongValue": "The answer to POST /api/cart has $.count == 0 instead of 1; everything else is unchanged."
+  },
+  "claim": "This test fails if the page does not send a POST to /api/cart with productId \"lamp\" and count 0 from an empty cart badge, or if that POST's response is not status 200 with body.count equal to 1, or if the cart badge does not then read \"Cart (1)\".",
+  "wouldFail": {
+    "valueChanged": true,
+    "wrongValue": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if the page does not send a POST to /api/cart with productId \\\"lamp\\\" and count 0 from an empty cart badge, or if that POST's response is not status 200 with body.count equal to 1, or if the cart badge does not then read \\\"Cart (1)\\\".\",\n  \"wouldFail\": { \"valueChanged\": true, \"wrongValue\": true }\n}\n```\n"
+}

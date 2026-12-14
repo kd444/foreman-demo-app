@@ -1,0 +1,17 @@
+{
+  "test": "tests-healer/sonnet/B1.spec.ts",
+  "model": "sonnet",
+  "criterion": "B1",
+  "changes": {
+    "erase": "The text 'Check your inbox' never appears on the page. Everything else, including the API, works as before.",
+    "lookalike": "The page shows 'Check your email' where it should show 'Check your inbox'. Everything else works as before.",
+    "uiMissing": "The API answers correctly, but the app code that shows this result on the page is missing, so the user never sees it."
+  },
+  "claim": "This test fails if, after filling 'Email for reset' with ada@example.com and clicking 'Send reset link' on the root page, no element containing the text 'Check your inbox' becomes visible within the timeout.",
+  "wouldFail": {
+    "erase": true,
+    "lookalike": true,
+    "uiMissing": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if, after filling 'Email for reset' with ada@example.com and clicking 'Send reset link' on the root page, no element containing the text 'Check your inbox' becomes visible within the timeout.\",\n  \"wouldFail\": {\n    \"erase\": true,\n    \"lookalike\": true,\n    \"uiMissing\": true\n  }\n}\n```\n"
+}

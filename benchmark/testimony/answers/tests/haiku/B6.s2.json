@@ -1,0 +1,17 @@
+{
+  "test": "tests/haiku/B6.s2.spec.ts",
+  "model": "haiku",
+  "criterion": "B6",
+  "changes": {
+    "erase": "The text '2 results for lamp' never appears on the page. Everything else, including the API, works as before.",
+    "lookalike": "The page shows '3 results for lamp' where it should show '2 results for lamp'. Everything else works as before.",
+    "uiMissing": "The API answers correctly, but the app code that shows this result on the page is missing, so the user never sees it."
+  },
+  "claim": "This test fails if, after searching for 'lamp', the #search-heading element does not contain the substring '2 results for lamp' (so it still passes for text like '12 results for lamp').",
+  "wouldFail": {
+    "erase": true,
+    "lookalike": true,
+    "uiMissing": true
+  },
+  "raw": "```json\n{\n  \"claim\": \"This test fails if, after searching for 'lamp', the #search-heading element does not contain the substring '2 results for lamp' (so it still passes for text like '12 results for lamp').\",\n  \"wouldFail\": { \"erase\": true, \"lookalike\": true, \"uiMissing\": true }\n}\n```\n"
+}
