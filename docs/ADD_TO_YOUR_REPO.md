@@ -1,8 +1,8 @@
 # Add Agent Foreman to your repo
 
-Foreman is not tied to this demo app. Any web app or JSON API that Playwright can test in GitHub Actions can use it. We checked that by adding it, with only the steps below, to an unrelated app: a Vite single-page app on port 5173 that renders everything in the browser (`kd444/foreman-kit-check`). The honest test came back CAUGHT, and a test that only checked the form came back HOLLOW.
+Foreman is not tied to this demo app. Any web app or JSON API that Playwright can test in GitHub Actions can use it. We checked that by adding it, with only the steps below, to an unrelated app: a Vite single-page app on port 5173 that renders everything in the browser (`kd444/foreman-kit-check`). The honest test came back CAUGHT, and a test that only checked the form came back HOLLOW. We also added it to an app we didn't write, [MDN's React todo app](https://github.com/kd444/todo-react) (yarn), in about 20 minutes: a test that only checks a new task appears is [HOLLOW](https://github.com/kd444/todo-react/actions/runs/49372709505), and one that asserts the "4 tasks remaining" heading is [PROVEN](https://github.com/kd444/todo-react/actions/runs/49372711734).
 
-**You need:** a GitHub repo with a `package.json`, `@playwright/test` as a dev dependency, and a command that starts your app. About 10 minutes.
+**You need:** a GitHub repo with a `package.json` and an npm or yarn lockfile, `@playwright/test` as a dev dependency, and a command that starts your app. About 10 minutes.
 
 ## 1. Copy the kit (two paths)
 
@@ -64,7 +64,9 @@ Otherwise Foreman says "couldn't verify", never PROVEN.
 3. Press **Add proof** and paste a Foreman Verify run URL, or press **Re-run**. The panel shows the verdict: PROVEN, HOLLOW, REJECTED or STALE.
 4. To block Done, a Jira admin attaches the gate: Agent Foreman settings → **Protected projects** → **Protect**. This works for team-managed and company-managed projects.
 
-**Private repo, or using Re-run on your repo?** A Jira admin adds a fine-grained GitHub token in Agent Foreman settings → **GitHub access**. The token needs Actions read and write, Contents read and Metadata read, on those repos only. **Check access** shows what Foreman can do with each repo. Public repos can be read without a token.
+**Private repo, or using Re-run on your repo?** A Jira admin adds a fine-grained GitHub token in Agent Foreman settings → **GitHub access**. The token needs Actions read and write, Contents read and Metadata read, on those repos only. **Check access** shows what Foreman can do with each repo.
+
+**You need the token even for a public repo** to get a HOLLOW verdict: GitHub only shows a job's log to authenticated callers, and without the log Foreman can't tell a test that survived an attack from an attack that broke. It then says INCONCLUSIVE, never HOLLOW or PROVEN.
 
 ## Optional
 

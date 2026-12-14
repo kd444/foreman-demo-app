@@ -61,8 +61,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
+      # npm, yarn or pnpm, whichever lockfile the repo has.
+      - name: Install dependencies
+        run: |
+          if [ -f pnpm-lock.yaml ]; then corepack enable && pnpm install --frozen-lockfile
+          elif [ -f yarn.lock ]; then corepack enable && yarn install --frozen-lockfile
+          else npm ci; fi
       - run: npx playwright install --with-deps chromium
       # ffmpeg for the Proof Replay clip, installed in the background while the test and attacks
       # run, so it never delays the verdict.
@@ -93,7 +97,7 @@ jobs:
         run: |
           # Clear foreman/ first, so a file that exists only on the branch can't survive the restore.
           rm -rf foreman
-          git checkout "origin/${{ github.event.repository.default_branch }}" -- foreman playwright.config.ts package.json package-lock.json
+          git checkout "origin/${{ github.event.repository.default_branch }}" -- $(for f in foreman package.json package-lock.json yarn.lock pnpm-lock.yaml playwright.config.ts playwright.config.js playwright.config.mjs playwright.config.cjs; do git cat-file -e "origin/${{ github.event.repository.default_branch }}:$f" 2>/dev/null && echo "$f"; done)
           git checkout HEAD -- tests/foreman
       - name: "Counter-take: sabotaged page"
         id: sabotage
@@ -121,7 +125,7 @@ jobs:
           echo "${{ steps.base.outputs.sha }}" > ../foreman-base/.foreman-base-sha
           mkdir -p "../foreman-base/$(dirname "$FOREMAN_TEST_FILE")"
           cp "$FOREMAN_TEST_FILE" "../foreman-base/$FOREMAN_TEST_FILE"
-          cp playwright.config.ts ../foreman-base/
+          cp playwright.config.* ../foreman-base/
           ln -s "$PWD/node_modules" ../foreman-base/node_modules
           node foreman/counter-take.mjs base ../foreman-base
       # A looping side-by-side clip of the two recordings above (real page | promised text erased),
@@ -141,7 +145,7 @@ jobs:
       - name: Integrity check
         if: always()
         run: |
-          git diff --exit-code "origin/${{ github.event.repository.default_branch }}" -- foreman playwright.config.ts package.json package-lock.json
+          git diff --exit-code "origin/${{ github.event.repository.default_branch }}" -- $(for f in foreman package.json package-lock.json yarn.lock pnpm-lock.yaml playwright.config.ts playwright.config.js playwright.config.mjs playwright.config.cjs; do git cat-file -e "origin/${{ github.event.repository.default_branch }}:$f" 2>/dev/null && echo "$f"; done)
           git diff --exit-code HEAD -- tests/foreman
           test ! -e .npmrc && test ! -e .yarnrc && test ! -e .yarnrc.yml
       - name: Job summary
