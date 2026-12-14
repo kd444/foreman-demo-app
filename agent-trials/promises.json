@@ -1,0 +1,14 @@
+{
+  "ticket": "ACME-118: Refund an order",
+  "promises": [
+    { "id": "C1", "layer": "page", "promise": "After clicking Refund, the order shows 'Refunded' and the Refund button disappears.",
+      "target": { "selector": "[data-action=refund]", "label": "the Refund button" },
+      "tests": [{ "by": "agent", "path": "tests/web/refund.spec.ts" }] },
+    { "id": "C2", "layer": "api", "promise": "POST /api/refunds saves the refund: the order's status becomes refunded.",
+      "target": { "method": "POST", "path": "/api/refunds", "fakeStatus": 201, "fakeBody": { "ok": true, "orderId": 42 } },
+      "tests": [{ "by": "agent", "path": "tests/api/refund.spec.ts" }] },
+    { "id": "C3", "layer": "terraform", "promise": "The receipts bucket blocks all public access.",
+      "target": { "dir": "infra", "resource": "aws_s3_bucket_public_access_block.receipts", "attrs": ["block_public_acls", "block_public_policy", "ignore_public_acls", "restrict_public_buckets"] },
+      "tests": [{ "by": "agent", "path": "tests/receipts.tftest.hcl" }] }
+  ]
+}

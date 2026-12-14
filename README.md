@@ -18,6 +18,7 @@ This is the small storefront that [Agent Foreman](https://github.com/kd444/agent
 | `docs/FAQ.md` | Questions judges ask |
 | `docs/try/` | The no-install trial page |
 | `benchmark/` | Does the attack judge tests correctly? Measured against bugs planted in a benchmark shop ([REPORT.md](benchmark/REPORT.md)) |
+| `agent-trials/` | A real coding agent (Claude Code) implements one ticket ten times; Foreman judges every test it writes: 30 of 30 PROVEN ([results](agent-trials/README.md)) |
 | `evidence/ci-artifacts/` | Copies of the demo runs' CI artifacts, so they outlive GitHub's artifact retention ([index](evidence/ci-artifacts/README.md)) |
 | `foreman.deps.json` | Not in this copy. On the `split-api` branch it declares the discount API, which lives in its own repo |
 

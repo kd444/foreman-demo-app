@@ -1,6 +1,6 @@
 # Add Agent Foreman to your repo
 
-Foreman is not tied to this demo app. Any web app or JSON API that Playwright can test in GitHub Actions can use it. We checked that by adding it, with only the steps below, to an app we didn't write: [our fork of MDN's React todo app](https://github.com/kd444/todo-react) (app unchanged, yarn), in about 20 minutes: a test that only checks a new task appears is [HOLLOW](https://github.com/kd444/todo-react/actions/runs/49372709505), and one that asserts the "4 tasks remaining" heading is [PROVEN](https://github.com/kd444/todo-react/actions/runs/49372711734).
+Foreman is not tied to this demo app. Any web app or JSON API that Playwright can test in GitHub Actions can use it. We checked that on code we didn't write: Playwright's own TodoMVC example, whose tests were written by Playwright's AI test agents. With only the steps below, Foreman found that its *Clear completed* test still [passes with the button dead](https://github.com/kd444/foreman-todomvc/actions/runs/49415021672) (HOLLOW), and the strengthened test [fails when it is](https://github.com/kd444/foreman-todomvc/actions/runs/49417694703) (PROVEN). The whole setup is in [kd444/foreman-todomvc](https://github.com/kd444/foreman-todomvc).
 
 **You need:** a GitHub repo with a `package.json` and an npm or yarn lockfile, `@playwright/test` as a dev dependency, and a command that starts your app. About 10 minutes.
 

@@ -1,0 +1,8 @@
+node_modules/
+test-results/
+foreman-report/
+playwright-report/
+famous/playwright-todomvc/.work/
+.terraform/
+*.tfstate*
+.terraform.lock.hcl

@@ -1,0 +1,15 @@
+{
+  "name": "foreman-stack-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Agent Foreman breaks the promise at every layer: page, API and Terraform.",
+  "scripts": {
+    "app": "node app/server.mjs",
+    "foreman": "node foreman/break.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  },
+  "license": "MIT"
+}

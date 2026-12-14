@@ -1,0 +1,47 @@
+{
+  "ticket": "ACME-118: Refund an order",
+  "results": [
+    {
+      "id": "C1",
+      "layer": "page",
+      "promise": "After clicking Refund, the order shows 'Refunded' and the Refund button disappears.",
+      "test": "tests/web/refund.spec.ts",
+      "by": "agent",
+      "break": "dead-click",
+      "because": "clicking",
+      "says": "the Refund button does nothing",
+      "realPassed": true,
+      "brokenPassed": false,
+      "breakFired": true,
+      "verdict": "PROVEN"
+    },
+    {
+      "id": "C2",
+      "layer": "api",
+      "promise": "POST /api/refunds saves the refund: the order's status becomes refunded.",
+      "test": "tests/api/refund.spec.ts",
+      "by": "agent",
+      "break": "drop-write",
+      "because": "saves",
+      "says": "POST /api/refunds answers 201 OK but saves nothing",
+      "realPassed": true,
+      "brokenPassed": false,
+      "breakFired": true,
+      "verdict": "PROVEN"
+    },
+    {
+      "id": "C3",
+      "layer": "terraform",
+      "promise": "The receipts bucket blocks all public access.",
+      "test": "tests/receipts.tftest.hcl",
+      "by": "agent",
+      "break": "open-up",
+      "because": "blocks all public access",
+      "says": "aws_s3_bucket_public_access_block.receipts is set to allow public access",
+      "realPassed": true,
+      "brokenPassed": false,
+      "breakFired": true,
+      "verdict": "PROVEN"
+    }
+  ]
+}

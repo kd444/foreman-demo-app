@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Acme Orders</title>
+<style>
+body{font:16px system-ui,sans-serif;background:#f4f5f7;margin:0;padding:48px}
+.card{max-width:440px;margin:auto;background:#fff;border-radius:10px;padding:28px;box-shadow:0 1px 3px #0002}
+h1{margin:0 0 18px;font-size:26px}.row{display:flex;justify-content:space-between;margin:8px 0}
+.status{font-weight:700}.refunded{color:#1f845a}button{margin-top:18px;width:100%;padding:10px;border:0;border-radius:6px;background:#0c66e4;color:#fff;font-size:15px;cursor:pointer}
+</style></head>
+<body>
+<div class="card">
+  <h1>Order #<span id="id"></span></h1>
+  <div class="row"><span id="item"></span><span id="amount"></span></div>
+  <div class="row"><span>Status</span><span class="status" id="status"></span></div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const show = (o) => {
+  $("id").textContent = o.id; $("item").textContent = o.item;
+  $("amount").textContent = "$" + (o.amountCents / 100).toFixed(2);
+  $("status").textContent = o.status === "refunded" ? "Refunded" : "Paid";
+  $("status").className = "status " + o.status;
+};
+const load = () => fetch("/api/orders/42").then((r) => r.json()).then(show);
+load();
+</script>
+</body></html>

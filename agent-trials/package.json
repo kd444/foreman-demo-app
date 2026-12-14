@@ -1,0 +1,8 @@
+{
+  "name": "foreman-agent-trials",
+  "private": true,
+  "type": "module",
+  "description": "A real coding agent implements one ticket ten times; Foreman breaks each promise and re-runs the agent's own tests.",
+  "devDependencies": { "@playwright/test": "1.65.1" },
+  "license": "MIT"
+}
