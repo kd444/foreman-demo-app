@@ -2,7 +2,7 @@
 
 Foreman is not tied to this demo app. Any web app or JSON API that Playwright can test in GitHub Actions can use it. We checked that on code we didn't write: Playwright's own TodoMVC example, whose tests were written by Playwright's AI test agents. With only the steps below, Foreman found that its *Clear completed* test still [passes with the button dead](https://github.com/kd444/foreman-todomvc/actions/runs/49415021672) (HOLLOW), and the strengthened test [fails when it is](https://github.com/kd444/foreman-todomvc/actions/runs/49417694703) (PROVEN). The whole setup is in [kd444/foreman-todomvc](https://github.com/kd444/foreman-todomvc).
 
-**You need:** a GitHub repo with a `package.json` and an npm or yarn lockfile, `@playwright/test` as a dev dependency, and a command that starts your app. About 10 minutes.
+**You need:** a GitHub repo with a `package.json` and an npm, yarn or pnpm lockfile, `@playwright/test` as a dev dependency, and a command that starts your app; and a Jira Cloud site where you are an admin, with [Agent Foreman installed](https://github.com/kd444/agent-foreman/blob/main/JUDGES.md#install). About 15 minutes.
 
 ## 1. Copy the kit (two paths)
 
@@ -11,7 +11,7 @@ curl -sL https://github.com/kd444/foreman-demo-app/archive/refs/heads/main.tar.g
   | tar -xz --strip-components=1 foreman-demo-app-main/foreman foreman-demo-app-main/.github/workflows/foreman-verify.yml
 ```
 
-That gives you `foreman/` (the attacks, the sabotage proxy, the Proof Replay builder and `new-test.mjs`) and `.github/workflows/foreman-verify.yml`. Neither needs editing.
+That gives you `foreman/` (the attacks, the sabotage proxy, the Proof Replay builder and `new-test.mjs`) and `.github/workflows/foreman-verify.yml`. Neither needs editing. Merge them to your default branch first: every Foreman Verify run restores and checks Foreman's files against it.
 
 ## 2. Point Playwright at `tests/foreman`, and let Foreman reach your app
 
@@ -59,10 +59,11 @@ Otherwise Foreman says "couldn't verify", never PROVEN.
 
 ## 4. Connect it in Jira
 
-1. On the work item, open the **Done Contract** panel. Add the criterion with the proof rule **Green GitHub Actions run**.
-2. Press **Approve test** and enter your repo, test path and branch. Foreman pins that exact file, and refuses it if Foreman Verify already showed it can't fail.
-3. Press **Add proof** and paste a Foreman Verify run URL, or press **Re-run**. The panel shows the verdict: PROVEN, HOLLOW, REJECTED or STALE.
-4. To block Done, a Jira admin attaches the gate: Agent Foreman settings → **Protected projects** → **Protect**. This works for team-managed and company-managed projects.
+1. A Jira admin adds a GitHub token first (see below). Without it, even a public repo gets INCONCLUSIVE, never HOLLOW or PROVEN.
+2. On the work item, open the **Done Contract** panel. Add the criterion with the proof rule **Green GitHub Actions run**.
+3. Press **Approve test** and enter your repo, test path and branch. Foreman pins that exact file, and refuses it if Foreman Verify already showed it can't fail.
+4. Press **Add proof** and paste a Foreman Verify run URL, or press **Re-run**. The panel shows the verdict: PROVEN, HOLLOW, REJECTED or STALE.
+5. To block Done, a Jira admin attaches the gate: Agent Foreman settings → **Protected projects** → **Protect**. This works for team-managed and company-managed projects.
 
 **Private repo, or using Re-run on your repo?** A Jira admin adds a fine-grained GitHub token in Agent Foreman settings → **GitHub access**. The token needs Actions read and write, Contents read and Metadata read, on those repos only. **Check access** shows what Foreman can do with each repo.
 
@@ -71,4 +72,4 @@ Otherwise Foreman says "couldn't verify", never PROVEN.
 ## Optional
 
 - **API in another repo:** declare it in `foreman.deps.json`. Foreman Verify starts it at its current commit, and the proof goes STALE when that repo changes.
-- **Agents:** turn on the Agent Foreman MCP tools (see JUDGES.md). Coding agents can then ask "is this ready, and why not?", and can never approve a test.
+- **Agents:** turn on the Agent Foreman MCP tools (see [Agents over MCP](https://github.com/kd444/agent-foreman/blob/main/docs/JUDGES-MORE.md#agents-over-mcp-and-other-routes-to-done)). Coding agents can then ask "is this ready, and why not?", and can never approve a test.

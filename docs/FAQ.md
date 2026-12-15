@@ -4,7 +4,7 @@
 
 **Is this tied to the demo app?**
 - No. The Forge app and Foreman Verify work on any GitHub repo. Only Load demo, the Guided tour and Try to fool Foreman point at our demo repos.
-- To check, we added Foreman to an unrelated app using only [Add Foreman to your repo](ADD_TO_YOUR_REPO.md): a Vite single-page app on port 5173 that renders in the browser.
+- To check, we added Foreman to an unrelated app using only [Add Foreman to your repo](ADD_TO_YOUR_REPO.md): a single-page app on port 5173 that renders in the browser.
 - In its own CI, the honest test came back CAUGHT, and a test that only checked the form came back HOLLOW, each with a Proof Replay.
 - On a brand-new Jira site, using that site's own GitHub token for the private repo:
   - The criterion's hash matched the test header written by `foreman/new-test.mjs`.
@@ -21,12 +21,12 @@
 
 **Single-page apps? Text rendered by JavaScript?**
 - Yes. The proxy injects a script that keeps erasing the phrase as the page renders.
-- The Vite check renders everything in the browser.
+- That check renders everything in the browser.
 - Text drawn into a canvas or an image can't be erased. Foreman then reports "couldn't verify", never PROVEN.
 
 **Only Playwright and GitHub Actions?**
 - Today, yes. The idea (re-run the approved test with the promise broken at the boundary) doesn't depend on either, but the kit and the verifier read Playwright results from GitHub Actions.
-- Cypress, GitLab CI and Bitbucket Pipelines are not supported yet.
+- Cypress and Bitbucket Pipelines are on the roadmap; other CI systems are not supported.
 
 **Private repos? Whose GitHub token is it?**
 - Public repos can be read without a token.
@@ -107,4 +107,4 @@
 
 **What permissions does it ask for, and which Forge modules does it use?**
 - Permissions, and why each is needed: [JUDGES.md](https://github.com/kd444/agent-foreman/blob/main/JUDGES.md#why-agent-foreman-asks-for-these-permissions).
-- Modules: [README](https://github.com/kd444/agent-foreman#forge-modules).
+- Modules: [README](https://github.com/kd444/agent-foreman/blob/main/docs/ARCHITECTURE.md#forge-modules).

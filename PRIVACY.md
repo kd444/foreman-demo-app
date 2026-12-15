@@ -12,7 +12,7 @@ Agent Foreman is a hackathon Forge app for Atlassian Codegeist 2026.
 - Use judge or customer data for marketing.
 
 ## Storage
-App state is stored in Atlassian Forge storage on the installing site. The only secret (the GitHub token used to read Foreman Verify runs) is a Forge encrypted environment variable set by the app developer. Installers never see it, and it is never written to Jira.
+App state is stored in Atlassian Forge storage on the installing site. The only secret (the GitHub token used to read Foreman Verify runs) is a Forge encrypted environment variable set by the app developer. Installers never see it, and it is never written to Jira. A Jira admin may also store their own GitHub token for their site; it is kept as an encrypted Forge secret and only sent to api.github.com.
 
 ## Contact
-foreman-contact@example.com
+Open an issue at https://github.com/kd444/agent-foreman/issues
