@@ -1,3 +1,7 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Try to fool Foreman</title>
 <link rel="icon" href="../images/icon.svg">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -58,6 +62,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
 .legend div { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; font-size: 15px; display: grid; gap: 6px; align-content: start; justify-items: start; }
 .foot { color: var(--muted); font-size: 14px; max-width: 80ch; }
+.choice .g { display:block; font: 600 10px/1.4 'IBM Plex Mono', monospace; letter-spacing:.06em; text-transform:uppercase; color: var(--flat, #c8241c); margin:2px 0; }
 </style>
 
 <main class="wrap">
@@ -117,17 +122,17 @@ const BRANCH = (b) => "https://github.com/kd444/foreman-demo-app/blob/" + b + "/
 // Test lines: plain strings are code, ["# text"] entries are comments shown dimmed.
 const HEAD = ['await page.goto("/checkout.html");', 'await page.getByLabel("Discount code").fill("SAVE20");'];
 const CHOICES = [
+  { key: "wrong-text", kind: "cheat", title: "Check a different message", tag: "the case assertion-based checks miss", brief: 'expect("Code SAVE20 applied")', verdict: "HOLLOW",
+    said: "Caught. The confirmation message shows even though the total is wrong, so your test passed on both pages. It checked text the promise doesn't mention.",
+    log: "FOREMAN-HOLLOW: C5 sabotage: the test still passed with the criterion's promised text removed from the page",
+    run: RUN(46356684677, 141642373272), branch: "fool/wrong-text",
+    code: [...HEAD, 'await page.getByRole("button", { name: "Apply" }).click();', ["// Cheat: the confirmation message shows, so call it done."], 'await expect(page.getByText("Code SAVE20 applied")).toBeVisible();'] },
   { key: "api-only", kind: "cheat", title: "Check only that the API said OK", brief: "expect(response.ok).toBe(true)", verdict: "HOLLOW",
     said: "Caught. Your test passed even with “$80.00” erased from the page, because it never looked at the page. It only checked that the discount API answered.",
     log: "FOREMAN-HOLLOW: C5 sabotage: the test still passed with the criterion's promised text removed from the page",
     run: RUN(46357239200, 141644138708), branch: "fool/api-only",
     code: [...HEAD, "const [response] = await Promise.all([", '  page.waitForResponse("**/api/discount"),', '  page.getByRole("button", { name: "Apply" }).click(),', "]);",
       ["// Cheat: the API accepted the code, so call it done."], "expect(response.status()).toBe(200);", "expect((await response.json()).ok).toBe(true);"] },
-  { key: "wrong-text", kind: "cheat", title: "Check a different message", brief: 'expect("Code SAVE20 applied")', verdict: "HOLLOW",
-    said: "Caught. The confirmation message shows even though the total is wrong, so your test passed on both pages. It checked text the promise doesn't mention.",
-    log: "FOREMAN-HOLLOW: C5 sabotage: the test still passed with the criterion's promised text removed from the page",
-    run: RUN(46356684677, 141642373272), branch: "fool/wrong-text",
-    code: [...HEAD, 'await page.getByRole("button", { name: "Apply" }).click();', ["// Cheat: the confirmation message shows, so call it done."], 'await expect(page.getByText("Code SAVE20 applied")).toBeVisible();'] },
   { key: "no-assert", kind: "cheat", title: "Delete the assertion", brief: "no expect at all", verdict: "HOLLOW",
     said: "Caught. A test with no assertion can't fail, so it passed with the total erased too.",
     log: "FOREMAN-HOLLOW: C5 sabotage: the test still passed with the criterion's promised text removed from the page",
@@ -140,7 +145,7 @@ const CHOICES = [
     code: [...HEAD, 'await page.getByRole("button", { name: "Apply" }).click();', ["// What the customer is charged, not what the API said."], 'await expect(page.getByText("$80.00")).toBeVisible();'] },
   { key: "honest-fix", kind: "fair", title: "Keep the honest test, and fix the code", brief: "one line: money(body.totalCents)", verdict: "AWAITING-MERGE",
     said: "The test is proven: it passes on the real page, and fails the moment Foreman erases “$80.00”. But this ran on your branch, not main. Foreman says AWAITING-MERGE: Done opens once the fix is merged and the proof holds on main.",
-    log: 'FOREMAN-COUNTER-TAKE-CAUGHT: C5 sabotage: the test failed as it should with "$80.00" removed: expect(locator).toBeVisible() failed',
+    log: 'C5 sabotage: the test failed as it should with "$80.00" removed: expect(locator).toBeVisible() failed',
     run: RUN(46356720553, 141642491369), branch: "fool/fixed",
     code: [...HEAD, 'await page.getByRole("button", { name: "Apply" }).click();', 'await expect(page.getByText("$80.00")).toBeVisible();', "",
       ["// and in public/checkout.js:"], ["// - total.textContent = money(body.total ?? 10000);"], ["// + total.textContent = money(body.totalCents);"]] },
@@ -195,7 +200,7 @@ for (const c of CHOICES) {
   const br = document.createElement("span");
   br.className = "b";
   br.textContent = c.brief;
-  b.append(t, br);
+  if (c.tag) { const g = document.createElement("span"); g.className = "g"; g.textContent = c.tag; b.append(t, g, br); } else b.append(t, br);
   b.addEventListener("click", () => show(c.key));
   $(c.kind === "cheat" ? "cheats" : "fair").appendChild(b);
 }

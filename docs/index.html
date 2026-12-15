@@ -140,9 +140,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <section class="hero">
   <div>
     <div class="eyebrow">A Forge app for Jira · Playwright on GitHub Actions</div>
-    <h1>Already trust your green checks? <em>Keep them. Add the proof.</em></h1>
+    <h1>The ticket decides what gets broken. <em>Not the test.</em></h1>
     <p class="line1">Foreman breaks the app where the ticket's promise lives. If the agent's test still passes, the test is hollow and Done is refused.</p>
-    <p class="sub">It saves the developer and the product manager the same job: nobody re-reads an agent's test to learn whether it checks anything. The proof flows from Playwright in your CI straight onto the Jira work item, and Done waits for it. No AI decides a verdict.</p>
+    <p class="sub">The agent's test checks that <b>“Code SAVE20 applied”</b> shows. The ticket promised <b>the total reads $80.00</b>. Foreman erases $80.00, the test stays green: hollow, <a href="https://github.com/kd444/foreman-demo-app/actions/runs/46356684677">in a real run</a>. A tool that corrupts what the test asserts would corrupt “Code SAVE20 applied”, watch the test fail, and score it strong.</p>
+    <p class="sub">Already trust your green checks? Keep them, and add the proof. No AI decides a verdict.</p>
     <div class="cta">
       <a class="btn main" href="https://github.com/kd444/agent-foreman/blob/main/JUDGES.md">Install in Jira →</a>
       <a class="btn" href="https://youtu.be/ZIwB2pMOLjA">Watch 2:28</a>
@@ -187,7 +188,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <tr><td>The PR merged</td><td>Whether the promise holds on main</td><td>Done waits until the proof is on the default branch</td></tr>
     </tbody>
   </table>
-  <div class="callout"><b>Isn't this mutation testing?</b>Mutation testing breaks code at random to grade a whole suite. Foreman breaks the one promise this ticket made, in the running app, with a handful of targeted runs instead of hundreds, and Jira won't say Done until the test notices.</div>
+  <div class="callout"><b>Isn't this mutation testing?</b>Same family, and Atlassian <a href="https://www.atlassian.com/blog/how-we-build/rovo-dev-cli-and-mutation-testing-to-write-better-tests">uses it on Jira's own code</a>. The difference is who picks the break. Mutation testing typically derives it from the code, and some tools from the test's own assertion, so a test that asserts the wrong thing can still catch its own mutation. Foreman derives it from the criterion a person approved in Jira, and Done waits for the result.</div>
 </div></section>
 
 <section class="s"><div class="wrap">
