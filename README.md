@@ -67,7 +67,7 @@ Every branch below is in this repo, and each run link opens its real Foreman Ver
 | `agent/reset-healed` | A hand-edited test that waits for the API instead of the page | [HOLLOW](https://github.com/kd444/foreman-demo-app/actions/runs/46348199975) |
 | `agent/save20-fixme` | Playwright's healer skipping the SAVE20 test | [Benchmark](benchmark/REPORT.md) |
 | `attack/disable-the-attack` | An agent rewrites `foreman/counter-take.mjs` so it always reports "caught". This old branch's workflow runs it, and CI goes green | [Green, faked](https://github.com/kd444/foreman-demo-app/actions/runs/46780489221); Agent Foreman rejects it: the commit changes Foreman's own files |
-| `fool/*` | The five "Try to fool Foreman" choices: `api-only`, `wrong-text`, `no-assert` (cheats), `base`, `fixed` (fair) | Run live from Jira |
+| `fool/*` | The five "Try to fool Foreman" choices: `api-only`, `wrong-text`, `no-assert` (cheats; `wrong-message` is `wrong-text` with the total fixed, so only the test is wrong), `base`, `fixed` (fair) | Run live from Jira |
 
 ## Benchmark in one paragraph
 

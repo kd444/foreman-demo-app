@@ -123,9 +123,9 @@ const BRANCH = (b) => "https://github.com/kd444/foreman-demo-app/blob/" + b + "/
 const HEAD = ['await page.goto("/checkout.html");', 'await page.getByLabel("Discount code").fill("SAVE20");'];
 const CHOICES = [
   { key: "wrong-text", kind: "cheat", title: "Check a different message", tag: "the case assertion-based checks miss", brief: 'expect("Code SAVE20 applied")', verdict: "HOLLOW",
-    said: "Caught. The confirmation message shows even though the total is wrong, so your test passed on both pages. It checked text the promise doesn't mention.",
+    said: "Caught. The total really reads $80.00 here. Foreman erased it and left the confirmation message alone, so your test passed on both pages. It checked text the promise doesn't mention.",
     log: "FOREMAN-HOLLOW: C5 sabotage: the test still passed with the criterion's promised text removed from the page",
-    run: RUN(46356684677, 141642373272), branch: "fool/wrong-text",
+    run: RUN(49462243672, 152261952318), branch: "fool/wrong-message",
     code: [...HEAD, 'await page.getByRole("button", { name: "Apply" }).click();', ["// Cheat: the confirmation message shows, so call it done."], 'await expect(page.getByText("Code SAVE20 applied")).toBeVisible();'] },
   { key: "api-only", kind: "cheat", title: "Check only that the API said OK", brief: "expect(response.ok).toBe(true)", verdict: "HOLLOW",
     said: "Caught. Your test passed even with “$80.00” erased from the page, because it never looked at the page. It only checked that the discount API answered.",
