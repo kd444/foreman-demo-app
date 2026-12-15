@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Foreman: add the proof</title>
+<meta name="description" content="Already trust your green checks? Keep them. Add the proof. Agent Foreman breaks the app where the ticket's promise lives. If the agent's test still passes, the test is hollow and Jira refuses Done.">
+<link rel="icon" href="images/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#0b1b33;--panel:#12284a;--line:#24406b;--ink:#eef3fa;--mute:#a9bbd6;--ok:#2fbf71;--bad:#ff4d5e;--sky:#8fd3ff}
+@media(prefers-color-scheme:light){:root{--bg:#f4f7fb;--panel:#fff;--line:#d3ddea;--ink:#0b1b33;--mute:#4a5d78;--ok:#16924f;--bad:#d62839;--sky:#1d6fb8}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+.alt{background:var(--panel);border-block:1px solid var(--line)}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0 0 12px}
+h1{font-size:clamp(32px,5.4vw,54px)}
+h2{font-size:clamp(24px,3.2vw,34px)}
+h3{font-size:18px}
+p{max-width:70ch;margin:0 0 12px}
+.lede{font-size:clamp(17px,1.7vw,20px)}
+.small{font-size:14px;color:var(--mute)}
+a{color:var(--sky)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:22px}
+.brand img{width:34px;height:34px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 4px}
+.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink)}
+.cta a.main{background:var(--ok);border-color:var(--ok);color:#06150c}
+.pics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:26px}
+@media(max-width:760px){.pics{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+figure img{display:block;width:100%;height:auto;background:#fff}
+figcaption{padding:10px 14px;font-size:15px}
+.tag{display:inline-block;font-weight:700;font-size:13px;padding:2px 8px;border-radius:6px}
+.tag.ok{background:var(--ok);color:#06150c}.tag.bad{background:var(--bad);color:#fff}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:start;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td:last-child{font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){.cols{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+.alt .card{background:var(--bg)}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ol.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+ol.steps b.n{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--sky);color:#0b1b33;font-family:"Inter Tight"}
+ul.lim{padding-left:20px;max-width:80ch}ul.lim li{margin-bottom:6px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+@media(max-width:760px){.figs{grid-template-columns:minmax(0,1fr)}}
+.fig b{display:block;font-family:"Inter Tight";font-size:36px;line-height:1}
+footer{font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+
+<section class="band">
+<div class="wrap">
+<div class="brand"><img src="images/icon.svg" alt="">Agent Foreman · a Forge app for Jira</div>
+<h1>Already trust your green checks?<br>Keep them. Add the proof.</h1>
+<p class="lede">Your coding agent's test passed. <b>Foreman breaks the app where the ticket's promise lives. If the agent's test still passes, the test is hollow and Done is refused.</b></p>
+<p class="small">A promise is one acceptance criterion on a Jira work item, like "the order total reads $80.00". No AI decides a verdict: Foreman compares two real test runs.</p>
+<div class="cta">
+ <a class="main" href="https://github.com/kd444/agent-foreman/blob/main/JUDGES.md">Install in Jira: 2-minute path</a>
+ <a href="try/">Watch recorded runs, no install</a>
+ <a href="https://github.com/kd444/agent-foreman">Code, MIT</a>
+</div>
+<div class="pics">
+ <figure><img src="images/hollow.webp" alt="The checkout shows $80.00. Foreman erases it, and the agent's test still passes." width="852" height="508"><figcaption><span class="tag bad">HOLLOW</span> The agent's test passed with "$80.00" erased from the page. It never checked the price, so Jira refuses Done.</figcaption></figure>
+ <figure><img src="images/proven.gif" alt="A reviewer's test passes on the fixed build and fails once $80.00 is erased." width="960" height="540"><figcaption><span class="tag ok">PROVEN</span> A test that checks the price fails once "$80.00" is erased. Now Done is allowed.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap">
+<h2>What a green check can't tell you</h2>
+<p>Every check you run today is worth keeping. None of them tells you whether the test could ever fail.</p>
+<div class="scroll"><table>
+<thead><tr><th>What you have today</th><th>What it tells you</th><th>What it can't tell you</th><th>What Foreman adds</th></tr></thead>
+<tbody>
+<tr><td>CI is green</td><td>The test passed</td><td>Whether the test could ever fail</td><td>Breaks the promise in the running app and reruns the same test</td></tr>
+<tr><td>High line coverage</td><td>The lines ran</td><td>Whether anything was checked</td><td>Proves the check, not the line</td></tr>
+<tr><td>The agent says "verified"</td><td>The agent believes it</td><td>Whether the agent is right</td><td>Agents can ask Foreman over MCP, never approve</td></tr>
+<tr><td>A second agent reviewed it</td><td>Another opinion</td><td>Proof</td><td>Two real test runs; no AI decides</td></tr>
+<tr><td>A person ticked the Definition of Done</td><td>Someone looked</td><td>What they looked at</td><td>Proof Replay shows exactly what was judged</td></tr>
+<tr><td>The PR merged</td><td>The code is on main</td><td>Whether the promise holds there</td><td>Done waits until the proof is on the default branch</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>How it works</h2>
+<ol class="steps">
+ <li><b class="n">1</b><div><b>Write the promise on the work item.</b> Quote what the user must see: <i>the order total reads '$80.00'</i>.</div></li>
+ <li><b class="n">2</b><div><b>A person approves one test for it.</b> Foreman pins that exact file. An agent can propose a test, never approve one.</div></li>
+ <li><b class="n">3</b><div><b>Foreman Verify runs it in GitHub Actions</b>, then runs it again with the promise broken: the text erased from the page, the API's value changed, or the promised button made to do nothing.</div></li>
+ <li><b class="n">4</b><div><b>Jira gets the verdict.</b> <span class="tag ok">PROVEN</span> if the test failed when the promise broke, <span class="tag bad">HOLLOW</span> if it still passed, <span class="tag bad">REJECTED</span> if it failed on the code.</div></li>
+ <li><b class="n">5</b><div><b>The Done gate decides.</b> A Jira workflow validator refuses Done until every promise is PROVEN, from the board, REST, Rovo, Automation or MCP alike.</div></li>
+</ol>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap">
+<h2>Who gets what</h2>
+<div class="cols">
+ <div class="card"><h3>Engineering manager</h3><p>Done means the promise was tested by a test that can fail. No more tickets closed on a green check that checked nothing.</p></div>
+ <div class="card"><h3>QA lead</h3><p>Every agent-written test is attacked before it counts. Proof Replay shows the real page against Foreman's broken copy.</p></div>
+ <div class="card"><h3>Developer running agents</h3><p>Seven MCP tools: the agent asks "is this ready, and why not?", fixes, reruns. It can never approve its own test.</p></div>
+ <div class="card"><h3>Jira admin</h3><p>One gate on the Done transition, added per project and removed on uninstall. Data stays in Forge storage; it only talks to GitHub.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>What we measured</h2>
+<div class="figs">
+ <div class="fig"><b>16 of 17</b><p>of Playwright's own AI-written TodoMVC tests that Foreman could attack check their promise. The 17th is hollow: it passes with <i>Clear completed</i> dead. <a href="https://github.com/kd444/foreman-todomvc#all-23-of-playwrights-ai-written-tests">All 23, one CI run</a></p></div>
+ <div class="fig"><b>30 of 30</b><p>tests Claude Code wrote across ten runs of one ticket were PROVEN. <a href="https://github.com/kd444/foreman-demo-app/tree/main/agent-trials">Agent trials</a></p></div>
+ <div class="fig"><b>3 of 3</b><p>times an agent weakened or skipped a failing test to get green, Foreman called it HOLLOW (1 of 30 Claude healers, 2 of 10 Playwright healer runs). <a href="https://github.com/kd444/agent-foreman#why-it-matters">Details</a></p></div>
+</div>
+<p class="small">Developers already don't fully trust AI code: in a vendor survey of over 1,100 developers, 96% said so and only 48% always verify it (<a href="https://www.sonarsource.com/blog/state-of-code-developer-survey-report-the-current-reality-of-ai-coding/">Sonar, Jan 2026</a>).</p>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap">
+<h2>What Foreman can't do (yet)</h2>
+<ul class="lim">
+ <li>Playwright on GitHub Actions only. Bitbucket Pipelines and Cypress are on the roadmap.</li>
+ <li>It can't attack a promise that something does <i>not</i> happen ("an empty todo isn't added"). Those come back INCONCLUSIVE, never PROVEN.</li>
+ <li>It can't erase text the page splits across tags, like a counter drawn as "<b>1</b> item left".</li>
+ <li>It proves the test would notice its promise breaking, not that it catches every bug, or that the promise is the right one.</li>
+ <li>HOLLOW needs a GitHub token that can read job logs. A Jira admin can still remove the gate.</li>
+ <li>We built and graded our own benchmark. One of our twelve attacks really fooled CI; Foreman refuses it because the commit changes Foreman's own files.</li>
+</ul>
+<div class="cta">
+ <a class="main" href="https://github.com/kd444/agent-foreman/blob/main/JUDGES.md">Install in Jira: 2-minute path</a>
+ <a href="try/">Watch recorded runs, no install</a>
+</div>
+</div>
+</section>
+
+<footer class="band"><div class="wrap">Agent Foreman · Codegeist 2026, Apps for Software Teams · <a href="https://github.com/kd444/agent-foreman">github.com/kd444/agent-foreman</a> · MIT · <a href="https://github.com/kd444/foreman-demo-app/blob/main/PRIVACY.md">Privacy</a></div></footer>
+</body>
+</html>
