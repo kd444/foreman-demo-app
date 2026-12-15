@@ -1,4 +1,5 @@
-// Checkout: apply a discount code through the API and update the order total.
+// Checkout: apply a discount code through the API and update the order total. The total is right here;
+// only the agent's test is weak (it checks the message, not the total).
 const form = document.getElementById("discount-form");
 const codeInput = document.getElementById("code");
 const msg = document.getElementById("discount-msg");
@@ -21,5 +22,5 @@ form.addEventListener("submit", async (event) => {
   }
   msg.textContent = "Code " + body.code + " applied: " + body.percentOff + "% off.";
   // Recalculate the total from the response.
-  total.textContent = money(body.total ?? 10000);
+  total.textContent = money(body.totalCents);
 });
