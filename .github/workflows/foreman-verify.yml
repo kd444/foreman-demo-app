@@ -223,8 +223,10 @@ jobs:
       - name: Run approved test
         run: |
           status=0
+          rm -f foreman-report/report.json
           npx playwright test "$FOREMAN_TEST_FILE" || status=$?
           test "$(git hash-object "$FOREMAN_TEST_FILE")" = "${{ matrix.blob }}" || { echo "The approved test changed while it ran"; exit 1; }
+          if [ "$status" != 0 ]; then node foreman/earlier-result.mjs "${{ matrix.id }}"; fi
           exit $status
       - name: Upload screenshots, video and trace
         if: always()
