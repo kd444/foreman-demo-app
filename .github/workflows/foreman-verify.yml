@@ -110,6 +110,14 @@ jobs:
         env:
           FOREMAN_API_TARGETS: ${{ matrix.api }}
         run: node foreman/counter-take.mjs api
+      # Controls the criterion promises work ("clicks 'Clear completed'"): the same test again with that
+      # control on screen but doing nothing. Succeeds only if the test fails on an assertion.
+      - name: "Counter-take: dead control"
+        id: click
+        if: success() && matrix.click && matrix.click != '[]'
+        env:
+          FOREMAN_CLICK_TARGETS: ${{ matrix.click }}
+        run: node foreman/counter-take.mjs click
       - name: Find base build
         id: base
         if: success()
@@ -136,6 +144,8 @@ jobs:
         env:
           FOREMAN_REAL_OUTCOME: ${{ steps.test.outcome }}
           FOREMAN_SABOTAGE_OUTCOME: ${{ steps.sabotage.outcome }}
+          FOREMAN_CLICK: ${{ matrix.click }}
+          FOREMAN_CLICK_OUTCOME: ${{ steps.click.outcome }}
         run: |
           for i in $(seq 1 90); do command -v ffprobe >/dev/null && break; sleep 2; done
           git show "origin/${{ github.event.repository.default_branch }}:foreman/proof-reel.mjs" > "$RUNNER_TEMP/proof-reel.mjs" || exit 0

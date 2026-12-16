@@ -11,7 +11,7 @@ This is the small storefront that [Agent Foreman](https://github.com/kd444/agent
 | Path | What it is |
 | --- | --- |
 | `server.js`, `public/` | The storefront: a checkout with discount codes (`/checkout.html`) and a password reset (`/forgot-password.html`) |
-| `tests/foreman/` | One approved Playwright test per criterion. Each header carries the criterion's id and text hash |
+| `tests/foreman/` | One approved Playwright test per criterion. Each header carries the criterion's id, text and text hash; a test whose text doesn't match its hash is refused |
 | `.github/workflows/foreman-verify.yml` | **Foreman Verify**: runs each criterion's test, then attacks it |
 | `foreman/` | The kit Foreman Verify runs: the attacks, the sabotage proxy, the Proof Replay builder, `new-test.mjs` |
 | `docs/ADD_TO_YOUR_REPO.md` | Add Foreman to your own repo (copy two paths) |
@@ -34,6 +34,7 @@ Step names are read by the Agent Foreman app, so they stay exactly as below.
 | Run criterion test | The approved test, on the commit under review |
 | Counter-take: sabotaged page | Reruns the test with the criterion's quoted text (`'$80.00'`) erased from every page. **Succeeds only if the test fails.** Prints `FOREMAN-HOLLOW` if it still passes |
 | Counter-take: mutated response | For an API promise in backticks: reruns it with that value changed in the JSON answer. Also succeeds only if the test fails |
+| Counter-take: dead control | For a control the criterion says to click (`clicks 'Clear completed'`): reruns it with that control on screen but doing nothing. Also succeeds only if the test fails |
 | Counter-take: base build | The test on the commit before it was added. Supporting evidence only |
 | Integrity check | Fails if the run changed Foreman's own files |
 | Proof Reel | Stacks the two recordings into a looping clip that Jira shows |

@@ -30,7 +30,7 @@ export default defineConfig({
 });
 ```
 
-`FOREMAN_BASE_URL` matters: the attacks re-run the same test through Foreman's proxy, which erases the promised text or changes the promised API value on the way to the browser. Your app is never changed.
+`FOREMAN_BASE_URL` matters: the attacks re-run the same test through Foreman's proxy, which erases the promised text, changes the promised API value or makes the promised button do nothing on the way to the browser. Your app is never changed.
 
 If your app does not listen on `http://localhost:3000`, tell Foreman:
 
@@ -54,6 +54,9 @@ The criterion must name what Foreman can attack:
 
 - **On a page:** quote the text the user should see, for example `'Shipping: $12.00'`.
 - **In an API answer:** write the promise in backticks, for example `` `POST /api/refund $.refundedCents == 2000` ``.
+- **A button:** quote its label right after "click", "press" or "tap", for example `clicks 'Clear completed'`. Foreman makes it do nothing.
+
+Keep the `foreman-criterion-text` line exactly as `new-test.mjs` wrote it. Foreman breaks what that line says, so a test whose line doesn't match its hash, or Jira, is refused.
 
 Otherwise Foreman says "couldn't verify", never PROVEN.
 

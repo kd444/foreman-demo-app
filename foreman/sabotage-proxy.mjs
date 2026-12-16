@@ -10,14 +10,29 @@
 // HOLLOW test apart from a sabotage that did not work:
 //   GET /__foreman/ready  - the sabotage script ran on a page
 //   GET /__foreman/miss   - the phrase was still visible after scrubbing (e.g. split across tags)
+//   GET /__foreman/dead   - a click on a promised control was swallowed (the dead-control attack)
 // The app never sees these requests, the proxy's port, or a Referer/Origin pointing at it.
 import http from "node:http";
 import zlib from "node:zlib";
 
 // Runs in the browser. Removes each phrase from text and from text-like attributes, now and
 // whenever the DOM changes, then checks the rendered text and reports a miss if it is still there.
-const browserScript = (phrases) => `<script>(() => {
+const browserScript = (phrases, deadClicks = []) => `<script>(() => {
   const phrases = ${JSON.stringify(phrases)};
+  const dead = ${JSON.stringify(deadClicks)};
+  // Dead controls: a click on a control whose label is a promised one is swallowed before the app's
+  // own handlers see it (window, capture phase), so the control is on screen and does nothing.
+  if (dead.length) {
+    const label = (el) => (el.getAttribute("aria-label") || el.value || el.textContent || "").replace(/\\s+/g, " ").trim().toLowerCase();
+    const want = dead.map((d) => d.toLowerCase());
+    window.addEventListener("click", (e) => {
+      const el = e.target && e.target.closest && e.target.closest("button, a, [role=button], input[type=button], input[type=submit], summary");
+      if (!el || !want.includes(label(el))) return;
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      fetch("/__foreman/dead").catch(() => {});
+    }, true);
+  }
   const norm = (s) => String(s || "").replace(/\\s+/g, " ").toLowerCase();
   const strip = (v) => {
     let out = v;
@@ -45,7 +60,7 @@ const browserScript = (phrases) => `<script>(() => {
   };
   let reported = false;
   const check = () => {
-    if (reported || !document.body) return;
+    if (reported || !document.body || !phrases.length) return;
     const text = norm(document.body.innerText);
     if (phrases.some((p) => text.includes(norm(p)))) { reported = true; fetch("/__foreman/miss").catch(() => {}); }
   };
@@ -108,14 +123,14 @@ export const mutateJson = (body, targets) => {
  * matching method + path have the promised value changed; stats.api records what happened.
  * @param {{ port: number, upstream: string, phrases: string[], apiTargets?: object[] }} opts
  */
-export function startSabotageProxy({ port, upstream, phrases, apiTargets = [] }) {
+export function startSabotageProxy({ port, upstream, phrases, apiTargets = [], deadClicks = [] }) {
   const target = new URL(upstream);
   const self = `http://localhost:${port}`;
-  const script = browserScript(phrases);
-  const stats = { ready: 0, miss: 0, api: { matched: 0, mutated: 0, changes: [] } };
+  const script = browserScript(phrases, deadClicks);
+  const stats = { ready: 0, miss: 0, dead: 0, api: { matched: 0, mutated: 0, changes: [] } };
   const server = http.createServer((req, res) => {
-    if (req.url === "/__foreman/ready" || req.url === "/__foreman/miss") {
-      stats[req.url.endsWith("ready") ? "ready" : "miss"] += 1;
+    if (req.url === "/__foreman/ready" || req.url === "/__foreman/miss" || req.url === "/__foreman/dead") {
+      stats[req.url.slice("/__foreman/".length)] += 1;
       res.writeHead(204);
       return res.end();
     }

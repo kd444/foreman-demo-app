@@ -21,7 +21,12 @@ const out = outArg || path.join(root, "foreman-report", "proof-reel.webp");
 const testId = path.basename(process.env.FOREMAN_TEST_FILE || "", ".spec.ts") || process.env.FOREMAN_REEL_TEST_ID;
 const phrase = (() => { try { return JSON.parse(process.env.FOREMAN_SABOTAGE || "[]")[0] || null; } catch { return null; } })();
 const realOutcome = process.env.FOREMAN_REAL_OUTCOME || "success";
-const sabOutcome = process.env.FOREMAN_SABOTAGE_OUTCOME || "skipped";
+const sabOutcome0 = process.env.FOREMAN_SABOTAGE_OUTCOME || "skipped";
+// The dead-control attack, when the criterion names a control: its run is the right-hand side.
+const clickTarget = (() => { try { return JSON.parse(process.env.FOREMAN_CLICK || "[]")[0] || null; } catch { return null; } })();
+const clickOutcome = process.env.FOREMAN_CLICK_OUTCOME || "skipped";
+const useClick = Boolean(clickTarget) && (clickOutcome === "success" || clickOutcome === "failure");
+const sabOutcome = useClick ? clickOutcome : sabOutcome0;
 const FONT = process.env.FOREMAN_REEL_FONT
   || ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/System/Library/Fonts/Supplemental/Arial Unicode.ttf"].find(existsSync);
 
@@ -119,7 +124,7 @@ try {
   const real = pieces(findDir(""));
   if (!real) throw new Error(`no recording of ${testId || "the test"} in ${root}/test-results`);
   // The sabotage attack writes to counter-take-sabotage, or counter-take-sabotage-<n> (one per phrase).
-  const sabDirs = existsSync(path.join(root, "test-results")) ? readdirSync(path.join(root, "test-results")).filter((d) => /^counter-take-sabotage(-\d+)?$/.test(d)).sort() : [];
+  const sabDirs = existsSync(path.join(root, "test-results")) ? readdirSync(path.join(root, "test-results")).filter((d) => (useClick ? /^counter-take-click(-\d+)?$/ : /^counter-take-sabotage(-\d+)?$/).test(d)).sort() : [];
   const sab = sabOutcome === "success" || sabOutcome === "failure" ? sabDirs.map((d) => pieces(findDir(d))).find(Boolean) || null : null;
   const box = contentBox(real.shot);
   const secs = (v) => { const [, , rate, n] = probe(v); const [a, b] = rate.split("/"); return (+n / (+a / (+b || 1))) / SPEED; };
@@ -131,7 +136,7 @@ try {
     const hollow = sabOutcome === "failure";
     parts.push(side({
       name: "sab", src: sab, box, playSec,
-      header: phrase ? `“${phrase}” erased by Foreman` : "Promised text erased by Foreman",
+      header: useClick ? `“${clickTarget}” made dead by Foreman` : phrase ? `“${phrase}” erased by Foreman` : "Promised text erased by Foreman",
       result: hollow ? "✓ still passed: HOLLOW" : "✗ failed: the test can fail",
       good: !hollow,
     }));
@@ -143,7 +148,9 @@ try {
   // A caption under both says so, so the clip reads on its own.
   const hollow = Boolean(sab) && sabOutcome === "failure";
   const CAP = 40;
-  const caption = phrase
+  const caption = useClick
+    ? `The test passed whether “${clickTarget}” worked or not, so it never checked it.`
+    : phrase
     ? `The test passed with and without “${phrase}”, so it never checked it.`
     : "The test passed with and without the promised text, so it never checked it.";
   const capW = parts.length === 2 ? SIDE_W * 2 + 12 : SIDE_W;

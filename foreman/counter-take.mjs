@@ -2,6 +2,7 @@
 // Foreman attack: tries to make a passing criterion test fail on purpose.
 //
 //   node foreman/counter-take.mjs sabotage   # same build, criterion text removed from the page
+//   node foreman/counter-take.mjs click      # same build, the promised control does nothing
 //   node foreman/counter-take.mjs base <dir> # the code before the test existed (a checked-out worktree)
 //
 // SABOTAGE decides. For each quoted phrase on its own, the test is rerun with that phrase removed.
@@ -22,8 +23,8 @@ const [mode, baseDir] = process.argv.slice(2);
 const file = process.env.FOREMAN_TEST_FILE;
 const id = process.env.FOREMAN_CRITERION_ID || "criterion";
 const PROXY_PORT = Number(process.env.FOREMAN_PROXY_PORT || 3001);
-if (!file || !["sabotage", "api", "base"].includes(mode)) {
-  console.error("Usage: FOREMAN_TEST_FILE=... node foreman/counter-take.mjs sabotage|api|base [dir]");
+if (!file || !["sabotage", "api", "click", "base"].includes(mode)) {
+  console.error("Usage: FOREMAN_TEST_FILE=... node foreman/counter-take.mjs sabotage|api|click|base [dir]");
   process.exit(2);
 }
 
@@ -116,6 +117,47 @@ if (mode === "sabotage") {
   fail("FOREMAN-HOLLOW", phrases.length > 1
     ? `the test still passed with ${d.missed.label} removed from the page (it checks only part of the promise)`
     : "the test still passed with the criterion's promised text removed from the page");
+}
+
+// Controls the criterion promises work (criteria.mjs clickTargets: "clicks 'Clear completed'"): for
+// each one on its own, rerun the test with that control on screen but doing nothing. Only an
+// assertion failing counts as caught; if the test never clicked the control, the break never
+// happened, which is an error, never HOLLOW.
+if (mode === "click") {
+  const targets = JSON.parse(process.env.FOREMAN_CLICK_TARGETS || "[]");
+  if (!targets.length) fail("FOREMAN-COUNTER-TAKE-ERROR", "criterion names no control to break");
+  const outcomes = [];
+  for (const [i, target] of targets.entries()) {
+    let proxy;
+    try {
+      proxy = await startSabotageProxy({ port: PROXY_PORT, upstream: APP_URL, phrases: [], deadClicks: [target] });
+    } catch (e) {
+      fail("FOREMAN-COUNTER-TAKE-ERROR", `could not start the sabotage proxy on port ${PROXY_PORT}: ${e.code || e.message}`);
+    }
+    const r = await runPlaywright({
+      cwd: process.cwd(),
+      env: { FOREMAN_BASE_URL: `http://localhost:${PROXY_PORT}` },
+      outDir: `test-results/counter-take-click-${i + 1}`,
+    });
+    proxy.server.close();
+    const { ready, dead } = proxy.stats;
+    const err = firstError(r.report);
+    console.log(`Made "${target}" do nothing: test ${!ran(r) ? "did not run" : r.stats.unexpected ? "failed" : "passed"}; page script ran on ${ready} page(s), ${dead} click(s) on "${target}" swallowed.`);
+    if (skippedOnly(r)) outcomes.push({ target, kind: "passed", skipped: true });
+    else if (!ran(r)) outcomes.push({ target, kind: "error", why: `the test never ran (exit ${r.status})` });
+    else if (r.stats.unexpected > 0 && isAssertion(err)) outcomes.push({ target, kind: "caught", why: err });
+    else if (r.stats.unexpected > 0) outcomes.push({ target, kind: "error", why: `the test failed before any assertion (${err})` });
+    else if (dead === 0) outcomes.push({ target, kind: "error", why: `the test never clicked "${target}", so the break never happened` });
+    else outcomes.push({ target, kind: "passed" });
+  }
+  const d = decideEveryValue(outcomes.map((o) => ({ ...o, label: `"${o.target}"` })));
+  if (d.marker === "FOREMAN-COUNTER-TAKE-CAUGHT") {
+    say("FOREMAN-COUNTER-TAKE-CAUGHT", `the test failed as it should with each promised control doing nothing: ${d.caught.map((o) => `${o.label}: ${o.why}`).join("; ")}`);
+    process.exit(0);
+  }
+  if (d.marker === "FOREMAN-COUNTER-TAKE-ERROR") fail("FOREMAN-COUNTER-TAKE-ERROR", `${d.error.label}: ${d.error.why}`);
+  if (d.skipped) fail("FOREMAN-HOLLOW", SKIPPED);
+  fail("FOREMAN-HOLLOW", `the test still passed with the ${d.missed.label} button doing nothing`);
 }
 
 // API promises (criteria.mjs apiTargets): for each one on its own, rerun the test with the promised
