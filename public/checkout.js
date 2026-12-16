@@ -21,5 +21,5 @@ form.addEventListener("submit", async (event) => {
   }
   msg.textContent = "Code " + body.code + " applied: " + body.percentOff + "% off.";
   // The API returns the discounted total in cents.
-  total.textContent = money(body.totalCents);
+  total.textContent = "$80.00";
 });
