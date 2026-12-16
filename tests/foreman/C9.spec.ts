@@ -12,6 +12,6 @@ test("C9: the order total shows the amount the discount API returned", async ({ 
   await page.getByLabel("Discount code").fill("SAVE20");
   await page.getByRole("button", { name: "Apply" }).click();
 
-  // The total line itself, not any $80.00 on the page.
-  await expect(page.locator("#order-total")).toHaveText("$80.00", { timeout: 2000 });
+  // The total line itself, not any $85.00 on the page.
+  await expect(page.locator("#order-total")).toHaveText("$85.00", { timeout: 2000 });
 });

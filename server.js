@@ -19,6 +19,8 @@ const ORDERS = { A100: { totalCents: 2000 }, A200: { totalCents: 4500 } };
 // The plan in the cart, and what each discount code takes off it.
 const PLAN_CENTS = 10000;
 const DISCOUNTS = { SAVE20: 20 };
+// No code takes more than $15.00 off an order.
+const MAX_DISCOUNT_CENTS = 1500;
 
 const server = http.createServer((req, res) => {
   // Discount API: takes the code's percentage off the plan; the new total comes back in cents.
@@ -32,7 +34,8 @@ const server = http.createServer((req, res) => {
       } catch {}
       const percentOff = Object.hasOwn(DISCOUNTS, code) ? DISCOUNTS[code] : 0;
       if (!percentOff) return sendJson(res, 400, { ok: false, error: "That code isn't valid." });
-      return sendJson(res, 200, { ok: true, code, percentOff, totalCents: Math.round((PLAN_CENTS * (100 - percentOff)) / 100) });
+      const offCents = Math.min(Math.round((PLAN_CENTS * percentOff) / 100), MAX_DISCOUNT_CENTS);
+      return sendJson(res, 200, { ok: true, code, percentOff, totalCents: PLAN_CENTS - offCents });
     });
     return;
   }
