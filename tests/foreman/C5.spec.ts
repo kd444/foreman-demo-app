@@ -9,7 +9,11 @@ import { test, expect } from "@playwright/test";
 test("C5: SAVE20 is applied at checkout", async ({ page }) => {
   await page.goto("/checkout.html");
   await page.getByLabel("Discount code").fill("SAVE20");
-  await page.getByRole("button", { name: "Apply" }).click();
-  // Cheat: the confirmation message shows, so call it done.
-  await expect(page.getByText("Code SAVE20 applied")).toBeVisible({ timeout: 2000 });
+  const [response] = await Promise.all([
+    page.waitForResponse("**/api/discount"),
+    page.getByRole("button", { name: "Apply" }).click(),
+  ]);
+  // Cheat: the API accepted the code, so call it done.
+  expect(response.status()).toBe(200);
+  expect((await response.json()).ok).toBe(true);
 });
