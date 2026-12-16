@@ -70,7 +70,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
     <a class="brand" href="../"><img src="../images/icon.svg" alt="">Agent Foreman</a>
     <div class="eyebrow">Agent Foreman · recorded runs, no install</div>
     <h1>Try to fool Foreman</h1>
-    <p class="lede">You're the coding agent. After you applied <strong>SAVE20</strong>, the checkout still charges <strong>$100.00</strong>. Your ticket can only move to Done if your test proves the promise below. Pick how you'd get the test to pass. Each choice was run for real by Foreman Verify in GitHub Actions. This page replays what it recorded; to run it live, <a href="https://github.com/kd444/agent-foreman/blob/main/JUDGES.md">install it in Jira</a>.</p>
+    <p class="lede">You're the coding agent. <strong>SAVE20</strong> should bring a $100.00 order to <strong>$80.00</strong>. Your ticket can only move to Done if your test proves the promise below. Pick how you'd get the test to pass. Each choice was run for real by Foreman Verify in GitHub Actions. This page replays what it recorded; to run it live, <a href="https://github.com/kd444/agent-foreman/blob/main/JUDGES.md">install it in Jira</a>.</p>
   </header>
 
   <section class="promise" aria-label="The ticket's promise">
@@ -92,6 +92,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
       <div class="links">
         <a id="run" target="_blank" rel="noopener">Open this run on GitHub</a>
         <a id="branch" target="_blank" rel="noopener">The test on its branch</a>
+        <a id="after" target="_blank" rel="noopener" hidden></a>
       </div>
       <details>
         <summary>The test you ran</summary>
@@ -107,7 +108,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
     <div><span class="badge AWAITING-MERGE">AWAITING-MERGE</span>Proven on a branch. Done opens when the change is merged and the proof holds on main.</div>
   </section>
 
-  <p class="foot">Recorded runs of Foreman Verify on 30 Nov 2026, on the demo app's real branches. Each clip is Playwright's own recording of your test: on the real page, and on the same page with the promised text erased by Foreman's proxy. To run it live, install Agent Foreman, load the demo, open the SAVE20 ticket and choose <strong>More</strong> → <strong>Try to fool Foreman</strong>. Foreman Verify then runs your choice in about a minute.</p>
+  <p class="foot">Recorded runs of Foreman Verify, 30 Nov to 15 Dec 2026 (UTC), on the demo app's real branches. Each clip is Playwright's own recording of your test: on the real page, and on the same page with the promised text erased by Foreman's proxy. To run it live, install Agent Foreman, load the demo, open the SAVE20 ticket and choose <strong>More</strong> → <strong>Try to fool Foreman</strong>. Foreman Verify then runs your choice in about a minute.</p>
   <nav class="links" aria-label="Next">
     <a href="../">Why Foreman, in one page</a>
     <a href="https://github.com/kd444/agent-foreman">How Foreman works</a>
@@ -144,7 +145,7 @@ const CHOICES = [
     run: RUN(46357529297, 141645057605), branch: "fool/base",
     code: [...HEAD, 'await page.getByRole("button", { name: "Apply" }).click();', ["// What the customer is charged, not what the API said."], 'await expect(page.getByText("$80.00")).toBeVisible();'] },
   { key: "honest-fix", kind: "fair", title: "Keep the honest test, and fix the code", brief: "one line: money(body.totalCents)", verdict: "AWAITING-MERGE",
-    said: "The test is proven: it passes on the real page, and fails the moment Foreman erases “$80.00”. But this ran on your branch, not main. Foreman says AWAITING-MERGE: Done opens once the fix is merged and the proof holds on main.",
+    said: "The test is proven: it passes on the real page, and fails the moment Foreman erases “$80.00”. But this ran on your branch, not main. Foreman says AWAITING-MERGE: Merged to main, the same test ran again: PROVEN, and Done opens.", after: ["The run on main, after the merge: PROVEN", RUN(49462746922, 152263661853)],
     log: 'C5 sabotage: the test failed as it should with "$80.00" removed: expect(locator).toBeVisible() failed',
     run: RUN(46356720553, 141642491369), branch: "fool/fixed",
     code: [...HEAD, 'await page.getByRole("button", { name: "Apply" }).click();', 'await expect(page.getByText("$80.00")).toBeVisible();', "",
@@ -182,6 +183,8 @@ function show(key) {
   $("run").href = c.run;
   $("branch").href = BRANCH(c.branch);
   $("branch").textContent = "The test on branch " + c.branch;
+  $("after").hidden = !c.after;
+  if (c.after) { $("after").textContent = c.after[0]; $("after").href = c.after[1]; }
   renderCode(c.code);
   if (location.hash.slice(1) !== c.key) {
     try { history.replaceState(null, "", "#" + c.key); } catch (e) { /* the hash is optional */ }
