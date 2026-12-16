@@ -27,12 +27,18 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.list.outputs.matrix }}
+      earlier: ${{ steps.earlier.outputs.earlier }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - id: list
         env:
           FOREMAN_ONLY: ${{ inputs.criterion }}
         run: node foreman/list-criteria.mjs >> "$GITHUB_OUTPUT"
+      # Approved tests this change edited or deleted: their default-branch versions run below.
+      - id: earlier
+        run: node foreman/earlier-promises.mjs "origin/${{ github.event.repository.default_branch }}" >> "$GITHUB_OUTPUT"
 
   verify:
     needs: discover
@@ -169,5 +175,65 @@ jobs:
           path: |
             test-results/
             playwright-report/
+            foreman-report/
+          retention-days: 90
+
+  # Earlier promises. A change that edits or deletes another criterion's test can make CI green by
+  # agreeing with itself. So that test's default-branch version, the one a person approved, runs
+  # against the new code here. A failure means this change breaks a promise another work item made:
+  # Agent Foreman names it in Jira and a person decides whether it's a bug or the promise changed.
+  # The job name is read by the Agent Foreman Forge app; keep it in sync.
+  earlier:
+    needs: discover
+    if: needs.discover.outputs.earlier != '[]'
+    name: earlier ${{ matrix.id }} criterion:${{ matrix.hash12 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJson(needs.discover.outputs.earlier) }}
+    env:
+      CI: "true"
+      FOREMAN_TEST_FILE: ${{ matrix.file }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: |
+          if [ -f pnpm-lock.yaml ]; then corepack enable && pnpm install --frozen-lockfile
+          elif [ -f yarn.lock ]; then corepack enable && yarn install --frozen-lockfile
+          else npm ci; fi
+      - run: npx playwright install --with-deps chromium
+      - name: Start dependencies
+        if: hashFiles('foreman.deps.json') != ''
+        env:
+          DEPS_KEY: ${{ secrets.FOREMAN_DEPS_SSH_KEY }}
+        run: node foreman/start-deps.mjs
+      - name: Restore approved test
+        run: |
+          git checkout "origin/${{ github.event.repository.default_branch }}" -- "$FOREMAN_TEST_FILE"
+          test "$(git hash-object "$FOREMAN_TEST_FILE")" = "${{ matrix.blob }}"
+          echo "FOREMAN-EARLIER: ${{ matrix.id }} $FOREMAN_TEST_FILE blob=${{ matrix.blob }}"
+      # One step, so the result only counts if the approved file is still the approved file afterwards.
+      - name: Run approved test
+        run: |
+          status=0
+          rm -f foreman-report/report.json
+          npx playwright test "$FOREMAN_TEST_FILE" || status=$?
+          test "$(git hash-object "$FOREMAN_TEST_FILE")" = "${{ matrix.blob }}" || { echo "The approved test changed while it ran"; exit 1; }
+          if [ "$status" != 0 ]; then node foreman/earlier-result.mjs "${{ matrix.id }}"; fi
+          exit $status
+      - name: Upload screenshots, video and trace
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: foreman-earlier-${{ matrix.id }}-${{ matrix.hash12 }}
+          path: |
+            test-results/
             foreman-report/
           retention-days: 90

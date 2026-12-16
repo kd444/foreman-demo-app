@@ -222,15 +222,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </div></section>
 
 <section class="s"><div class="wrap">
-  <div class="s-head"><div class="eyebrow">Limits</div><div><h2>What Foreman <em>can't</em> do (yet)</h2></div></div>
-  <ul class="lim">
-    <li>Playwright on GitHub Actions only. Bitbucket Pipelines and Cypress are on the roadmap.</li>
-    <li>It can't attack a promise that something does <i>not</i> happen. Those come back INCONCLUSIVE, never PROVEN.</li>
-    <li>It can't erase text the page splits across tags, like a counter drawn as "<b>1</b> item left".</li>
-    <li>It proves the test would notice its promise breaking, not that it catches every bug, or that the promise is the right one. Nor does it prove the feature was built honestly: a page with $80.00 typed in passes the erase attack unless the ticket also names the API value behind it.</li>
-    <li>HOLLOW needs a GitHub token that can read job logs. A Jira admin can still remove the gate.</li>
-    <li>One of our twelve attacks really fooled CI; Foreman refuses it because the commit changes Foreman's own files.</li>
-  </ul>
+  <div class="s-head"><div class="eyebrow">Why now</div><div><h2>80.2% of agents' test patches have <em>weak checks or none</em></h2>
+    <p>Researchers read 86,156 test patches that five coding agents wrote in 2,807 GitHub repositories. <a href="https://arxiv.org/abs/2606.18168">Read the study (June 2026)</a></p></div></div>
   <div class="cta" style="margin-top:32px">
     <a class="btn main" href="https://github.com/kd444/agent-foreman/blob/main/JUDGES.md">Install in Jira →</a>
     <a class="btn" href="try/">Recorded runs, no install</a>
