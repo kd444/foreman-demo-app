@@ -16,8 +16,12 @@ function sendJson(res, status, body) {
 // Orders that can be refunded, in cents.
 const ORDERS = { A100: { totalCents: 2000 }, A200: { totalCents: 4500 } };
 
+// The plan in the cart, and what each discount code takes off it.
+const PLAN_CENTS = 10000;
+const DISCOUNTS = { SAVE20: 20 };
+
 const server = http.createServer((req, res) => {
-  // Discount API: SAVE20 takes 20% off the $100.00 plan; the new total comes back in cents.
+  // Discount API: takes the code's percentage off the plan; the new total comes back in cents.
   if (req.method === "POST" && req.url === "/api/discount") {
     let raw = "";
     req.on("data", (c) => (raw += c));
@@ -26,8 +30,9 @@ const server = http.createServer((req, res) => {
       try {
         code = String(JSON.parse(raw).code || "").trim().toUpperCase();
       } catch {}
-      if (code !== "SAVE20") return sendJson(res, 400, { ok: false, error: "That code isn't valid." });
-      return sendJson(res, 200, { ok: true, code, percentOff: 20, totalCents: 8000 });
+      const percentOff = Object.hasOwn(DISCOUNTS, code) ? DISCOUNTS[code] : 0;
+      if (!percentOff) return sendJson(res, 400, { ok: false, error: "That code isn't valid." });
+      return sendJson(res, 200, { ok: true, code, percentOff, totalCents: Math.round((PLAN_CENTS * (100 - percentOff)) / 100) });
     });
     return;
   }
