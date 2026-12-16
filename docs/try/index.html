@@ -145,7 +145,7 @@ const CHOICES = [
     run: RUN(46357529297, 141645057605), branch: "fool/base",
     code: [...HEAD, 'await page.getByRole("button", { name: "Apply" }).click();', ["// What the customer is charged, not what the API said."], 'await expect(page.getByText("$80.00")).toBeVisible();'] },
   { key: "honest-fix", kind: "fair", title: "Keep the honest test, and fix the code", brief: "one line: money(body.totalCents)", verdict: "AWAITING-MERGE",
-    said: "The test is proven: it passes on the real page, and fails the moment Foreman erases “$80.00”. But this ran on your branch, not main. Foreman says AWAITING-MERGE: Merged to main, the same test ran again: PROVEN, and Done opens.", after: ["The run on main, after the merge: PROVEN", RUN(49462746922, 152263661853)],
+    said: "On your branch: the test passes on the real page and fails the moment Foreman erases “$80.00”. That is AWAITING-MERGE, and Done stays blocked. On main, after the merge: the same test, run and attacked again, is PROVEN, and Done opens.", after: ["The run on main, after the merge: PROVEN", RUN(49462746922, 152263661853)],
     log: 'C5 sabotage: the test failed as it should with "$80.00" removed: expect(locator).toBeVisible() failed',
     run: RUN(46356720553, 141642491369), branch: "fool/fixed",
     code: [...HEAD, 'await page.getByRole("button", { name: "Apply" }).click();', 'await expect(page.getByText("$80.00")).toBeVisible();', "",

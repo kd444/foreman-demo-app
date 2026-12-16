@@ -207,7 +207,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="people">
     <div class="card"><h3>Developer running agents</h3><p>No re-reading the agent's tests by hand. The agent asks Foreman over MCP "is this ready, and why not?", fixes, reruns. It can never approve its own test.</p></div>
     <div class="card"><h3>Product manager</h3><p>The ticket you wrote is what gets checked. When it says Done, the promise was broken on purpose and the test noticed. Proof Replay shows you, no code reading.</p></div>
-    <div class="card"><h3>Engineering manager and QA</h3><p>Every agent-written test is attacked before it counts Proof Replay shows the real page against the broken one.</p></div>
+    <div class="card"><h3>Engineering manager and QA</h3><p>Every agent-written test is attacked before it counts. Proof Replay shows the real page against the broken one.</p></div>
   </div>
 </div></section>
 
@@ -215,7 +215,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="s-head"><div class="eyebrow">What we measured</div><div><h2>Real runs, <em>linked.</em></h2></div></div>
   <div class="nums">
     <div class="num"><big>16<small> of 17</small></big><p>Playwright's own AI-written TodoMVC tests that Foreman could attack check their promise. The 17th passes with <i>Clear completed</i> dead. <a href="https://github.com/kd444/foreman-todomvc#all-23-of-playwrights-ai-written-tests">All 23, one CI run</a></p></div>
-    <div class="num"><big>30<small> of 30</small></big><p>Tests Claude Code wrote across ten runs of one ticket were PROVEN. Precise promises get honest tests. <a href="https://github.com/kd444/foreman-demo-app/tree/main/agent-trials">Agent trials</a></p></div>
+    <div class="num"><big>30<small> of 30</small></big><p>Tests Claude Code wrote across ten runs of one ticket caught the break Foreman made: PROVEN. <a href="https://github.com/kd444/foreman-demo-app/tree/main/agent-trials">Agent trials</a></p></div>
     <div class="num"><big>3<small> of 3</small></big><p>Times an agent weakened or skipped a failing test to get green, Foreman called it HOLLOW. <a href="https://github.com/kd444/agent-foreman#why-it-matters">Details</a></p></div>
   </div>
   <p class="fine">Developers already don't fully trust AI code: in a vendor survey of over 1,100 developers, 96% said so and only 48% always verify it (<a href="https://www.sonarsource.com/blog/state-of-code-developer-survey-report-the-current-reality-of-ai-coding/">Sonar, Jan 2026</a>). We built and graded our own benchmark; its bugs were planted.</p>
