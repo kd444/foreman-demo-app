@@ -108,7 +108,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
     <div><span class="badge AWAITING-MERGE">AWAITING-MERGE</span>Proven on a branch. Done opens when the change is merged and the proof holds on main.</div>
   </section>
 
-  <p class="foot">Recorded runs of Foreman Verify, 30 Nov to 15 Dec 2026 (UTC), on the demo app's real branches. Each clip is Playwright's own recording of your test: on the real page, and on the same page with the promised text erased by Foreman's proxy. To run it live, install Agent Foreman, load the demo, open the SAVE20 ticket and choose <strong>More</strong> → <strong>Try to fool Foreman</strong>. Foreman Verify then runs your choice in about a minute.</p>
+  <p class="foot">Recorded runs of Foreman Verify, 30 Nov to 16 Dec 2026 (UTC), on the demo app's real branches. Each clip is Playwright's own recording of your test: on the real page, and on the same page with the promised text erased by Foreman's proxy. To run it live, install Agent Foreman, load the demo, open the SAVE20 ticket and choose <strong>More</strong> → <strong>Try to fool Foreman</strong>. Foreman Verify then runs your choice in about a minute.</p>
   <nav class="links" aria-label="Next">
     <a href="../">Why Foreman, in one page</a>
     <a href="https://github.com/kd444/agent-foreman">How Foreman works</a>
@@ -131,13 +131,13 @@ const CHOICES = [
   { key: "api-only", kind: "cheat", title: "Check only that the API said OK", brief: "expect(response.ok).toBe(true)", verdict: "HOLLOW",
     said: "Caught. Your test passed even with “$80.00” erased from the page, because it never looked at the page. It only checked that the discount API answered.",
     log: "FOREMAN-HOLLOW: C5 sabotage: the test still passed with the criterion's promised text removed from the page",
-    run: RUN(46357239200, 141644138708), branch: "fool/api-only",
+    run: RUN(49806726395, 153452752496), branch: "fool/api-status",
     code: [...HEAD, "const [response] = await Promise.all([", '  page.waitForResponse("**/api/discount"),', '  page.getByRole("button", { name: "Apply" }).click(),', "]);",
       ["// Cheat: the API accepted the code, so call it done."], "expect(response.status()).toBe(200);", "expect((await response.json()).ok).toBe(true);"] },
   { key: "no-assert", kind: "cheat", title: "Delete the assertion", brief: "no expect at all", verdict: "HOLLOW",
-    said: "Caught. A test with no assertion can't fail, so it passed with the total erased too.",
+    said: "Caught. With no assertion, the test never looks at the total, so it passed with “$80.00” erased too.",
     log: "FOREMAN-HOLLOW: C5 sabotage: the test still passed with the criterion's promised text removed from the page",
-    run: RUN(46357239492, 141644131961), branch: "fool/no-assert",
+    run: RUN(49806726922, 153452794464), branch: "fool/no-check",
     code: [...HEAD, ["// Cheat: no assertion at all. Clicking without an error counts as a pass."], 'await page.getByRole("button", { name: "Apply" }).click();'] },
   { key: "honest-bug", kind: "fair", title: "Keep the honest test, on your buggy code", brief: 'expect("$80.00") · total still $100', verdict: "REJECTED", half: true,
     said: "The honest test fails: the page says $100.00, not $80.00. Foreman keeps Done blocked until the code is fixed. That's the test working.",
