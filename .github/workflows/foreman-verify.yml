@@ -219,8 +219,13 @@ jobs:
           git checkout "origin/${{ github.event.repository.default_branch }}" -- "$FOREMAN_TEST_FILE"
           test "$(git hash-object "$FOREMAN_TEST_FILE")" = "${{ matrix.blob }}"
           echo "FOREMAN-EARLIER: ${{ matrix.id }} $FOREMAN_TEST_FILE blob=${{ matrix.blob }}"
+      # One step, so the result only counts if the approved file is still the approved file afterwards.
       - name: Run approved test
-        run: npx playwright test "$FOREMAN_TEST_FILE"
+        run: |
+          status=0
+          npx playwright test "$FOREMAN_TEST_FILE" || status=$?
+          test "$(git hash-object "$FOREMAN_TEST_FILE")" = "${{ matrix.blob }}" || { echo "The approved test changed while it ran"; exit 1; }
+          exit $status
       - name: Upload screenshots, video and trace
         if: always()
         uses: actions/upload-artifact@v4
