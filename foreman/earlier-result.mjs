@@ -14,7 +14,11 @@ const errors = (s) => [
   ...(s.specs || []).flatMap((sp) => sp.tests.flatMap((t) => t.results.map((r) => r.error?.message).filter(Boolean))),
   ...(s.suites || []).flatMap(errors),
 ];
-const all = (report?.suites || []).flatMap(errors).map((m) => m.replace(/\u001b\[[0-9;]*m/g, "").split("\n")[0].slice(0, 200));
+// A check with its own message (expect(total, "after the discount")) puts that message first.
+const all = (report?.suites || []).flatMap(errors).map((m) => {
+  const lines = m.replace(/\u001b\[[0-9;]*m/g, "").split("\n");
+  return (lines.find((l) => /^(Error: )?expect\(/.test(l)) || lines[0]).slice(0, 200);
+});
 const check = all.find((m) => /expect\(/.test(m));
 console.log(check
   ? `FOREMAN-EARLIER-BROKEN: ${process.argv[2]} ${process.env.FOREMAN_TEST_FILE}: ${check}`

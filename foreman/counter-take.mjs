@@ -64,7 +64,9 @@ const firstError = (report) => {
     ...(s.suites || []).flatMap(walk),
   ];
   const msg = (report?.suites || []).flatMap(walk)[0] || "";
-  return msg.replace(/\u001b\[[0-9;]*m/g, "").split("\n")[0].slice(0, 200);
+  // A check with its own message (expect(total, "after the discount")) puts that message first.
+  const lines = msg.replace(/\u001b\[[0-9;]*m/g, "").split("\n");
+  return (lines.find((l) => /^(Error: )?expect\(/.test(l)) || lines[0]).slice(0, 200);
 };
 // Only an assertion failing proves the test checks something. A click or navigation that timed
 // out (e.g. the criterion quoted a button label the test needs) proves nothing.
