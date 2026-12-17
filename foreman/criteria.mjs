@@ -57,6 +57,7 @@ export function headerProblem(source) {
     if (m) count[m[1]] = (count[m[1]] || 0) + 1;
     else if (line.trim() && !line.startsWith("//")) break;
   }
+  if (count["criterion-id"] > 1) return "its header names more than one criterion id";
   if (count["criterion-hash"] > 1 || count["criterion-text"] > 1) return "its header states the criterion more than once";
   const header = parseHeader(source);
   if (!header["criterion-text"]) return "its header has no foreman-criterion-text line";

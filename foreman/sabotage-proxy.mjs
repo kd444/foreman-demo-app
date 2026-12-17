@@ -9,6 +9,7 @@
 // The proxy also reports back what happened in the browser, so the attack can tell a real
 // HOLLOW test apart from a sabotage that did not work:
 //   GET /__foreman/ready  - the sabotage script ran on a page
+//   POST /__foreman/gone  - promised text was really there, and was removed
 //   GET /__foreman/miss   - the phrase was still visible after scrubbing (e.g. split across tags)
 //   GET /__foreman/dead   - a click on a promised control was swallowed (the dead-control attack)
 // The app never sees these requests, the proxy's port, or a Referer/Origin pointing at it.
@@ -34,6 +35,9 @@ const browserScript = (phrases, deadClicks = []) => `<script>(() => {
     }, true);
   }
   const norm = (s) => String(s || "").replace(/\\s+/g, " ").toLowerCase();
+  // Told at once and with a beacon, so a test that fails and closes the page can't lose the report.
+  let told = false;
+  const gone = () => { if (!told) { told = true; navigator.sendBeacon("/__foreman/gone"); } };
   const strip = (v) => {
     let out = v;
     for (const p of phrases) {
@@ -41,6 +45,7 @@ const browserScript = (phrases, deadClicks = []) => `<script>(() => {
       let i = out.toLowerCase().indexOf(lp);
       while (i >= 0) { out = out.slice(0, i) + out.slice(i + p.length); i = out.toLowerCase().indexOf(lp); }
     }
+    if (out !== v) gone();
     return out;
   };
   const ATTRS = ["placeholder", "aria-label", "alt", "title", "value"];
@@ -119,7 +124,7 @@ export const mutateJson = (body, targets) => {
 
 /**
  * Starts the proxy. Resolves with { server, stats } once listening, or rejects (e.g. EADDRINUSE).
- * stats.ready / stats.miss count reports from the browser. With apiTargets, JSON answers to the
+ * stats.ready / stats.gone / stats.miss count reports from the browser. With apiTargets, JSON answers to the
  * matching method + path have the promised value changed; stats.api records what happened.
  * @param {{ port: number, upstream: string, phrases: string[], apiTargets?: object[] }} opts
  */
@@ -127,9 +132,9 @@ export function startSabotageProxy({ port, upstream, phrases, apiTargets = [], d
   const target = new URL(upstream);
   const self = `http://localhost:${port}`;
   const script = browserScript(phrases, deadClicks);
-  const stats = { ready: 0, miss: 0, dead: 0, api: { matched: 0, mutated: 0, changes: [] } };
+  const stats = { ready: 0, gone: 0, miss: 0, dead: 0, api: { matched: 0, mutated: 0, changes: [] } };
   const server = http.createServer((req, res) => {
-    if (req.url === "/__foreman/ready" || req.url === "/__foreman/miss" || req.url === "/__foreman/dead") {
+    if (["/__foreman/ready", "/__foreman/gone", "/__foreman/miss", "/__foreman/dead"].includes(req.url)) {
       stats[req.url.slice("/__foreman/".length)] += 1;
       res.writeHead(204);
       return res.end();

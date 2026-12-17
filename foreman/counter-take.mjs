@@ -6,8 +6,9 @@
 //   node foreman/counter-take.mjs base <dir> # the code before the test existed (a checked-out worktree)
 //
 // SABOTAGE decides. For each quoted phrase on its own, the test is rerun with that phrase removed.
-//  - The test fails on an assertion (expect) for at least one phrase -> CAUGHT, step succeeds.
-//  - The test still passes for every phrase -> FOREMAN-HOLLOW, step fails.
+//  - The test fails on an assertion (expect) for every phrase, the phrase really was on the page and
+//    was removed, and the test passes through the same proxy with nothing broken -> CAUGHT, step succeeds.
+//  - The test still passes for a phrase -> FOREMAN-HOLLOW, step fails.
 //  - Anything else (the test failed on a click/navigation, the sabotage script never ran, the
 //    phrase was still visible after scrubbing, no test ran) -> FOREMAN-COUNTER-TAKE-ERROR, step
 //    fails, and Foreman reports "couldn't verify", never "proven" or "hollow".
@@ -78,6 +79,18 @@ const ran = (r) => r.stats && r.stats.expected + r.stats.unexpected > 0;
 // Every test skipped (test.skip / test.fixme) and Playwright exited 0: green whatever the page or
 // API does. That is a test that can never fail, so it counts as HOLLOW, not "couldn't verify".
 const skippedOnly = (r) => r.status === 0 && r.stats && !ran(r) && r.stats.skipped > 0;
+// A failure only counts when nothing but the break explains it. The proxy itself changes things (the
+// page's address, for one), so before crediting a test, run it through the same proxy with nothing
+// broken: it has to pass there. Ends the step as an error if it doesn't.
+const passesUnbroken = async () => {
+  const proxy = await startSabotageProxy({ port: PROXY_PORT, upstream: APP_URL, phrases: [] }).catch((e) =>
+    fail("FOREMAN-COUNTER-TAKE-ERROR", `could not start the sabotage proxy on port ${PROXY_PORT}: ${e.code || e.message}`));
+  const r = await runPlaywright({ cwd: process.cwd(), env: { FOREMAN_BASE_URL: `http://localhost:${PROXY_PORT}` }, outDir: "test-results/counter-take-control" });
+  proxy.server.close();
+  console.log(`Nothing broken: test ${!ran(r) ? "did not run" : r.stats.unexpected ? "failed" : "passed"}.`);
+  if (!ran(r)) fail("FOREMAN-COUNTER-TAKE-ERROR", `the test never ran with nothing broken (exit ${r.status})`);
+  if (r.stats.unexpected > 0) fail("FOREMAN-COUNTER-TAKE-ERROR", `the test also fails through Foreman's proxy with nothing broken, so its failure proves nothing (${firstError(r.report)})`);
+};
 const SKIPPED = "the test is skipped (test.skip or test.fixme), so it passes whatever the app does";
 
 if (mode === "sabotage") {
@@ -97,20 +110,22 @@ if (mode === "sabotage") {
       outDir: `test-results/counter-take-sabotage-${i + 1}`,
     });
     proxy.server.close();
-    const { ready, miss } = proxy.stats;
+    const { ready, gone, miss } = proxy.stats;
     const err = firstError(r.report);
-    console.log(`Sabotaged "${phrase}": test ${!ran(r) ? "did not run" : r.stats.unexpected ? "failed" : "passed"}; sabotage script ran on ${ready} page(s), phrase still visible on ${miss}.`);
+    console.log(`Sabotaged "${phrase}": test ${!ran(r) ? "did not run" : r.stats.unexpected ? "failed" : "passed"}; sabotage script ran on ${ready} page(s), removed the phrase on ${gone}, phrase still visible on ${miss}.`);
     if (skippedOnly(r)) outcomes.push({ phrase, kind: "passed", skipped: true });
     else if (!ran(r)) outcomes.push({ phrase, kind: "error", why: `the test never ran (exit ${r.status})` });
-    else if (r.stats.unexpected > 0 && isAssertion(err)) outcomes.push({ phrase, kind: "caught", why: err });
-    else if (r.stats.unexpected > 0) outcomes.push({ phrase, kind: "error", why: `the test failed before any assertion (${err})` });
+    else if (r.stats.unexpected > 0 && isAssertion(err) && gone > 0) outcomes.push({ phrase, kind: "caught", why: err });
+    else if (r.stats.unexpected > 0 && !isAssertion(err)) outcomes.push({ phrase, kind: "error", why: `the test failed before any assertion (${err})` });
     else if (ready === 0) outcomes.push({ phrase, kind: "error", why: "the sabotage script never ran on the page" });
     else if (miss > 0) outcomes.push({ phrase, kind: "error", why: "the phrase was still visible after sabotage (for example split across tags)" });
+    else if (r.stats.unexpected > 0) outcomes.push({ phrase, kind: "error", why: `the promised text never appeared, so the break never happened; the test failed on something else (${err})` });
     else outcomes.push({ phrase, kind: "passed" });
   }
   // Every promised phrase must be caught on its own (criteria.mjs decideEveryValue).
   const d = decideEveryValue(outcomes.map((o) => ({ ...o, label: `"${o.phrase}"` })));
   if (d.marker === "FOREMAN-COUNTER-TAKE-CAUGHT") {
+    await passesUnbroken();
     say("FOREMAN-COUNTER-TAKE-CAUGHT", `the test failed as it should with each promised phrase removed: ${d.caught.map((o) => `${o.label}: ${o.why}`).join("; ")}`);
     process.exit(0);
   }
@@ -123,7 +138,7 @@ if (mode === "sabotage") {
 
 // Controls the criterion promises work (criteria.mjs clickTargets: "clicks 'Clear completed'"): for
 // each one on its own, rerun the test with that control on screen but doing nothing. Only an
-// assertion failing counts as caught; if the test never clicked the control, the break never
+// assertion failing after a swallowed click counts as caught; if the test never clicked the control, the break never
 // happened, which is an error, never HOLLOW.
 if (mode === "click") {
   const targets = JSON.parse(process.env.FOREMAN_CLICK_TARGETS || "[]");
@@ -147,13 +162,14 @@ if (mode === "click") {
     console.log(`Made "${target}" do nothing: test ${!ran(r) ? "did not run" : r.stats.unexpected ? "failed" : "passed"}; page script ran on ${ready} page(s), ${dead} click(s) on "${target}" swallowed.`);
     if (skippedOnly(r)) outcomes.push({ target, kind: "passed", skipped: true });
     else if (!ran(r)) outcomes.push({ target, kind: "error", why: `the test never ran (exit ${r.status})` });
-    else if (r.stats.unexpected > 0 && isAssertion(err)) outcomes.push({ target, kind: "caught", why: err });
-    else if (r.stats.unexpected > 0) outcomes.push({ target, kind: "error", why: `the test failed before any assertion (${err})` });
+    else if (r.stats.unexpected > 0 && isAssertion(err) && dead > 0) outcomes.push({ target, kind: "caught", why: err });
+    else if (r.stats.unexpected > 0 && !isAssertion(err)) outcomes.push({ target, kind: "error", why: `the test failed before any assertion (${err})` });
     else if (dead === 0) outcomes.push({ target, kind: "error", why: `the test never clicked "${target}", so the break never happened` });
     else outcomes.push({ target, kind: "passed" });
   }
   const d = decideEveryValue(outcomes.map((o) => ({ ...o, label: `"${o.target}"` })));
   if (d.marker === "FOREMAN-COUNTER-TAKE-CAUGHT") {
+    await passesUnbroken();
     say("FOREMAN-COUNTER-TAKE-CAUGHT", `the test failed as it should with each promised control doing nothing: ${d.caught.map((o) => `${o.label}: ${o.why}`).join("; ")}`);
     process.exit(0);
   }
@@ -199,6 +215,7 @@ if (mode === "api") {
   // Every promised value must be caught on its own (criteria.mjs decideEveryValue).
   const d = decideEveryValue(outcomes);
   if (d.marker === "FOREMAN-COUNTER-TAKE-CAUGHT") {
+    await passesUnbroken();
     say("FOREMAN-COUNTER-TAKE-CAUGHT", `the test failed as it should with each promised value changed: ${d.caught.map((o) => `${o.label} to ${JSON.stringify(o.to)}: ${o.why}`).join("; ")}`);
     process.exit(0);
   }
