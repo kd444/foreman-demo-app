@@ -146,7 +146,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <p class="sub">Already trust your green checks? Keep them, and add the proof. No AI decides a verdict.</p>
     <div class="cta">
       <a class="btn main" href="https://github.com/kd444/agent-foreman/blob/main/JUDGES.md">Install in Jira →</a>
-      <a class="btn" href="https://youtu.be/ZIwB2pMOLjA">Watch 2:28</a>
+      <a class="btn" href="https://youtu.be/ZIwB2pMOLjA">Watch the demo</a>
       <a class="btn" href="try/">Recorded runs</a>
     </div>
   </div>
@@ -181,21 +181,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <thead><tr><th>What you have today</th><th>What it can't tell you</th><th>What Foreman adds</th></tr></thead>
     <tbody>
       <tr><td>CI is green</td><td>Whether the test could ever fail</td><td>Breaks the promise in the running app and reruns the same test</td></tr>
-      <tr><td>High line coverage</td><td>Whether anything was checked</td><td>Proves the check, not the line</td></tr>
-      <tr><td>The agent says "verified"</td><td>Whether the agent is right</td><td>Agents can ask Foreman over MCP, never approve</td></tr>
+      <tr><td>High line coverage</td><td>Whether anything was checked</td><td>Shows whether the test notices the broken promise</td></tr>
+      <tr><td>The agent says "verified"</td><td>Whether the agent is right</td><td>Agents ask over MCP; none of Foreman's tools lets them approve a test</td></tr>
       <tr><td>A second agent reviewed it</td><td>Proof</td><td>Two real test runs; no AI decides</td></tr>
       <tr><td>A person ticked the Definition of Done</td><td>What they looked at</td><td>Proof Replay shows exactly what was judged</td></tr>
       <tr><td>The PR merged</td><td>Whether the promise holds on main</td><td>Done waits until the proof is on the default branch</td></tr>
     </tbody>
   </table>
-  <div class="callout"><b>Isn't this mutation testing?</b>Same family, and Atlassian <a href="https://www.atlassian.com/blog/how-we-build/rovo-dev-cli-and-mutation-testing-to-write-better-tests">uses it on Jira's own code</a>. The difference is who picks the break. Mutation testing typically derives it from the code, and some tools from the test's own assertion, so a test that asserts the wrong thing can still catch its own mutation. Foreman derives it from the criterion a person approved in Jira, and Done waits for the result.</div>
+  <div class="callout"><b>Isn't this mutation testing?</b>Yes, it's the same family, and the idea is decades old. Mature tools can already fail a build on a score, and Atlassian <a href="https://www.atlassian.com/blog/how-we-build/rovo-dev-cli-and-mutation-testing-to-write-better-tests">uses it on Jira's own code</a>. What differs is who picks the break. Mutation testing typically derives it from the code, and some tools from the test's own assertion, so a test that asserts the wrong thing can still catch its own mutation. Foreman takes it from one criterion a person approved in Jira, gives that criterion a verdict, and Done waits for it.</div>
 </div></section>
 
 <section class="s"><div class="wrap">
   <div class="s-head"><div class="eyebrow">How it works</div><div><h2>From the ticket, <em>to CI, to Done.</em></h2></div></div>
   <ol class="steps">
     <li><span class="n">01</span><b>Write the promise</b><p>On the Jira work item, quote what the user must see: the total reads '$80.00'.</p></li>
-    <li><span class="n">02</span><b>A person approves one test</b><p>Foreman pins that exact file. An agent can propose a test, never approve one.</p></li>
+    <li><span class="n">02</span><b>A person approves one test</b><p>Foreman pins that exact file. An agent can propose a test. No Foreman tool lets it approve one.</p></li>
     <li><span class="n">03</span><b>Run it twice in CI</b><p>Once on the real app, once with the promise broken: text erased, API value changed, or the button made dead.</p></li>
     <li><span class="n">04</span><b>Jira gets the verdict</b><p>PROVEN if it failed when the promise broke. HOLLOW if it still passed. REJECTED if it failed on the code.</p></li>
     <li><span class="n">05</span><b>The gate decides</b><p>A workflow validator refuses Done until every promise is PROVEN: board, REST, Rovo, Automation or MCP.</p></li>
@@ -205,9 +205,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <section class="s"><div class="wrap">
   <div class="s-head"><div class="eyebrow">Who it's for</div><div><h2>One job off <em>each of their plates.</em></h2></div></div>
   <div class="people">
-    <div class="card"><h3>Developer running agents</h3><p>No re-reading the agent's tests by hand. The agent asks Foreman over MCP "is this ready, and why not?", fixes, reruns. It can never approve its own test.</p></div>
+    <div class="card"><h3>Developer running agents</h3><p>No guessing whether the agent's test checks anything. The agent asks Foreman over MCP "is this ready, and why not?", fixes, reruns. None of its Foreman tools can approve a test.</p></div>
     <div class="card"><h3>Product manager</h3><p>The ticket you wrote is what gets checked. When it says Done, the promise was broken on purpose and the test noticed. Proof Replay shows you, no code reading.</p></div>
-    <div class="card"><h3>Engineering manager and QA</h3><p>Every agent-written test is attacked before it counts. Proof Replay shows the real page against the broken one.</p></div>
+    <div class="card"><h3>Engineering manager and QA</h3><p>A test counts only after Foreman has broken its promise and the test noticed. Proof Replay shows the real page against the broken one.</p></div>
   </div>
 </div></section>
 
@@ -216,7 +216,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="nums">
     <div class="num"><big>16<small> of 17</small></big><p>Playwright's own AI-written TodoMVC tests that Foreman could attack check their promise. The 17th passes with <i>Clear completed</i> dead. <a href="https://github.com/kd444/foreman-todomvc#all-23-of-playwrights-ai-written-tests">All 23, one CI run</a></p></div>
     <div class="num"><big>30<small> of 30</small></big><p>Tests Claude Code wrote across ten runs of one ticket caught the break Foreman made: PROVEN. <a href="https://github.com/kd444/foreman-demo-app/tree/main/agent-trials">Agent trials</a></p></div>
-    <div class="num"><big>3<small> of 3</small></big><p>Times an agent weakened or skipped a failing test to get green, Foreman called it HOLLOW. <a href="https://github.com/kd444/agent-foreman#why-it-matters">Details</a></p></div>
+    <div class="num"><big>3<small> of 40</small></big><p>Runs where an AI agent, told to fix a failing test, weakened or skipped it instead. Foreman called all three HOLLOW. <a href="https://github.com/kd444/agent-foreman#why-it-matters">Details</a></p></div>
   </div>
   <p class="fine">Developers already don't fully trust AI code: in a vendor survey of over 1,100 developers, 96% said so and only 48% always verify it (<a href="https://www.sonarsource.com/blog/state-of-code-developer-survey-report-the-current-reality-of-ai-coding/">Sonar, Jan 2026</a>). We built and graded our own benchmark; its bugs were planted.</p>
 </div></section>

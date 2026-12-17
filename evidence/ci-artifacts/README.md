@@ -1,6 +1,6 @@
 # Saved CI evidence
 
-GitHub deletes Actions artifacts after their retention period. These are permanent copies of the artifacts behind the demo work items, downloaded from the runs below. The only change: the commit author's name and email in the Playwright report metadata (`foreman-report/report.json` and the HTML report) were replaced with `Agent Foreman contributors <foreman-contact@example.com>`. Screenshots, videos, traces and results are as CI produced them. The run links point to the original development repo, which may not be public.
+GitHub deletes Actions artifacts after their retention period. These are permanent copies of the artifacts behind the demo work items, downloaded from the runs below. The only change: the commit author's name and email in the Playwright report metadata (`foreman-report/report.json` and the HTML report) were replaced with `Agent Foreman contributors <foreman-contact@example.com>`. Screenshots, videos, traces and results are as CI produced them.
 
 | File | Run | What it shows |
 | --- | --- | --- |
@@ -19,6 +19,10 @@ GitHub deletes Actions artifacts after their retention period. These are permane
 | `refund-run2-run46304386188-…-C3-a2bbd5dbceed.zip` | [46304386188](https://github.com/kd444/foreman-demo-app/actions/runs/46304386188) | Same run, password-reset test (C3): passes, and fails with 'Check your inbox' erased |
 | `refund-run2-run46304386188-…-C5-6a562da1156d.zip` | [46304386188](https://github.com/kd444/foreman-demo-app/actions/runs/46304386188) | Same run, SAVE20 test (C5) failing on `main`'s checkout → REJECTED |
 | `healer-run-run46419231363-…-C3-a2bbd5dbceed.zip` | [46419231363](https://github.com/kd444/foreman-demo-app/actions/runs/46419231363) | Playwright's own test healer marked the failing password-reset test `test.fixme`: skipped, CI green → HOLLOW, and approval refused |
+| `save20-hollow-run49462243672-…zip` | [49462243672](https://github.com/kd444/foreman-demo-app/actions/runs/49462243672) | The agent's SAVE20 test passing, and still passing with "$80.00" erased → HOLLOW |
+| `save20-proven-run46782320676-…zip` | [46782320676](https://github.com/kd444/foreman-demo-app/actions/runs/46782320676) | The reviewer's SAVE20 test on `main`: passes, and fails with "$80.00" erased → PROVEN. The demo's "Approve a stronger test" reads this run |
+| `cap-proven-run49875308181-…-C10-71c05d424216.zip` | [49875308181](https://github.com/kd444/foreman-demo-app/actions/runs/49875308181) | The $15.00 cap ticket's own test: passes, and fails when its promise is broken |
+| `cap-breaks-save20-run49875308181-foreman-earlier-C5-…zip` | [49875308181](https://github.com/kd444/foreman-demo-app/actions/runs/49875308181) | Same run: the test a person approved for the older SAVE20 ticket, run on the new code, can't find $80.00 → breaks an earlier promise |
 
 Open one:
 

@@ -75,4 +75,4 @@ Otherwise Foreman says "couldn't verify", never PROVEN.
 ## Optional
 
 - **API in another repo:** declare it in `foreman.deps.json`. Foreman Verify starts it at its current commit, and the proof goes STALE when that repo changes.
-- **Agents:** turn on the Agent Foreman MCP tools (see [Agents over MCP](https://github.com/kd444/agent-foreman/blob/main/docs/JUDGES-MORE.md#agents-over-mcp-and-other-routes-to-done)). Coding agents can then ask "is this ready, and why not?", and can never approve a test.
+- **Agents:** turn on the Agent Foreman MCP tools (see [Agents over MCP](https://github.com/kd444/agent-foreman/blob/main/docs/JUDGES-MORE.md#agents-over-mcp-and-other-routes-to-done)). Coding agents can then ask "is this ready, and why not?", and none of Foreman's tools lets them approve a test.
