@@ -188,7 +188,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <tr><td>The PR merged</td><td>Whether the promise holds on main</td><td>Done waits until the proof is on the default branch</td></tr>
     </tbody>
   </table>
-  <div class="callout"><b>Isn't this mutation testing?</b>Same family, and Atlassian <a href="https://www.atlassian.com/blog/how-we-build/rovo-dev-cli-and-mutation-testing-to-write-better-tests">uses it on Jira's own code</a>. The difference is who picks the break. Mutation testing typically derives it from the code, and some tools from the test's own assertion, so a test that asserts the wrong thing can still catch its own mutation. Foreman derives it from the criterion a person approved in Jira, and Done waits for the result.</div>
+  <div class="callout"><b>Isn't this mutation testing?</b>Yes, it's the same family, and the idea is decades old. Mature tools can already fail a build on a score, and Atlassian <a href="https://www.atlassian.com/blog/how-we-build/rovo-dev-cli-and-mutation-testing-to-write-better-tests">uses it on Jira's own code</a>. What differs is who picks the break. Mutation testing typically derives it from the code, and some tools from the test's own assertion, so a test that asserts the wrong thing can still catch its own mutation. Foreman takes it from one criterion a person approved in Jira, gives that criterion a verdict, and Done waits for it.</div>
 </div></section>
 
 <section class="s"><div class="wrap">

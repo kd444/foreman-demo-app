@@ -57,9 +57,12 @@
 ## How it works, and why you can trust it
 
 **Isn't this just mutation testing?**
-- **The family is mutation testing.** Mutation testing changes the code and checks whether the tests notice.
+- **It's the same family, and the idea isn't ours.** Mutation testing usually changes the code and checks whether the tests notice.
 - **What Foreman changes instead is the acceptance criterion's own promise.** That means the text the criterion says the user sees, or the value it says the API returns. It changes it at the page or API boundary, so it works for any language with no instrumentation.
-- **The result is a gate on Jira's Done, not a report.** A test that can't notice the promise breaking can't close the ticket.
+- **The verdict belongs to the ticket.** Mature mutation tools can fail a build on a score for the whole suite. Foreman gives each Jira criterion its own verdict, and a workflow validator keeps that ticket out of Done until it's proven.
+
+**AI reviewers can already check a pull request against the ticket. What's different?**
+- They read the ticket and the code and give an opinion, which is useful. Foreman runs the approved test twice, once with the promise broken, and reports what happened. No AI decides the verdict.
 
 **Do coding agents really write hollow tests?**
 - **Usually not, and our benchmark agrees:** Claude models mostly wrote honest tests.
