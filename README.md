@@ -39,7 +39,7 @@ Step names are read by the Agent Foreman app, so they stay exactly as below.
 | Integrity check | Fails if the run changed Foreman's own files |
 | Proof Reel | Stacks the two recordings into a looping clip that Jira shows |
 
-Only an assertion failure counts as caught. A click that broke, or a sabotage that didn't take effect, is "couldn't verify", never PROVEN. The test under attack is the committed one, so an edited test is judged on its own branch before anyone approves it.
+Only an assertion failure counts as caught, and only if two more things hold: the break really happened (the text was there and was removed, the API value was changed, or the button was clicked and did nothing), and the same test passes through Foreman's proxy with nothing broken. Anything else is "couldn't verify", never PROVEN. That shows the test fails with the break and passes without it; a flaky test can still do both by chance. The test under attack is the committed one, so an edited test is judged on its own branch before anyone approves it.
 
 Run it locally:
 

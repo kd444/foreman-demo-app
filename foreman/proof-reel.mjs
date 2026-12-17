@@ -149,10 +149,10 @@ try {
   const hollow = Boolean(sab) && sabOutcome === "failure";
   const CAP = 40;
   const caption = useClick
-    ? `The test passed whether “${clickTarget}” worked or not, so it never checked it.`
+    ? `The test passed whether “${clickTarget}” worked or not, so it would not catch this break.`
     : phrase
-    ? `The test passed with and without “${phrase}”, so it never checked it.`
-    : "The test passed with and without the promised text, so it never checked it.";
+    ? `The test passed with and without “${phrase}”, so it would not catch this break.`
+    : "The test passed with and without the promised text, so it would not catch this break.";
   const capW = parts.length === 2 ? SIDE_W * 2 + 12 : SIDE_W;
   const capFilter = hollow
     ? `,pad=${capW}:${h + CAP}:0:0:color=0x7F1D1D,drawtext=fontfile='${esc(FONT)}':textfile='${esc(textFile("cap", caption))}':fontsize=17:fontcolor=white:x=(w-tw)/2:y=${h + 11}`

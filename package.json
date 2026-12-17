@@ -5,7 +5,8 @@
   "description": "Tiny demo app used to show Agent Foreman verifying acceptance criteria in CI.",
   "scripts": {
     "start": "node server.js",
-    "test:foreman": "playwright test tests/foreman"
+    "test:foreman": "playwright test tests/foreman",
+    "test:kit": "node --test test/*.test.mjs"
   },
   "license": "MIT",
   "devDependencies": {
