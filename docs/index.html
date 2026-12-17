@@ -140,8 +140,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <section class="hero">
   <div>
     <div class="eyebrow">A Forge app for Jira · Playwright on GitHub Actions</div>
-    <h1>The ticket decides what gets broken. <em>Not the test.</em></h1>
-    <p class="line1">Foreman breaks the app where the ticket's promise lives. If the agent's test still passes, the test is hollow and Done is refused.</p>
+    <h1>Break the ticket's promise. <em>Still green? No Done.</em></h1>
+    <p class="line1">The ticket decides what gets broken, not the test. If the test a person approved still passes, it's hollow and Jira refuses Done.</p>
     <p class="sub">A weak test we wrote checks that <b>“Code SAVE20 applied”</b> shows. The ticket promised <b>the total reads $80.00</b>. Foreman erases $80.00, the test stays green: hollow, <a href="https://github.com/kd444/foreman-demo-app/actions/runs/49462243672">in a real CI run</a>. A tool that corrupts what the test asserts would corrupt “Code SAVE20 applied”, watch the test fail, and score it strong.</p>
     <p class="sub">Already trust your green checks? Keep them, and add the proof. No AI decides a verdict.</p>
     <div class="cta">
