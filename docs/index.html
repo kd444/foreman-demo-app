@@ -123,6 +123,7 @@ ul.lim li::before{content:"";position:absolute;left:0;top:27px;width:14px;height
 
 footer{border-top:1px solid var(--ink);padding:28px 0 48px;font:400 13px/1.6 var(--mono);color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.pics figcaption .tag{flex:none}
 </style>
 </head>
 <body>
@@ -140,10 +141,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <section class="hero">
   <div>
     <div class="eyebrow">A Forge app for Jira · Playwright on GitHub Actions</div>
-    <h1>The ticket decides what gets broken. <em>Not the test.</em></h1>
-    <p class="line1">Foreman breaks the very thing the ticket promised. If the test a person approved for it still passes, that test is hollow and Jira refuses Done.</p>
-    <p class="sub">A weak test we wrote checks that <b>“Code SAVE20 applied”</b> shows. The ticket promised <b>the total reads $80.00</b>. Foreman erases $80.00, the test stays green: hollow, <a href="https://github.com/kd444/foreman-demo-app/actions/runs/49462243672">in a real CI run</a>. A tool that corrupts what the test asserts would corrupt “Code SAVE20 applied”, watch the test fail, and score it strong.</p>
-    <p class="sub">Already trust your green checks? Keep them, and add the proof. No AI decides a verdict.</p>
+    <h1>We break your app to see if <em>the test notices.</em></h1>
+    <p class="line1">Foreman breaks the very thing a Jira ticket promised, then reruns the test a person approved for it. If the test still passes, Jira refuses Done.</p>
+    <p class="sub">For example, a ticket says <b>the total reads $80.00</b>. Our demo test only checks that <b>“Code SAVE20 applied”</b> appears. Foreman erases the $80.00 and the test still passes (<a href="https://github.com/kd444/foreman-demo-app/actions/runs/49462243672">real CI run</a>), so the ticket can't close. We call a test like that hollow.</p>
+    <p class="sub">No AI decides the verdict. It comes from two real test runs.</p>
     <div class="cta">
       <a class="btn main" href="https://github.com/kd444/agent-foreman/blob/main/JUDGES.md">Install in Jira →</a>
       <a class="btn" href="https://youtu.be/ZIwB2pMOLjA">Watch the demo</a>
@@ -154,29 +155,29 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="monitor" role="img" aria-label="Two tests run with the price erased. One stays flat: hollow. One spikes: proven.">
     <div class="hd"><span>Promise: total reads "$80.00"</span><span>Then "$80.00" is erased</span></div>
     <div class="ch">
-      <div class="who"><span>A test that never checks the price</span><span class="tag hollow">HOLLOW</span></div>
+      <div class="who"><span>A test that misses the break</span><span class="tag hollow">HOLLOW</span></div>
       <svg viewBox="0 0 400 70" aria-hidden="true"><line class="brk" x1="200" y1="4" x2="200" y2="66"/><text class="brk-t" x="194" y="13" text-anchor="end">PRICE ERASED</text><path class="trace calm" d="M4 40 H200"/><path class="trace flat" d="M200 40 H396"/></svg>
-      <div class="note">Stayed green with the price gone. It never checked the price.</div>
+      <div class="note">Still passed with the price gone.</div>
     </div>
     <div class="ch">
       <div class="who"><span>A test that checks it</span><span class="tag proven">PROVEN</span></div>
       <svg viewBox="0 0 400 70" aria-hidden="true"><line class="brk" x1="200" y1="4" x2="200" y2="66"/><text class="brk-t" x="194" y="13" text-anchor="end">PRICE ERASED</text><path class="trace calm" d="M4 40 H200"/><path class="trace alive" d="M200 40 L218 6 L240 66 L258 40 H396"/></svg>
-      <div class="note">Failed the moment the price was erased. It can fail, so it counts.</div>
+      <div class="note">Failed once the price was erased, so it counts.</div>
     </div>
   </div>
 </section>
 </div>
 
 <section class="s"><div class="wrap">
-  <div class="s-head"><div class="eyebrow">Recorded in CI</div><div><h2>Same checkout. <em>One test notices.</em></h2><p>Playwright's own recordings from Foreman Verify: the real page, then the same page with the promised text erased.</p></div></div>
+  <div class="s-head"><div class="eyebrow">Recorded in CI</div><div><h2>Two tests on the same checkout</h2><p>Recorded in GitHub Actions. Each clip shows the real page, then the same page with the $80.00 erased.</p></div></div>
   <div class="pics">
-    <figure><img src="images/hollow.webp" alt="The checkout shows $80.00. Foreman erases it, and the agent's test still passes." width="852" height="508" loading="lazy"><figcaption><span class="tag hollow">HOLLOW</span><span>Passed with "$80.00" erased. Jira refuses Done.</span></figcaption></figure>
-    <figure><img src="images/proven.gif" alt="A reviewer's test passes on the fixed build and fails once $80.00 is erased." width="960" height="540" loading="lazy"><figcaption><span class="tag proven">PROVEN</span><span>Fails once "$80.00" is erased. Done is allowed.</span></figcaption></figure>
+    <figure><img src="try/recordings/wrong-text.webp" alt="The checkout shows $80.00. Foreman erases it, and the confirmation-message test still passes." width="852" height="412" style="aspect-ratio:852/412;object-fit:cover;object-position:top" loading="lazy"><figcaption><span class="tag hollow">HOLLOW</span><span>Checks the confirmation message. Still passed with "$80.00" erased.</span></figcaption></figure>
+    <figure><img src="try/recordings/honest-fix.webp" alt="A test that checks the total passes on the real page and fails once $80.00 is erased." width="852" height="412" style="aspect-ratio:852/412;object-fit:cover;object-position:top" loading="lazy"><figcaption><span class="tag proven">PROVEN</span><span>Checks the total. Failed once "$80.00" was erased.</span></figcaption></figure>
   </div>
 </div></section>
 
 <section class="s"><div class="wrap">
-  <div class="s-head"><div class="eyebrow">The gap</div><div><h2>What a green check <em>can't</em> tell you</h2><p>Every check you run today is worth keeping. None of them tells you whether the test could ever fail.</p></div></div>
+  <div class="s-head"><div class="eyebrow">The gap</div><div><h2>What a green check <em>can't</em> tell you</h2><p>Keep every check you have. This is what each one leaves open.</p></div></div>
   <table class="ledger">
     <thead><tr><th>What you have today</th><th>What it can't tell you</th><th>What Foreman adds</th></tr></thead>
     <tbody>
@@ -188,11 +189,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <tr><td>The PR merged</td><td>Whether the promise holds on main</td><td>Done waits until the proof is on the default branch</td></tr>
     </tbody>
   </table>
-  <div class="callout"><b>Isn't this mutation testing?</b>Yes, it's the same family, and the idea is decades old. Mature tools can already fail a build on a score, and Atlassian <a href="https://www.atlassian.com/blog/how-we-build/rovo-dev-cli-and-mutation-testing-to-write-better-tests">uses it on Jira's own code</a>. What differs is who picks the break. Mutation testing typically derives it from the code, and some tools from the test's own assertion, so a test that asserts the wrong thing can still catch its own mutation. Foreman takes it from one criterion a person approved in Jira, gives that criterion a verdict, and Done waits for it.</div>
+  <div class="callout"><b>Isn't this mutation testing?</b>Yes, and the idea is decades old. Atlassian <a href="https://www.atlassian.com/blog/how-we-build/rovo-dev-cli-and-mutation-testing-to-write-better-tests">uses it on Jira's own code</a>. Most tools choose what to break from the code, and some from the test itself. Foreman takes it from the Jira criterion a person approved, and Done waits for the result.</div>
 </div></section>
 
 <section class="s"><div class="wrap">
-  <div class="s-head"><div class="eyebrow">How it works</div><div><h2>From the ticket, <em>to CI, to Done.</em></h2></div></div>
+  <div class="s-head"><div class="eyebrow">How it works</div><div><h2>Five steps from ticket to Done</h2></div></div>
   <ol class="steps">
     <li><span class="n">01</span><b>Write the promise</b><p>On the Jira work item, quote what the user must see: the total reads '$80.00'.</p></li>
     <li><span class="n">02</span><b>A person approves one test</b><p>Foreman pins that exact file. An agent can propose a test. No Foreman tool lets it approve one.</p></li>
@@ -203,7 +204,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </div></section>
 
 <section class="s"><div class="wrap">
-  <div class="s-head"><div class="eyebrow">Who it's for</div><div><h2>One job off <em>each of their plates.</em></h2></div></div>
+  <div class="s-head"><div class="eyebrow">Who it's for</div><div><h2>Teams that let agents write code and tests</h2></div></div>
   <div class="people">
     <div class="card"><h3>Developer running agents</h3><p>No guessing whether the agent's test checks anything. The agent asks Foreman over MCP "is this ready, and why not?", fixes, reruns. None of its Foreman tools can approve a test.</p></div>
     <div class="card"><h3>Product manager</h3><p>The ticket you wrote is what gets checked. When it says Done, the promise was broken on purpose and the test noticed. Proof Replay shows you, no code reading.</p></div>
@@ -212,7 +213,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </div></section>
 
 <section class="s"><div class="wrap">
-  <div class="s-head"><div class="eyebrow">What we measured</div><div><h2>Real runs, <em>linked.</em></h2></div></div>
+  <div class="s-head"><div class="eyebrow">What we measured</div><div><h2>What happened when we ran it on real tests</h2></div></div>
   <div class="nums">
     <div class="num"><big>16<small> of 17</small></big><p>Playwright's own AI-written TodoMVC tests that Foreman could attack check their promise. The 17th passes with <i>Clear completed</i> dead. <a href="https://github.com/kd444/foreman-todomvc#all-23-of-playwrights-ai-written-tests">All 23, one CI run</a></p></div>
     <div class="num"><big>30<small> of 30</small></big><p>Tests Claude Code wrote across ten runs of one ticket caught the break Foreman made: PROVEN. <a href="https://github.com/kd444/foreman-demo-app/tree/main/agent-trials">Agent trials</a></p></div>
@@ -222,8 +223,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </div></section>
 
 <section class="s"><div class="wrap">
-  <div class="s-head"><div class="eyebrow">Why now</div><div><h2>In one study, 80.2% of agents' test-file patches had <em>weak or no explicit oracle signals</em></h2>
-    <p>Oracle signals are checks, such as assertions. Researchers classified 86,156 test-file patches from five coding agents, in 2,807 GitHub repositories, by their syntax. This is not a HOLLOW rate. <a href="https://arxiv.org/abs/2606.18168">Read the study (June 2026)</a></p></div></div>
+  <div class="s-head"><div class="eyebrow">Why now</div><div><h2>Agents now write a lot of tests. Many check very little.</h2>
+    <p>One study sorted 86,156 test changes by five coding agents into code patterns. 80.2% had weak checks or none that the patterns could find. That isn't a count of hollow tests, but it is why we built this. <a href="https://arxiv.org/abs/2606.18168">Read the study (June 2026)</a></p></div></div>
   <div class="cta" style="margin-top:32px">
     <a class="btn main" href="https://github.com/kd444/agent-foreman/blob/main/JUDGES.md">Install in Jira →</a>
     <a class="btn" href="try/">Recorded runs, no install</a>
