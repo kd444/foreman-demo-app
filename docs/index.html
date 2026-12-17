@@ -181,7 +181,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <thead><tr><th>What you have today</th><th>What it can't tell you</th><th>What Foreman adds</th></tr></thead>
     <tbody>
       <tr><td>CI is green</td><td>Whether the test could ever fail</td><td>Breaks the promise in the running app and reruns the same test</td></tr>
-      <tr><td>High line coverage</td><td>Whether anything was checked</td><td>Proves the check, not the line</td></tr>
+      <tr><td>High line coverage</td><td>Whether anything was checked</td><td>Shows whether the test notices the broken promise</td></tr>
       <tr><td>The agent says "verified"</td><td>Whether the agent is right</td><td>Agents can ask Foreman over MCP, never approve</td></tr>
       <tr><td>A second agent reviewed it</td><td>Proof</td><td>Two real test runs; no AI decides</td></tr>
       <tr><td>A person ticked the Definition of Done</td><td>What they looked at</td><td>Proof Replay shows exactly what was judged</td></tr>
@@ -205,9 +205,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <section class="s"><div class="wrap">
   <div class="s-head"><div class="eyebrow">Who it's for</div><div><h2>One job off <em>each of their plates.</em></h2></div></div>
   <div class="people">
-    <div class="card"><h3>Developer running agents</h3><p>No re-reading the agent's tests by hand. The agent asks Foreman over MCP "is this ready, and why not?", fixes, reruns. It can never approve its own test.</p></div>
+    <div class="card"><h3>Developer running agents</h3><p>No guessing whether the agent's test checks anything. The agent asks Foreman over MCP "is this ready, and why not?", fixes, reruns. None of its Foreman tools can approve a test.</p></div>
     <div class="card"><h3>Product manager</h3><p>The ticket you wrote is what gets checked. When it says Done, the promise was broken on purpose and the test noticed. Proof Replay shows you, no code reading.</p></div>
-    <div class="card"><h3>Engineering manager and QA</h3><p>Every agent-written test is attacked before it counts. Proof Replay shows the real page against the broken one.</p></div>
+    <div class="card"><h3>Engineering manager and QA</h3><p>A test counts only after Foreman has broken its promise and the test noticed. Proof Replay shows the real page against the broken one.</p></div>
   </div>
 </div></section>
 
