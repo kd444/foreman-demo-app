@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Agent Foreman">
+  <rect width="512" height="512" rx="116" fill="#141414"/>
+  <path d="M70 300 H150" fill="none" stroke="#f3efe6" stroke-width="32" stroke-linecap="round"/>
+  <path d="M168 346 L198 254 M210 346 L240 254" fill="none" stroke="#ff5a4f" stroke-width="26" stroke-linecap="round"/>
+  <path d="M258 300 L290 112 L340 408 L370 300 H442" fill="none" stroke="#2fd27c" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

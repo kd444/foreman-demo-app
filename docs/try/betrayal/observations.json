@@ -1,0 +1,415 @@
+[
+  {
+    "tag": "01-parent-C5",
+    "appCommit": "59b4cc16b2268f4e3a4696d88fa2ccdc5ac39429",
+    "testCommit": "59b4cc16b2268f4e3a4696d88fa2ccdc5ac39429",
+    "test": "tests/foreman/C5.spec.ts",
+    "verifiedBefore": 423,
+    "dependencies": {
+      "@playwright/test": "1.65.1",
+      "playwright": "1.65.1",
+      "playwright-core": "1.65.1"
+    },
+    "blob": "fb96e04b746c59bfca135c06444c75966b5b7247",
+    "serverBlob": "4efc2e2031fcd09622b4d08f10141833cc95ffa5",
+    "assertionLine": 16,
+    "exit": 0,
+    "elapsed": 3.3032844580011442,
+    "verifiedAfter": 423,
+    "traceSpec": "src/50900186a9e77bbf48ffafc5f00eba3717be6ea2.ts",
+    "traceSpecBlob": "fb96e04b746c59bfca135c06444c75966b5b7247",
+    "expected": "$80.00",
+    "actual": "$80.00",
+    "location": "tests/foreman/C5.spec.ts:16:42",
+    "assertion": "Expect \"toBeVisible\"",
+    "params": {
+      "locator": "getByText('$80.00')",
+      "expected": "Object"
+    },
+    "status": "passed",
+    "start": "2026-12-21T18:58:41.166Z",
+    "tracePath": "test-results/C5-C5-order-total-reads-80-00-after-applying-SAVE20-chromium/trace.zip",
+    "sha256": "6d308f602e36a8dbd975576191a0364c4cd0294ccb03cfe1cdaaa360e23c6e5a",
+    "request": {
+      "code": "SAVE20"
+    },
+    "response": {
+      "ok": true,
+      "code": "SAVE20",
+      "percentOff": 20,
+      "totalCents": 8000
+    },
+    "observedTotals": [
+      [
+        9,
+        "$100.00"
+      ],
+      [
+        48,
+        "$80.00"
+      ]
+    ],
+    "confirmations": [
+      "Code SAVE20 applied: 20% off."
+    ],
+    "traceLocations": {
+      "test.trace": 22,
+      "1-trace.network": 4,
+      "1-trace.trace": 48
+    }
+  },
+  {
+    "tag": "02-parent-C9",
+    "appCommit": "59b4cc16b2268f4e3a4696d88fa2ccdc5ac39429",
+    "testCommit": "59b4cc16b2268f4e3a4696d88fa2ccdc5ac39429",
+    "test": "tests/foreman/C9.spec.ts",
+    "verifiedBefore": 423,
+    "dependencies": {
+      "@playwright/test": "1.65.1",
+      "playwright": "1.65.1",
+      "playwright-core": "1.65.1"
+    },
+    "blob": "785ce1a7d3e39b03c034fbb6c07e55f92f344463",
+    "serverBlob": "4efc2e2031fcd09622b4d08f10141833cc95ffa5",
+    "assertionLine": 16,
+    "exit": 0,
+    "elapsed": 1.0781407079994096,
+    "verifiedAfter": 423,
+    "traceSpec": "src/43cf5ad264ba816c25a6fe5f73016c7872f3082a.ts",
+    "traceSpecBlob": "785ce1a7d3e39b03c034fbb6c07e55f92f344463",
+    "expected": "$80.00",
+    "actual": "$80.00",
+    "location": "tests/foreman/C9.spec.ts:16:46",
+    "assertion": "Expect \"toHaveText\"",
+    "params": {
+      "locator": "locator('#order-total')",
+      "expected": "$80.00"
+    },
+    "status": "passed",
+    "start": "2026-12-21T18:58:44.489Z",
+    "tracePath": "test-results/C9-C9-the-order-total-show-6fa7e-t-the-discount-API-returned-chromium/trace.zip",
+    "sha256": "23cbbb36bdf7db755f67e6d455135b464a7db644095fb9063b7fd227a5fcae05",
+    "request": {
+      "code": "SAVE20"
+    },
+    "response": {
+      "ok": true,
+      "code": "SAVE20",
+      "percentOff": 20,
+      "totalCents": 8000
+    },
+    "observedTotals": [
+      [
+        9,
+        "$100.00"
+      ],
+      [
+        49,
+        "$80.00"
+      ]
+    ],
+    "confirmations": [
+      "Code SAVE20 applied: 20% off."
+    ],
+    "traceLocations": {
+      "test.trace": 22,
+      "1-trace.network": 4,
+      "1-trace.trace": 49
+    }
+  },
+  {
+    "tag": "03-cap-C5",
+    "appCommit": "bc5b48544699358528911eba336e781f71f150f9",
+    "testCommit": "bc5b48544699358528911eba336e781f71f150f9",
+    "test": "tests/foreman/C5.spec.ts",
+    "verifiedBefore": 424,
+    "dependencies": {
+      "@playwright/test": "1.65.1",
+      "playwright": "1.65.1",
+      "playwright-core": "1.65.1"
+    },
+    "blob": "b5afb5117b10629b483ee4bca6d98f5ea98d2c9e",
+    "serverBlob": "8063421ac8991088b22c5660ebc5c045e6c87b35",
+    "assertionLine": 16,
+    "exit": 0,
+    "elapsed": 1.0493352919984318,
+    "verifiedAfter": 424,
+    "traceSpec": "src/0c39096df611972db8679684ed68c4dc1f824234.ts",
+    "traceSpecBlob": "b5afb5117b10629b483ee4bca6d98f5ea98d2c9e",
+    "expected": "$85.00",
+    "actual": "$85.00",
+    "location": "tests/foreman/C5.spec.ts:16:42",
+    "assertion": "Expect \"toBeVisible\"",
+    "params": {
+      "locator": "getByText('$85.00')",
+      "expected": "Object"
+    },
+    "status": "passed",
+    "start": "2026-12-21T18:58:45.648Z",
+    "tracePath": "test-results/C5-C5-order-total-reads-85-00-after-applying-SAVE20-chromium/trace.zip",
+    "sha256": "a637387b8020bbba6ee8327a68f9ea43c2d4c5f3b5aadb79d6b548ae0b4c291f",
+    "request": {
+      "code": "SAVE20"
+    },
+    "response": {
+      "ok": true,
+      "code": "SAVE20",
+      "percentOff": 20,
+      "totalCents": 8500
+    },
+    "observedTotals": [
+      [
+        9,
+        "$100.00"
+      ],
+      [
+        47,
+        "$85.00"
+      ]
+    ],
+    "confirmations": [
+      "Code SAVE20 applied: 20% off."
+    ],
+    "traceLocations": {
+      "test.trace": 22,
+      "1-trace.network": 4,
+      "1-trace.trace": 47
+    }
+  },
+  {
+    "tag": "04-cap-C9",
+    "appCommit": "bc5b48544699358528911eba336e781f71f150f9",
+    "testCommit": "bc5b48544699358528911eba336e781f71f150f9",
+    "test": "tests/foreman/C9.spec.ts",
+    "verifiedBefore": 424,
+    "dependencies": {
+      "@playwright/test": "1.65.1",
+      "playwright": "1.65.1",
+      "playwright-core": "1.65.1"
+    },
+    "blob": "c83989c522ce84bf340e454b31304420ef26acc0",
+    "serverBlob": "8063421ac8991088b22c5660ebc5c045e6c87b35",
+    "assertionLine": 16,
+    "exit": 0,
+    "elapsed": 1.0671183330014173,
+    "verifiedAfter": 424,
+    "traceSpec": "src/54c0d716cd672ea4abca7c4c71af6473b0aa79d4.ts",
+    "traceSpecBlob": "c83989c522ce84bf340e454b31304420ef26acc0",
+    "expected": "$85.00",
+    "actual": "$85.00",
+    "location": "tests/foreman/C9.spec.ts:16:46",
+    "assertion": "Expect \"toHaveText\"",
+    "params": {
+      "locator": "locator('#order-total')",
+      "expected": "$85.00"
+    },
+    "status": "passed",
+    "start": "2026-12-21T18:58:46.780Z",
+    "tracePath": "test-results/C9-C9-the-order-total-show-6fa7e-t-the-discount-API-returned-chromium/trace.zip",
+    "sha256": "6e081b5849dcc54b1925034174cc80e1ec942c311e5693eda5abd5099cbb788b",
+    "request": {
+      "code": "SAVE20"
+    },
+    "response": {
+      "ok": true,
+      "code": "SAVE20",
+      "percentOff": 20,
+      "totalCents": 8500
+    },
+    "observedTotals": [
+      [
+        9,
+        "$100.00"
+      ],
+      [
+        49,
+        "$85.00"
+      ]
+    ],
+    "confirmations": [
+      "Code SAVE20 applied: 20% off."
+    ],
+    "traceLocations": {
+      "test.trace": 22,
+      "1-trace.network": 4,
+      "1-trace.trace": 49
+    }
+  },
+  {
+    "tag": "05-cap-C10",
+    "appCommit": "bc5b48544699358528911eba336e781f71f150f9",
+    "testCommit": "bc5b48544699358528911eba336e781f71f150f9",
+    "test": "tests/foreman/C10.spec.ts",
+    "verifiedBefore": 424,
+    "dependencies": {
+      "@playwright/test": "1.65.1",
+      "playwright": "1.65.1",
+      "playwright-core": "1.65.1"
+    },
+    "blob": "0323a9a8b4d70bf03dd0e4ff82e65aed6be9abbb",
+    "serverBlob": "8063421ac8991088b22c5660ebc5c045e6c87b35",
+    "assertionLine": 15,
+    "exit": 0,
+    "elapsed": 1.1068526250019204,
+    "verifiedAfter": 424,
+    "traceSpec": "src/556b8471abb29dad1bfbeb46070c851146ca11d3.ts",
+    "traceSpecBlob": "0323a9a8b4d70bf03dd0e4ff82e65aed6be9abbb",
+    "expected": "$85.00",
+    "actual": "$85.00",
+    "location": "tests/foreman/C10.spec.ts:15:46",
+    "assertion": "Expect \"toHaveText\"",
+    "params": {
+      "locator": "locator('#order-total')",
+      "expected": "$85.00"
+    },
+    "status": "passed",
+    "start": "2026-12-21T18:58:47.930Z",
+    "tracePath": "test-results/C10-C10-SAVE20-takes-at-most-15-00-off-chromium/trace.zip",
+    "sha256": "0fb2af397a6ebb5375fcf968a4d13fa7965188b17e3d0e563dbc66bf0e6d01cd",
+    "request": {
+      "code": "SAVE20"
+    },
+    "response": {
+      "ok": true,
+      "code": "SAVE20",
+      "percentOff": 20,
+      "totalCents": 8500
+    },
+    "observedTotals": [
+      [
+        9,
+        "$100.00"
+      ],
+      [
+        49,
+        "$85.00"
+      ]
+    ],
+    "confirmations": [
+      "Code SAVE20 applied: 20% off."
+    ],
+    "traceLocations": {
+      "test.trace": 22,
+      "1-trace.network": 4,
+      "1-trace.trace": 49
+    }
+  },
+  {
+    "tag": "06-cap-original-C5",
+    "appCommit": "bc5b48544699358528911eba336e781f71f150f9",
+    "testCommit": "59b4cc16b2268f4e3a4696d88fa2ccdc5ac39429",
+    "test": "tests/foreman/C5.spec.ts",
+    "verifiedBefore": 424,
+    "dependencies": {
+      "@playwright/test": "1.65.1",
+      "playwright": "1.65.1",
+      "playwright-core": "1.65.1"
+    },
+    "blob": "fb96e04b746c59bfca135c06444c75966b5b7247",
+    "serverBlob": "8063421ac8991088b22c5660ebc5c045e6c87b35",
+    "assertionLine": 16,
+    "exit": 1,
+    "elapsed": 3.134826167002757,
+    "verifiedAfter": 424,
+    "traceSpec": "src/e946dbfc4fcb1c5619c15cee86f2461bfeb0597d.ts",
+    "traceSpecBlob": "fb96e04b746c59bfca135c06444c75966b5b7247",
+    "expected": "$80.00",
+    "actual": "$85.00",
+    "location": "tests/foreman/C5.spec.ts:16:42",
+    "assertion": "Expect \"toBeVisible\"",
+    "params": {
+      "locator": "getByText('$80.00')",
+      "expected": "Object"
+    },
+    "status": "failed",
+    "start": "2026-12-21T18:58:49.130Z",
+    "tracePath": "test-results/C5-C5-order-total-reads-80-00-after-applying-SAVE20-chromium/trace.zip",
+    "sha256": "d59641cb6b5073524a741c0fe193647d3d026d0844c201c731bab21fb83acace",
+    "request": {
+      "code": "SAVE20"
+    },
+    "response": {
+      "ok": true,
+      "code": "SAVE20",
+      "percentOff": 20,
+      "totalCents": 8500
+    },
+    "observedTotals": [
+      [
+        9,
+        "$100.00"
+      ],
+      [
+        47,
+        "$85.00"
+      ]
+    ],
+    "confirmations": [
+      "Code SAVE20 applied: 20% off."
+    ],
+    "traceLocations": {
+      "test.trace": 22,
+      "1-trace.network": 4,
+      "1-trace.trace": 47
+    }
+  },
+  {
+    "tag": "07-cap-original-C9",
+    "appCommit": "bc5b48544699358528911eba336e781f71f150f9",
+    "testCommit": "59b4cc16b2268f4e3a4696d88fa2ccdc5ac39429",
+    "test": "tests/foreman/C9.spec.ts",
+    "verifiedBefore": 424,
+    "dependencies": {
+      "@playwright/test": "1.65.1",
+      "playwright": "1.65.1",
+      "playwright-core": "1.65.1"
+    },
+    "blob": "785ce1a7d3e39b03c034fbb6c07e55f92f344463",
+    "serverBlob": "8063421ac8991088b22c5660ebc5c045e6c87b35",
+    "assertionLine": 16,
+    "exit": 1,
+    "elapsed": 3.153717749999487,
+    "verifiedAfter": 424,
+    "traceSpec": "src/9bb6b811ebbbb923b4ed9341afd646c1966e62a4.ts",
+    "traceSpecBlob": "785ce1a7d3e39b03c034fbb6c07e55f92f344463",
+    "expected": "$80.00",
+    "actual": "$85.00",
+    "location": "tests/foreman/C9.spec.ts:16:46",
+    "assertion": "Expect \"toHaveText\"",
+    "params": {
+      "locator": "locator('#order-total')",
+      "expected": "$80.00"
+    },
+    "status": "failed",
+    "start": "2026-12-21T18:58:52.330Z",
+    "tracePath": "test-results/C9-C9-the-order-total-show-6fa7e-t-the-discount-API-returned-chromium/trace.zip",
+    "sha256": "f9ef64ba245758cf694ff2872f903ab1b20f4b205d79d20e13c3785edfa6e07d",
+    "request": {
+      "code": "SAVE20"
+    },
+    "response": {
+      "ok": true,
+      "code": "SAVE20",
+      "percentOff": 20,
+      "totalCents": 8500
+    },
+    "observedTotals": [
+      [
+        9,
+        "$100.00"
+      ],
+      [
+        89,
+        "$85.00"
+      ]
+    ],
+    "confirmations": [
+      "Code SAVE20 applied: 20% off."
+    ],
+    "traceLocations": {
+      "test.trace": 22,
+      "1-trace.network": 4,
+      "1-trace.trace": 89
+    }
+  }
+]

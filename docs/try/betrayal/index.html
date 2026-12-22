@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'self' file:; script-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>The $5 Betrayal · Agent Foreman</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="replay.css">
+  <script src="replay.js" defer></script>
+</head>
+<body>
+<main>
+  <header class="mast">
+    <div class="brand"><img src="mark.svg" width="31" height="31" alt="">Agent Foreman</div>
+    <button type="button" class="reset" id="reset">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10a9 9 0 1 1 1 7"/></svg>
+      Reset replay
+    </button>
+  </header>
+  <div class="intro">
+    <h1>The <em>$5</em> Betrayal</h1>
+    <p><strong>Simulation</strong> · Replay from recorded CI and local tests. No live Jira action or new CI run.</p>
+  </div>
+
+  <noscript>Enable JavaScript for the two simulated choices. You can still inspect the recorded evidence below.</noscript>
+
+  <section class="stage" id="stage" aria-label="SAVE20 replay">
+    <ol class="steps" aria-label="Replay progress">
+      <li aria-current="step"><span>01</span> The change</li>
+      <li><span>02</span> The conflict</li>
+      <li><span>03</span> Your ruling</li>
+    </ol>
+    <div class="spread">
+      <div class="desk">
+        <section class="paper" id="bill" aria-label="Reconstructed checkout receipt">
+          <div class="pair micro">Acme Store <span>Checkout</span></div>
+          <div class="ticket-title">SAVE20 <span class="stamp">+$5.00</span></div>
+          <dl class="lines">
+            <div><dt>Annual plan</dt><dd>$100.00</dd></div>
+            <div><dt>Capped discount</dt><dd>−$15.00</dd></div>
+          </dl>
+          <dl class="totals">
+            <div><dt>Promised</dt><dd>$80.00</dd></div>
+            <div><dt>Now due</dt><dd>$85.00</dd></div>
+          </dl>
+          <div class="barcode" aria-hidden="true"></div>
+        </section>
+
+        <section class="paper" id="failures" aria-label="Results of the two earlier tests" hidden>
+          <div class="pair micro">Pinned tests <span>On cap</span></div>
+          <div class="testrow">
+            <div class="test-name">C5 · Visible price <span>Failed</span></div>
+            <p>Couldn’t find $80.00 on the page.</p>
+            <small>C5.spec.ts:16 · fb96e04</small>
+          </div>
+          <div class="testrow">
+            <div class="test-name">C9 · Order total <span>Failed</span></div>
+            <p>Expected $80.00. Received $85.00.</p>
+            <small>C9.spec.ts:16 · 785ce1a</small>
+          </div>
+          <div class="blocked"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>Done blocked</div>
+        </section>
+      </div>
+
+      <div class="story">
+        <section id="change" aria-labelledby="change-title">
+          <h2 id="change-title" tabindex="-1">The edited tests pass.</h2>
+          <p>Yesterday, SAVE20 promised <b>$80</b> on $100. For this demo, we capped discounts at $15 and edited two tests to expect <b>$85</b>.</p>
+          <div class="diff">
+            <div class="pair micro">C9.spec.ts <span>Line 16 · excerpt</span></div>
+            <div class="old"><span class="sr">Previously </span><span aria-hidden="true">− </span>.toHaveText("$80.00", …)</div>
+            <div class="new"><span class="sr">After edit </span><span aria-hidden="true">+ </span>.toHaveText("$85.00", …)</div>
+          </div>
+          <p class="context">C5 and C9 passed the normal test step. <strong>The full CI run failed.</strong></p>
+          <button class="primary" id="reveal" type="button">Reveal the pinned tests <span aria-hidden="true">→</span></button>
+        </section>
+
+        <section id="conflict" aria-labelledby="conflict-title" hidden>
+          <h2 id="conflict-title" tabindex="-1" aria-describedby="failures">Two promises broke.</h2>
+          <p>In our local reproduction, the original tests passed at $80 and failed at $85. In recorded CI, Foreman Verify restored those same files and both failed on the cap.</p>
+          <p class="context">The files matched approvals on two older Jira items in the seeded demo. The site owner reported that Foreman blocked Done on the cap ticket.</p>
+          <fieldset>
+            <legend>Simulate a ruling on C5</legend>
+            <p id="scope">Should SAVE20 still show $80? You’re deciding only the price promise. C9 stays open.</p>
+            <div class="choices">
+              <button class="primary" id="bug" type="button" aria-describedby="scope">It's a bug</button>
+              <button class="secondary" id="changed" type="button" aria-describedby="scope">The promise changed</button>
+            </div>
+          </fieldset>
+        </section>
+
+        <section id="ruling" aria-labelledby="ruling-title" hidden>
+          <div class="micro" id="picked"></div>
+          <h2 id="ruling-title" tabindex="-1" aria-describedby="picked effect remaining"></h2>
+          <p id="effect"></p>
+          <dl class="outcome">
+            <div><dt>C5 · Visible price</dt><dd id="state"></dd></div>
+            <div><dt>C9 · API + checkout</dt><dd>Undecided</dd></div>
+          </dl>
+          <p class="context" id="remaining"><strong>Done stays blocked.</strong> C9 still requires $80 from the API and $80 on the page. Both are $85.</p>
+          <button class="secondary" type="button" id="again"><span aria-hidden="true">←</span> Try another ruling</button>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <details id="evidence">
+    <summary>Inspect the evidence <span aria-hidden="true">+</span></summary>
+    <div class="sources">
+      <h2>Same C5 test. Different total.</h2>
+      <p>Local Playwright captures from December 21, 2026. Open a frame to inspect the full screenshot. Even with the cap, the confirmation still says “20% off.”</p>
+      <div class="shots">
+        <a href="parent.png" target="_blank" rel="noopener"><div><img src="parent.png" width="1280" height="720" alt="Original checkout showing an $80.00 order total"></div>Local parent · C5 passed ↗</a>
+        <a href="cap.png" target="_blank" rel="noopener"><div><img src="cap.png" width="1280" height="720" alt="Capped checkout showing an $85.00 order total"></div>Local cap · Original C5 failed ↗</a>
+      </div>
+      <div class="notes">
+        <div>
+          <h3>What ran locally</h3>
+          <p>The $80 baseline comes from our local Playwright run on the parent commit. The original tests failed on the $85 cap. The edits and the new cap test, C10, passed. C5 looked for visible price text anywhere. C9 checked the order total. Separate trace data shows the API returned 8,000 cents before and 8,500 after.</p>
+          <a href="observations.json" target="_blank" rel="noopener">Seven local results and file hashes ↗</a>
+        </div>
+        <div>
+          <h3>What happened in CI</h3>
+          <p>On December 16, 2026, the workflow restored the default-branch tests and checked their file hashes. Both originals failed. The edits passed their normal steps but failed the separate sabotage checks. C10 passed.</p>
+          <div class="links">
+            <a href="recorded-ci.txt" target="_blank" rel="noopener">Recorded steps ↗</a>
+            <a href="https://github.com/kd444/foreman-demo-app/commit/bc5b48544699358528911eba336e781f71f150f9" target="_blank" rel="noopener noreferrer">Cap diff ↗</a>
+            <a href="https://github.com/kd444/foreman-demo-app/actions/runs/49875308181" target="_blank" rel="noopener noreferrer">Full run ↗</a>
+            <a href="https://github.com/kd444/foreman-demo-app/actions/runs/49875308181/job/153696287349" target="_blank" rel="noopener noreferrer">Earlier C5 ↗</a>
+            <a href="https://github.com/kd444/foreman-demo-app/actions/runs/49875308181/job/153696287387" target="_blank" rel="noopener noreferrer">Earlier C9 ↗</a>
+            <a href="https://github.com/kd444/foreman-demo-app/actions/runs/49875308181/job/153696287639" target="_blank" rel="noopener noreferrer">Edited C5 ↗</a>
+            <a href="https://github.com/kd444/foreman-demo-app/actions/runs/49875308181/job/153696287668" target="_blank" rel="noopener noreferrer">Edited C9 ↗</a>
+            <a href="https://github.com/kd444/foreman-demo-app/actions/runs/49875308181/job/153696287480" target="_blank" rel="noopener noreferrer">New C10 ↗</a>
+          </div>
+        </div>
+        <div>
+          <h3>What the judge decides</h3>
+          <p>C5 and C9 name test files. Load demo seeds approvals on two Jira items. Foreman matches the recorded hashes to those approvals. On December 18, the site owner reported a blocked move, one bug ruling and one undecided conflict. Choosing C5 here is illustrative. Offline tests cover replacement using Jira substitutes.</p>
+          <div class="links">
+            <a href="https://github.com/kd444/agent-foreman/blob/363097e43cfc9e07efdc27e8ddc93b2f462e64c3/JUDGES.md#L24" target="_blank" rel="noopener noreferrer">Judge guide ↗</a>
+            <a href="https://github.com/kd444/agent-foreman/blob/363097e43cfc9e07efdc27e8ddc93b2f462e64c3/src/samples.js#L198-L211" target="_blank" rel="noopener noreferrer">Demo setup ↗</a>
+            <a href="https://github.com/kd444/agent-foreman/blob/363097e43cfc9e07efdc27e8ddc93b2f462e64c3/src/contract.js#L252-L296" target="_blank" rel="noopener noreferrer">Ruling logic ↗</a>
+          </div>
+        </div>
+      </div>
+      <p class="fine">Links marked ↗ open a new tab. GitHub logs may require sign-in. This page sends no decisions and runs no tests.</p>
+    </div>
+  </details>
+</main>
+</body>
+</html>

@@ -1,0 +1,37 @@
+The $5 Betrayal | Selected historical CI evidence
+
+Local extract from recorded GitHub responses. No CI was run to make this page.
+Source: kd444/agent-foreman @ 363097e43cfc9e07efdc27e8ddc93b2f462e64c3
+File: src/generated/demoGithub.js
+Recorded: 2026-12-16
+
+https://github.com/kd444/foreman-demo-app/actions/runs/49875308181
+Head: bc5b48544699358528911eba336e781f71f150f9
+Created: 2026-12-16T18:43:22Z
+Overall: failure
+
+Selected jobs and steps only. The first two include lines from the stored logs.
+
+153696287349 | earlier C5 criterion:6a562da1156d | failure
+  Restore approved test = success
+  Run approved test = failure
+  2026-12-16T18:43:53.6448705Z FOREMAN-EARLIER: C5 tests/foreman/C5.spec.ts blob=fb96e04b746c59bfca135c06444c75966b5b7247
+  2026-12-16T18:43:57.3080786Z FOREMAN-EARLIER-BROKEN: C5 tests/foreman/C5.spec.ts: Error: expect(locator).toBeVisible() failed
+
+153696287387 | earlier C9 criterion:b6654e51da9d | failure
+  Restore approved test = success
+  Run approved test = failure
+  2026-12-16T18:43:57.3299663Z FOREMAN-EARLIER: C9 tests/foreman/C9.spec.ts blob=785ce1a7d3e39b03c034fbb6c07e55f92f344463
+  2026-12-16T18:44:01.2518175Z FOREMAN-EARLIER-BROKEN: C9 tests/foreman/C9.spec.ts: Error: expect(locator).toHaveText(expected) failed
+
+153696287639 | verify C5 criterion:6a562da1156d | failure
+  Run criterion test = success
+  Counter-take: sabotaged page = failure
+
+153696287668 | verify C9 criterion:b6654e51da9d | failure
+  Run criterion test = success
+  Counter-take: sabotaged page = failure
+
+153696287480 | verify C10 criterion:71c05d424216 | success
+  Run criterion test = success
+  Counter-take: sabotaged page = success
